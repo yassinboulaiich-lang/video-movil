@@ -70,7 +70,7 @@ def calle(luces=True, plaza=False):
     return G
 # ---------- dormitorio ----------
 COLCH, BY0, BY1 = .46, -1.15, .98      # altura del colchon, pie y cabecero
-def dormitorio(lampara=1., luna=1., calido=0., peli=None):
+def dormitorio(lampara=1., luna=1., calido=0., peli=None, hora='3:07', color='#D9634F'):
     G = {}; pa = mat('pared_d', '#3B568F', .95, ruido=.05, escala=2); ma = mat('madera_d', '#B87B4C', .7, ruido=.14); bl = mat('blanco_d', '#EFE7DA', .8)
     su = plano((0, -1, 0), 7, 8, mat_losas('tarima', '#A8714A', '#94603D', '#6B4229', 1.4, .6)); su.rotation_euler = (0, 0, np.radians(90)); mundo('#22386E', .32+.25*calido)
     caja((0, 1.25, .95), (4.6, .1, 1.9), pa, None, 0); caja((-2.05, -1.2, 1.7), (.1, 5, 3.6), pa, None, 0); caja((2.05, -1.2, 1.7), (.1, 5, 3.6), pa, None, 0); caja((0, 1.18, .06), (4.1, .05, .12), bl, None, .01)
@@ -85,7 +85,7 @@ def dormitorio(lampara=1., luna=1., calido=0., peli=None):
     # mesilla, lampara, reloj
     caja((1.16, .82, .27), (.50, .46, .54), ma, None, .03); caja((1.16, .575, .36), (.40, .03, .17), mat('madera2', '#9C6238', .7, ruido=.12), None, .02); bola((1.16, .55, .36), .024, mat('laton', '#E2B04A', .3, metal=.7), n=12)
     torno((1.28, .93, .54), [(.085, 0), (.09, .02), (.03, .05), (.045, .13), (.02, .22), (.02, .27)], mat('ceram', '#E58A6A', .5)); G['pant'] = torno((1.28, .93, .77), [(.155, 0), (.10, .2)], mat('pantalla', '#FFD9A0', .8, emis=2.2*lampara if lampara else 0))
-    G['luzlamp'] = luz((1.28, .72, .98), (0, 0, .5), 26*lampara, .12, '#FFB45E', 'POINT'); G['reloj'] = reloj((1.06, .70, .54), .20)
+    G['luzlamp'] = luz((1.28, .72, .98), (0, 0, .5), 26*lampara, .12, '#FFB45E', 'POINT'); G['reloj'] = reloj((1.06, .70, .54), .20, hora)
     # ventana con luna (pared izquierda del fondo)
     caja((-1.32, 1.19, 1.12), (.74, .05, .82), bl, None, .02); caja((-1.32, 1.165, 1.12), (.62, .03, .70), mat('cielo_n', '#2D4C94', .6, emis=.5), None, .005); bola((-1.42, 1.15, 1.25), (.10, .012, .10), mat('lunam', '#F5F0D0', .6, emis=1.6), n=24)
     for x, z in ((-1.13, 1.36), (-1.16, 1.02), (-1.52, .98), (-1.22, 1.2)): bola((x, 1.148, z), .009, mat('estre', '#FFFFFF', .5, emis=3), n=8)
@@ -100,7 +100,7 @@ def dormitorio(lampara=1., luna=1., calido=0., peli=None):
     torno((-1.15, .85, 0), [(.11, 0), (.15, .24), (.15, .27)], mat('ceram', '#E58A6A', .5))
     for i in range(7): a = i*.9; bola((-1.15+.10*np.cos(a), .85+.10*np.sin(a), .43+.05*(i % 3)), (.045, .03, .19), mat('hoja_d', '#5E9C6B', .7), rot=(18*np.sin(a), 24*np.cos(a), 0), n=14)
     G['cara'] = luz((.5, -2.6, 1.5), (0, .4, .85), 36, 1.0, '#FFE3C4', sombra=False); G['luna'] = luz((-1.6, -2.4, 2.7), (0, .4, .6), 62*luna, 1.0, '#A9C0EC'); G['rel'] = luz((1.6, -2.6, 1.4), (0, .5, .8), 16+50*calido, 1.6, '#FFC58A' if calido else '#B7A6D8', sombra=False); G['contra'] = luz((.9, .9, 1.75), (0, .3, .7), 14, .5, '#BFD2FF', sombra=False)
-    G['manta'] = Manta()
+    G['manta'] = Manta(color)
     if peli: G['peli'] = plano((0, .09, 2.21), 1.62, 1.22, peli); G['peli'].rotation_euler = (np.radians(53), 0, 0); m = caja((0, .11, 2.222), (1.74, .015, 1.34), mat('mpel', '#FFF1D6', .8, emis=.12), None, .01); m.rotation_euler = (np.radians(143), 0, 0)
     return G
 def reloj(p, s, hora='3:07', r=-22):

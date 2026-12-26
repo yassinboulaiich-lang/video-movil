@@ -23,8 +23,8 @@ def procesa(entrada, crudo):
     clave = [norm(p['txt']) for p in P]
     def pausa(i):   # pausa obligatoria tras la palabra i
         if clave[max(0, i-4):i+1][-5:] == ['y', 'por', 'que', 'haces', 'eso'] : return .40
-        if clave[i] == 'rapido': return 1.20
-        if clave[i+1:i+4] == ['mira', 'primero', 'detras']: return .40
+        if clave[max(0, i-1):i+1] == ['te', 'espero']: return 1.20
+        if clave[i+1:] == ['igualmente']: return .40
     # silencios reales segun energia
     voz = e > u; sil = []; k = 0
     while k < len(voz):
@@ -52,17 +52,16 @@ def procesa(entrada, crudo):
         a, b, z = mapa[-1]; return z+b-a
     for p in P: p['ini'], p['fin'] = round(m_(p['ini']), 3), round(m_(p['fin']), 3)
     sf.write(os.path.join(B, 'voz.wav'), y, SR); return P, len(y)/SR
-ANCLAS = ['Saludaste a alguien', 'y no te estaba saludando', 'Y encima hiciste', 'Que nos conocemos', 'Eso fue hace años', 'Y tu cabeza te lo sigue poniendo', '¿Y por qué haces eso?', 'Tranqui', 'Mira, de día', 'Pero te tumbas', 'Oye, ¿te acuerdas', 'No, por favor', 'Que sí, que te lo pongo', '¿Y sabes por qué', 'Porque te importa la gente', 'Y ahora viene lo bueno', 'con una camiseta', 'Buah, me ha visto', '¿Sabes cuántos', 'O sea, que eso', '¿No te lo crees?', 'Rápido', '¿Ves?', 'Y te digo más', 'le caes mejor', 'Así que esta noche', 'Que lo estás haciendo', 'Mándaselo a esa', 'Y cuéntame la tuya', 'Ah, y la próxima vez', 'mira primero detrás']
+# id del plano, frase ancla
+ANCLAS = [('r1', 'El camarero te dijo'), ('r2', 'y tú le contestaste:'), ('r3', 'igualmente.'), ('5b', 'Eso fue hace cuatro'), ('6a', 'Son las tres y siete'), ('6b', 'y le sigues dando'), ('7', '¿Y por qué haces eso?'), ('9', 'De día,'), ('10', 'Pero de noche'), ('11', 'Y una cabeza'), ('s1', 'Así que baja'), ('s2', 'y saca justo'), ('13', 'lo del camarero.'), ('16', 'Unos psicólogos'), ('17', 'y los hicieron entrar'), ('18', '¿cuántos se han'), ('19', 'La verdad:'), ('f1', 'Vas por la vida'), ('20', 'pero es que los'), ('24', 'En otro estudio'), ('25', 'de lo que había'), ('r4', 'O sea, que igual'), ('21', 'Dime una vergüenza'), ('22', 'Venga, te espero.'), ('23', 'Cuesta, ¿eh?'), ('r5', 'Ah, el camarero.'), ('r6', '11 personas'), ('w1', 'Llegó a casa,'), ('w2', 'Estaba pensando'), ('29', 'Escríbela en'), ('28', 'Y si conoces'), ('27', 'Venga, que descanses.'), ('z1', '¿Qué se dice?')]
 def planos(P, dur, cola=.55):
     c = [norm(p['txt']) for p in P]; k = 0; t = []
-    for a in ANCLAS:
-        q = [norm(s) for s in a.split()]; k = next((i for i in range(k, len(c)-len(q)+1) if c[i:i+len(q)] == q), None)
+    for _, a in ANCLAS:
+        q = [norm(x) for x in a.split()]; k = next((i for i in range(k, len(c)-len(q)+1) if c[i:i+len(q)] == q), None)
         if k is None: raise SystemExit('No encuentro la frase ancla: '+a)
         t.append(max(0, P[k]['ini']-.05))
-    t[0] = 0; F = 30; f = [int(round(x*F)) for x in t]+[int(round((dur+cola)*F))]; L = []
-    for i in range(31):
-        s = str(i+1); a, b = f[i], f[i+1]; div = {'5': .46, '6': .44}.get(s)
-        for id_, x, y in ([(s, a, b)] if not div else [(s+'a', a, a+round((b-a)*div)), (s+'b', a+round((b-a)*div), b)]): L.append(dict(id=id_, ancla=ANCLAS[i], f0=x, f1=y, inicio=round(x/F, 4), fin=round(y/F, 4)))
+    t[0] = 0; F = 30; f = [int(round(x*F)) for x in t]+[int(round((dur+cola)*F))]
+    L = [dict(id=i, ancla=a, f0=f[n], f1=f[n+1], inicio=round(f[n]/F, 4), fin=round(f[n+1]/F, 4)) for n, (i, a) in enumerate(ANCLAS)]
     json.dump(dict(fps=F, frames=f[-1], planos=L, palabras=P), open(os.path.join(R, 'planos.json'), 'w'), ensure_ascii=False, indent=1); return L
 if __name__ == '__main__':
     P, d = procesa(sys.argv[1], json.load(open(os.path.join(B, 'palabras_crudo.json')))); print('voz procesada', round(d, 2), 's'); L = planos(P, d); print([(p['id'], p['f1']-p['f0']) for p in L])

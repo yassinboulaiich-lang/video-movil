@@ -11,7 +11,7 @@ def w(s, d=.5):
     return D*d
 bpy_ = bpy; limpio(); S = bpy.context.scene; S.render.engine = 'BLENDER_EEVEE'; S.eevee.taa_render_samples = spp; S.view_settings.view_transform = 'Khronos PBR Neutral'; S.view_settings.exposure = .15
 S.render.resolution_x = W; S.render.resolution_y = H; S.render.use_persistent_data = True; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'; S.render.image_settings.compression = 25
-fn = getattr(PL, 'p'+pid if pid[0].isdigit() else pid)(D, w)
+fn = getattr(PL, pid if pid in ('peli', 'fotos') else 'p'+pid)(D, w)
 n = p['f1']-p['f0']
 if '/' in sel: i, k = map(int, sel.split('/')); lista = [(f, f/FPS) for f in range(0, n, paso)]; lista = lista[i::k]
 elif sel[0] == 'x': lista = [(int(float(x)*1000), float(x)*D) for x in sel[1:].split(',')]
