@@ -122,16 +122,16 @@ def p8(D, w):
         C.pon((.25*(1-lin(t, 0, D)), P(t, (0, -4.2), (min(1.7, D*.7), -8.4), (D+.5, -8.8)), .25), (0, 0, .14))
     return f
 def p9(D, w):
-    global C; C = Camara(42, 3.2); G = calle(); n = nico(); caf = vacio(); torno((0, 0, 0), [(.032, 0), (.045, .13)], mat('vaso', '#FFF4E0', .7), caf); torno((0, 0, .045), [(.0385, 0), (.0425, .05)], mat('faja', '#C98B54', .8), caf); torno((0, 0, .13), [(.048, 0), (.045, .018)], mat('tapa', '#5A3A2A', .5), caf)
+    global C; C = Camara(35, 3.2); G = calle(); n = nico(); caf = vacio(); torno((0, 0, 0), [(.032, 0), (.045, .13)], mat('vaso', '#FFF4E0', .7), caf); torno((0, 0, .045), [(.0385, 0), (.0425, .05)], mat('faja', '#C98B54', .8), caf); torno((0, 0, .13), [(.048, 0), (.045, .018)], mat('tapa', '#5A3A2A', .5), caf)
     mo = vacio(); caja((0, 0, 0), (.085, .015, .165), mat('movil', '#2B2340', .3), mo, .012); caja((0, -.009, 0), (.075, .004, .15), mat('pant_m', '#8FD3F0', .3, emis=.8), mo, .004); mc = vacio(); caja((0, .05, .0), (.33, .17, .38), mat('mochila', '#FF7F66', .85, ruido=.05), mc, .07); caja((0, .15, -.05), (.24, .06, .18), mat('moch2', '#E5634A', .85), mc, .03)
     for s in (-1, 1): caja((s*.105, -.12, .03), (.035, .30, .30), mat('moch2', '#E5634A', .85), mc, .015)
     go = [bola((0, 0, 0), .014+.004*(i % 3), mat('cafe', '#6B3F26', .3), n=10) for i in range(6)]; a = extra(3); b = extra(6)
     def f(t):
         yy = 5.0-2.2*t; p = paso(t, 5.0, .33, .16); ph = 2*np.pi*5*t; b_ = .05*abs(np.sin(ph/2)); lk = 1. if (t*1.1) % 1 < .5 else -1.; lk = P((t*1.1) % 1, (0, -1), (.12, 1), (.5, 1), (.62, -1))
-        p.update(manoI=(.50, -.26, .80+.03*np.sin(ph)), dedI=(-.3, -.8, .25), palI=(-1, .1, 0), manoD=(-.47, -.30, .80+.02*np.sin(ph)), dedD=(.1, -.3, 1), palD=(.3, .9, .1), hip=(0, 0, b_-.01), pecho=(10, 3*np.sin(ph/2), 5*np.cos(ph/2)), hipr=(6, 0, 5*np.cos(ph/2)))
+        p.update(manoI=(.42, -.30, .80+.03*np.sin(ph)), dedI=(-.3, -.8, .25), palI=(-1, .1, 0), manoD=(-.40, -.32, .80+.02*np.sin(ph)), dedD=(.1, -.3, 1), palD=(.3, .9, .1), hip=(0, 0, b_-.01), pecho=(10, 3*np.sin(ph/2), 5*np.cos(ph/2)), hipr=(6, 0, 5*np.cos(ph/2)))
         n.posa(pos=(.04, yy, 0), cab=(-4, 5*np.sin(ph/2), 14*lk), cara=c_(SUSTO, t, 2, open=.055, w=.075, smile=-.5, brol=14, gx=.8*lk, gz=-.5, pup=.85), **p)
         m = n.mano('I', .075, .055, .0); caf.matrix_world = Matrix.Translation(m)@Matrix.Rotation(np.radians(10*np.sin(ph)), 4, 'Y')@Matrix.Translation((0, -.03, -.07))@Matrix.Scale(1.5, 4); m = n.mano('D', .085, .045); mo.matrix_world = Matrix.Translation(m)@Matrix.Rotation(np.radians(205), 4, 'Z')@Matrix.Rotation(np.radians(14), 4, 'X')@Matrix.Scale(1.45, 4); pone(mc, n.M['pec'], (0, .185, .70+.02*np.sin(ph)))
-        for i, g in enumerate(go): u = (t*2.3+i*.17) % 1; g.location = (.54+.10*(i % 3-1)*u+.02, yy-.30-.05*u, 1.0+.55*u-.95*u*u)
+        for i, g in enumerate(go): u = (t*2.3+i*.17) % 1; g.location = (.46+.10*(i % 3-1)*u+.02, yy-.30-.05*u, 1.0+.55*u-.95*u*u)
         for i, (o, x) in enumerate(((a, -1.15), (b, 1.2))): o.posa(pos=(x, yy+1.7-1.5*t*0+.7*i, 0), giro=(0, 180)[i], cara=c_(NEUTRO, t, i), **paso(t, 2.2))
         C.pon((.25, yy-3.55, 1.05), (.02, yy, .98))
     return f
@@ -226,9 +226,9 @@ ENC = dict(pecho=(9, 0, 0), manoI=(.30, -.12, .50), manoD=(-.30, -.12, .50))
 def p17(D, w):
     global C; C = Camara(36, 6.3); G, es = _clase(); s = pardillo()
     def f(t):
-        x = P(t, (0, -1.75), (D*.60, -.05)); an = t < D*.58; p = paso(t, 3.0, .15, .05) if an else dict(pieI=(.09, 0, 0), pieD=(-.09, 0, 0)); en = E(t, D*.6, D*.75); g = P(t, (D*.5, 62), (D*.68, 8)); p.update(ENC); p['pecho'] = (9, 0, 4*np.sin(9*t)*an); p['hip'] = (0, 0, -.03)
+        x = P(t, (0, -1.45), (D*.44, -.05)); an = t < D*.42; p = paso(t, 3.0, .15, .05) if an else dict(pieI=(.09, 0, 0), pieD=(-.09, 0, 0)); en = E(t, D*.44, D*.56); g = P(t, (D*.36, 62), (D*.48, 8)); p.update(ENC); p['pecho'] = (9, 0, 4*np.sin(9*t)*an); p['hip'] = (0, 0, -.03)
         tir = .03*np.sin(12*t)*en; p['manoI'] = (.30, -.14, .52); p['manoD'] = (-.30, -.14, .52); s.posa(pos=(x, -1.35, 0), giro=g, cab=(-4, 0, P(t, (D*.6, 0), (D*.72, 24), (D*.85, -20))), cara=c_(CORTE, t, 2, brol=20, gx=P(t, (0, -.4), (D*.3, .8), (D*.6, 0), (D*.68, .9), (D*.8, -.9)), lid=.0), **p)
-        for i, e in enumerate(es): a = i in (1, 6) and t > D*.45; _sienta(e, G['sitios'][i], cab=(0, 0, 0), cara=c_(NEUTRO, t, i, gx=[.7, -.7, .4, 0, -.5, .5, 0, .8][i] if not a else np.clip((x-G['sitios'][i][0]), -1, 1), gz=-.2, bz=.5*a, lid=.15*(i % 3 == 0)))
+        for i, e in enumerate(es): a = i in (1, 6) and t > D*.3; _sienta(e, G['sitios'][i], cab=(0, 0, 0), cara=c_(NEUTRO, t, i, gx=[.7, -.7, .4, 0, -.5, .5, 0, .8][i] if not a else np.clip((x-G['sitios'][i][0]), -1, 1), gz=-.2, bz=.5*a, lid=.15*(i % 3 == 0)))
         C.pon((.25-.08*t, -4.95, 1.25), (0, 0, .98), foco=3.6)
     return f
 def _textoesc(l1, l2, z, y, c, tam=.22): T = vacio((0, y, z)); a = titulo(l1, (0, 0, .13), tam*.80, '#FFF7E8', T, .02, .5); b = titulo(l2, (0, 0, -.10), tam*1.22, c, T, .025, .5); return T
@@ -246,7 +246,7 @@ def p18(D, w):
         T.scale = (max(.001, R(t, w('mitad', .7)-.35, .28, 1.6)),)*3; tr = .008*np.sin(50*t)
         s.posa(pos=(tr, -1.35, 0), giro=0, cab=(-11, 0, 12*np.sin(5*t)), hip=(0, 0, -.05), pecho=(12, 0, 0), manoI=(.20, -.24, .60), manoD=(-.20, -.24, .60), pieI=(.07, 0, 0), pieD=(-.07, 0, 0), cara=c_(SUSTO, 0, 0, brol=18, gx=.9*np.sin(5*t), gz=.1, open=.04))
         for i, e in enumerate(es):
-            k = on.index(i) if i in on else 0; a = i in on and t > .30+.11*k
+            k = on.index(i) if i in on else 0; a = i in on and t > .45+.55*k
             if i in li: li[i].data.energy = 150*a
             x, y, z = G['sitios'][i]; _sienta(e, (x, y, z), giro=-x*8 if a else 0, cab=(4, 0, -x*10), manoI=(.10-.30*0, -.50, .80) if a else None, dedI=(-x*.5, -1, 0) if a else None, palI=(0, 0, -1) if a else None, cara=c_(RIE if (i % 2 and a) else dict(SUSTO, bz=1, open=.08, w=.07), 0, 0, gx=-x*.5, gz=-.3, lid=.25 if (i % 2) else 0, low=.2))
         C.pon((0, -5.1+.18*t, 1.42), (0, -1.3, 1.45), foco=3.8)
