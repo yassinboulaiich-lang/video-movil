@@ -8,7 +8,7 @@ import {FullScreenQuad} from 'three/examples/jsm/postprocessing/Pass.js';
 
 export type Look = 'cine' | 'foto';
 export const rng = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-const canvas = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, srgb = true) => {
+export const canvas = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, srgb = true) => {
   const el = document.createElement('canvas'); el.width = w; el.height = h; draw(el.getContext('2d')!);
   const t = new THREE.CanvasTexture(el); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
 };
@@ -37,7 +37,7 @@ export const drawSym = (c: CanvasRenderingContext2D, s: Sym, x: number, y: numbe
   }
   c.restore();
 };
-const rr = (w: number, h: number, r: number, P: typeof THREE.Shape | typeof THREE.Path = THREE.Shape, cy = 0) => {
+export const rr = (w: number, h: number, r: number, P: typeof THREE.Shape | typeof THREE.Path = THREE.Shape, cy = 0) => {
   const s = new P(), x = -w / 2, y = cy - h / 2;
   s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false);
   s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
@@ -88,7 +88,7 @@ export const buildPhone = (look: Look) => {
   add(new THREE.PlaneGeometry(WW, WH), new THREE.MeshStandardMaterial({color: '#050506'}), 0, WY, -0.18);
   const strips: Sym[][] = [['bell', '7', 'heart'], ['chat', '7', 'play'], ['7', 'heart', 'bell']], rw = 0.92;
   strips.forEach((st, i) => {
-    const map = canvas(512, 1966, (c) => {
+    const map: THREE.CanvasTexture = canvas(512, 1966, (c) => {
       const q = c.createLinearGradient(0, 0, 512, 0); q.addColorStop(0, '#cfc6b8'); q.addColorStop(0.5, '#fffaf0'); q.addColorStop(1, '#cfc6b8'); c.fillStyle = q; c.fillRect(0, 0, 512, 1966);
       c.fillStyle = '#b8923f'; [655, 1311].forEach((y) => c.fillRect(0, y - 3, 512, 6)); st.forEach((s, k) => drawSym(c, s, 256, 328 + k * 655, 205));
     });
@@ -101,6 +101,7 @@ export const buildPhone = (look: Look) => {
     }
     geo.setIndex(Array.from({length: 80}, (_, k) => [k, k + 81, k + 1, k + 81, k + 82, k + 1]).flat());
     add(geo, new THREE.MeshPhysicalMaterial({map, color: cine ? '#b9b3aa' : '#fff', roughness: 0.42, metalness: 0.1, clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: cine ? 0.5 : 1, emissiveMap: map, emissive: '#ffffff', emissiveIntensity: cine ? 0.2 : 0.12}), (i - 1) * 0.965, WY, -0.24);
+    map.wrapT = THREE.RepeatWrapping; (g.userData.reels ??= []).push(map);
     if (i) add(new THREE.CylinderGeometry(0.028, 0.028, WH, 20), gold, (i - 1.5) * 0.965, WY, 0.17);
   });
   const trim = rr(WW + 0.12, WH + 0.12, 0.2, THREE.Shape, WY); trim.holes.push(rr(WW - 0.04, WH - 0.04, 0.13, THREE.Path, WY));
@@ -114,7 +115,7 @@ export const buildPhone = (look: Look) => {
   const lv = new THREE.Group(); lv.position.set(W / 2 + 0.02, WY - 0.35, 0); g.add(lv);
   const L = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z = 0) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; lv.add(q); return q; };
   L(new THREE.CylinderGeometry(0.34, 0.38, 0.14, 48).rotateZ(-Math.PI / 2), chrome, 0.08, 0); L(new THREE.CylinderGeometry(0.22, 0.22, 0.3, 48).rotateZ(-Math.PI / 2), chrome, 0.24, 0); L(new THREE.SphereGeometry(0.24, 40, 24), chrome, 0.42, 0);
-  const arm = new THREE.Group(); arm.position.set(0.42, 0, 0); arm.rotation.set(0.35, 0, -0.16); lv.add(arm);
+  const arm = new THREE.Group(); arm.position.set(0.42, 0, 0); arm.rotation.set(0.35, 0, -0.16); lv.add(arm); g.userData.arm = arm; g.userData.lever = lv;
   const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.1, 2.1, 32), chrome); sh.position.y = 1.1; const col = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.14, 32), gold); col.position.y = 2.1; const ball = new THREE.Mesh(new THREE.SphereGeometry(0.36, 64, 40), red); ball.position.y = 2.45;
   [sh, col, ball].forEach((m) => { m.castShadow = true; arm.add(m); });
   return g;
