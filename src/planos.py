@@ -80,7 +80,7 @@ def p5b(D, w):
     global C; C = Camara(38, 5); G = dormitorio(); n = nico()
     def f(t):
         tc = .24; h = 1.5*(1-lin(t, 0, tc)**2) if t < tc else .16*max(0, np.sin(np.pi*lin(t, tc, tc+.30)))
-        re = pulso(t, tc-.02, .16); cama(n, t, 34, (26, 0, 0), z=.66, manoI=(.40, -.06, 1.30), dedI=PELO['dedI'], palI=PELO['palI'], codoI=(1, -.1, -.3), manoD=(-.42, -.18, .62), cara=c_(SUSTO, 0, 0, open=.05+.05*(t < tc), gz=0)); n.obj.location.z = 0
+        re = pulso(t, tc-.02, .16); cama(n, t, 34+8*E(t, .65, .9), (26, 0, 30*E(t, .8, 1.0)-24*E(t, 1.25, 1.45)), z=.66, manoI=(.40, -.06, 1.30), dedI=PELO['dedI'], palI=PELO['palI'], codoI=(1, -.1, -.3), manoD=(-.42, -.18, .62), cara=c_(SUSTO, 0, 0, open=.05+.05*(t < tc), gz=0, gx=P(t, (.6, 0), (.75, .95), (1.2, .95), (1.3, 0)), lid=pulso(t, .55, .14))); n.obj.location.z = 0
         for o in n.objs: o.delta_location = (0, 0, h) if o is n.obj else (0, 0, 0)
         for o in n.objs[1:]: o.matrix_world = Matrix.Translation((0, 0, h))@o.matrix_world
         G['manta'].pon(.12, cuerpo=0, bul=((0, -.3, .02, .7),)); G['alm'].scale = (1+.12*re, 1+.1*re, 1-.35*re)
@@ -149,7 +149,7 @@ def p11(D, w):
     global C; C = Camara(36, 3.5); G = _dorm2(); n = nico(); c = Cerebrito(.92); m = mando(); m.scale = (1.35,)*3
     def f(t):
         k = R(t, .08, .38, 1.4); u = E(t, D*.5, D*.72); cama(n, t, 14, (12, 0, 0), x=-.26, manoI=(.30, -.12, .36), manoD=(-.30, -.12, .36), cara=c_(DUERME, 0, 0, lid=1-u*.95, gx=.95*u, gz=.1, smile=.7-1.2*u, bz=-.1+.5*u, w=.07-.015*u)); G['manta'].pon(.06, x=-.26)
-        z = .52-.40*(1-k); a = .02*np.sin(7*t); c.posa(pos=(.36, .56, z), giro=-14, cuerpo=(0, 4*np.sin(5*t), 0), manoD=(-.30, -.20, .40+a), manoI=(.40, -.10, .50+.05*np.sin(9*t)), cara=c_(PICARO, t, 1, gx=-.55, gz=-.1, open=.05+.035*np.sin(17*t) if t > .3 else 0, lid=.08)); pone(m, Matrix.Translation(c.mano('D', -.06)), (0, -.02, .03), (62, 0, 18)); m.scale = (1.35,)*3
+        z = .52-.40*(1-k)+.045*abs(np.sin(6.5*t))*(t > .4); a = .05*np.sin(9*t); c.posa(pos=(.36, .56, z), giro=-14, cuerpo=(0, 4*np.sin(5*t), 0), manoD=(-.30, -.20, .40+a), manoI=(.40, -.10, .50+.05*np.sin(9*t)), cara=c_(PICARO, t, 1, gx=-.55, gz=-.1, open=.05+.035*np.sin(17*t) if t > .3 else 0, lid=.08)); pone(m, Matrix.Translation(c.mano('D', -.06)), (0, -.02, .03), (62, 0, 18)); m.scale = (1.35,)*3
         C.pon((.12, -2.15+.05*t, 1.62), (.05, .50, .84))
     return f
 def p12(D, w):
@@ -209,7 +209,7 @@ def p16(D, w):
     for i, e in enumerate(es): _sienta(e, G['sitios'][i], cara=c_(NEUTRO, .3, i, gx=[.6, -.6, .3, 0][i % 4]))
     torno((-.60, -2.35, 0), [(.30, 0), (.30, .42)], mat('puf', '#FFC94D', .9, ruido=.05))
     def f(t):
-        ts = D*.42; ti = R(t, ts-.12, .25, .8); an = E(t, .05, ts-.15); k = E(t, ts, ts+.75); tel(k); z = 1.02+.10*an-.42*ti; x = -.60
+        ts = D*.27; ti = R(t, ts-.12, .25, .8); an = E(t, .05, ts-.15); k = E(t, ts, ts+.75); tel(k); z = 1.02+.10*an-.42*ti; x = -.60
         c.posa(pos=(x, -2.35, .42), giro=14, squash=1+.08*an-.16*pulso(t, ts-.1, .3), manoI=(.27, -.12, (z-.03)/1.5), manoD=(.18, -.14, (z-.16)/1.5), cara=c_(dic(PICARO, FELIZ, ti), t, 2, gx=.3, gz=.7*an*(1-ti))); m = c.mano('I', 0); cu.location = (m[0]-.02, m[1]-.03, (3.6+z+.17)/2); cu.scale = (1, 1, 3.6-z-.17); bo.location = (m[0]-.02, m[1]-.03, z+.14); C.pon((.0, -6.2+.5*k, 1.35), (0, 0, 1.12), foco=4.2)
     return f
 def cara_tonta():
@@ -363,7 +363,7 @@ def p28(D, w):
     x0, z0 = W[(0, 0)][:2]; x1, z1 = W[(1, 1)][:2]; ts = D*.20; tf = D*.74
     def f(t):
         q = P(t, (0, 0), (ts-.08, -.4), (ts+.08, 1), (ts+.5, .8)); n.posa(pos=(x0, .28, z0-1.02), giro=22, pecho=(6*q, 0, 0), cab=(-6, 0, 12), manoI=(.36+.03*q, -.16-.34*max(q, 0)+.1*min(q, 0), 1.15-.05*q), dedI=(.1, -.6, .8), palI=(-.8, -.4, 0), manoD=(-.24, -.24, .62), cara=c_(SONRIE, t, 1, gx=.8, gz=.45))
-        u = lin(t, ts, tf); e = u*u*(3-2*u)*.5+u*.5; p0 = np.array(n.mano('I', .11, .05, .02)); p1 = np.array((x1-.20, -.36, z1-.20)); 
+        u = lin(t, ts, tf); e = u*u*(3-2*u)*.5+u*.5; p0 = np.array(n.mano('I', .11, .05, .02)); p1 = np.array((x1-.34, -.36, z1-.36)); 
         def tr(e): return p0*(1-e)+p1*e+np.array((0, -.75*np.sin(np.pi*e), .30*np.sin(2*np.pi*e)*.55-.25*np.sin(np.pi*e)))
         pp = tr(e); d = tr(min(1, e+.02))-tr(max(0, e-.02)); M = Vector(-d).to_track_quat('Y', 'Z').to_matrix().to_4x4(); v.matrix_world = Matrix.Translation(pp)@M@Matrix.Rotation(np.radians(-25*np.sin(np.pi*e)), 4, 'Y')@Matrix.Scale(1.35, 4)
         k = E(t, tf-.45, tf); s = E(t, tf-.05, tf+.25); a.posa(pos=(x1, .28, z1-.96), giro=-20*(1-s), cab=(4*s, 0, -10*(1-s)), manoD=(-.22-.0*k, -.42, .62+.30*k), dedD=(.2, -.5, .8), palD=(.6, .1, .2), manoI=(.24, -.42*k-.1, .62+.30*k), dedI=(-.2, -.5, .8), palI=(-.6, .1, .2), cara=c_(dic(dict(lid=.4, smile=-.4, w=.06, brol=10), FELIZ, s), t, 3, gx=-.6*(1-s), gz=-.35)); C.pon((-.60, -5.6, .75+.12*t/D), (-.65, 0, .74))
@@ -478,13 +478,13 @@ def peli(D, w):
 def pz1(D, w):
     global C; C = Camara(36, 3.2); n, c, A, pl = _servicio(); ti = max(.5, w('igualmente', .55))
     def f(t):
-        A(2, 0, 1); q = R(t, .10, .3, 1.2)*(1-E(t, ti+.05, ti+.35)); e = E(t, ti, ti+.25); c.posa(pos=(.62, -.30, 0), giro=-40, pecho=(9*q, 0, 0), cab=(-4, -12*q, -4), manoD=tuple(np.array((-.30, -.06, .46))*(1-q)+np.array((-.43, -.02, 1.10))*q), dedD=(.15, 0, 1) if q > .3 else None, palD=(.6, -.8, 0) if q > .3 else None, manoI=(.24, -.24, .70), dedI=(-.8, -.4, .1), palI=(-.2, 1, 0), cara=c_(dic(dict(PICARO, open=.03+.03*abs(np.sin(12*t))*(t < ti-.4)), RIE, e), t, 2, gx=-.45, bzp=.8*(1-e)))
-        s = sal(t-ti, 10); u = R(t, ti-.08, .28, 1.5); uu = float(np.clip(u, 0, 1)); _sienta(n, (-.32, .02, 0), 6, hip=(0, .05, -.07+.05*uu), cab=(-3*uu, 6*np.sin(5*t)*uu, 24-14*uu), manoI=tuple(np.array((.24, -.36, .67))*(1-u)+np.array(s['manoI'])*u), dedI=s['dedI'] if uu > .4 else (-.2, -1, 0), palI=(0, -1, 0) if uu > .4 else (0, 0, -1), manoD=(-.24, -.36, .67), dedD=(.2, -1, 0), palD=(0, 0, -1), cara=c_(dic(dict(SONRIE, lid=.05), FELIZ, uu), t, 4, gx=.55*(1-uu)+.05, open=(.06+.08*abs(np.sin(11*(t-ti))))*uu)); _camR(D-t if False else .3)
+        A(2, 0, 1); q = R(t, .10, .3, 1.2)*(1-E(t, ti+.05, ti+.35)); e = E(t, ti, ti+.25); c.posa(pos=(.72, -.22, 0), giro=-40, pecho=(9*q, 0, 0), cab=(-4, -12*q, -4), manoD=tuple(np.array((-.30, -.06, .46))*(1-q)+np.array((-.43, -.02, 1.10))*q), dedD=(.15, 0, 1) if q > .3 else None, palD=(.6, -.8, 0) if q > .3 else None, manoI=(.24, -.24, .70), dedI=(-.8, -.4, .1), palI=(-.2, 1, 0), cara=c_(dic(dict(PICARO, open=.03+.03*abs(np.sin(12*t))*(t < ti-.4)), RIE, e), t, 2, gx=-.45, bzp=.8*(1-e)))
+        s = sal(t-ti, 10); u = R(t, ti-.08, .28, 1.5); uu = float(np.clip(u, 0, 1)); _sienta(n, (-.32, .02, 0), 6, hip=(0, .05, -.07+.05*uu), cab=(-3*uu, 6*np.sin(5*t)*uu, 24-14*uu), manoI=tuple(np.array((.24, -.36, .67))*(1-u)+(np.array(s['manoI'])+np.array((-.16, -.06, .06)))*u), dedI=s['dedI'] if uu > .4 else (-.2, -1, 0), palI=(0, -1, 0) if uu > .4 else (0, 0, -1), manoD=(-.24, -.36, .67), dedD=(.2, -1, 0), palD=(0, 0, -1), cara=c_(dic(dict(SONRIE, lid=.05), FELIZ, uu), t, 4, gx=.55*(1-uu)+.05, open=(.06+.08*abs(np.sin(11*(t-ti))))*uu)); _camR(D-t if False else .3)
     return f
 def pr4(D, w):
     global C; C = Camara(42, 3.2); restaurante(); c = camarero(); n = nico(); silla((-1.05, 1.6, 0), 0, '#C98B54'); mesa((-1.05, 1.05, 0)); H = corazon(mat('corz2', '#F0394B', .45, emis=.25), .52); ba = vacio(); cil((0, 0, 0), .19, .018, mat('bandeja', '#C9CED6', .25, metal=.6), ba); t0 = w('caíste', .6); pe = [corazon(mat('corz2', '#F0394B', .45, emis=.25), .10) for _ in range(6)]
     def f(t):
-        k = R(t, t0, .35, 1.8); e = E(t, t0-.1, t0+.3); s = sal(t, 8); _sienta(n, (-1.05, 1.6, 0), 0, cab=(0, 0, 10), cara=c_(FELIZ, t, 1, gx=.5), manoI=s['manoI'], dedI=s['dedI'], palI=s['palI']); c.posa(pos=(.18, -.35, 0), giro=-6-18*(1-e), cab=(-4*e, 9*np.sin(2.6*t)*e+4, -20*(1-e)), pecho=(-3*e, 3*np.sin(2.6*t), 0), manoI=(.10, -.26, .72), dedI=(-1, -.2, .25), palI=(0, 1, 0), manoD=(-.38, -.26, .84), dedD=(0, -1, .1), palD=(0, 0, 1), cara=c_(dic(dict(SONRIE, open=0), dict(SONRIE, w=.11, brol=14, bz=.6, lid=.75), e), 0, 0, gx=-.6*(1-e), gz=.1))
+        k = R(t, t0, .35, 1.8); e = E(t, t0-.1, t0+.3); s = sal(t, 8); _sienta(n, (-1.05, 1.6, 0), 0, cab=(0, 0, 10), cara=c_(FELIZ, t, 1, gx=.5), manoI=s['manoI'], dedI=s['dedI'], palI=s['palI']); c.posa(pos=(.18-.12*(1-E(t, 0, .7)), -.35, 0), giro=-6-18*(1-e), cab=(-4*e-6*abs(np.sin(5*t))*(1-e), 9*np.sin(2.6*t)*e+4, -20*(1-e)), pecho=(-3*e+16*pulso(t, .55, .9), 3*np.sin(2.6*t), 0), manoI=(.10, -.26, .72), dedI=(-1, -.2, .25), palI=(0, 1, 0), manoD=(-.38, -.26, .84), dedD=(0, -1, .1), palD=(0, 0, 1), cara=c_(dic(dict(SONRIE, open=0), dict(SONRIE, w=.11, brol=14, bz=.6, lid=.75), e), 0, 0, gx=-.6*(1-e), gz=.1))
         ba.location = Vector(c.mano('D', .10, .055)); H.location = (.18, -.3, 1.98+.03*np.sin(5*t)); H.scale = (max(.001, k*(1+.05*np.sin(12*t))),)*3
         for i, o in enumerate(pe): u = ((t-t0)*.8-.12*i); suelta(o, (.18+.42*np.cos(i*1.05)*min(1, u*2), -.35, 1.75+.35*np.sin(i*1.05)+.4*u), (90, 0, 10*np.sin(6*u)), np.sin(np.pi*u) if 0 < u < 1 else .001)
         C.pon((.0, -4.2+.05*t, 1.42), (.06, 0, 1.46), foco=3.8)
@@ -510,7 +510,7 @@ def pr6(D, w):
     def f(t):
         for i, (o, x, y) in enumerate(q):
             k = R(t, ti-.12+.03*i, .26, 1.6); kk = float(np.clip(k, 0, 1)); s = sal(t, 10+i % 3); _sienta(o, (x, y, 0), -x*14, hip=(0, .05, -.07+.04*kk), cab=(0, 5*np.sin(7*t+i)*kk, 0), manoI=tuple(np.array((.22, -.36, .68))*(1-k)+np.array(s['manoI'])*k), dedI=s['dedI'] if kk > .4 else (0, -1, 0), palI=(0, -1, 0) if kk > .4 else (0, 0, -1), manoD=(-.2, -.36, .68), cara=c_(dic(NEUTRO, FELIZ, kk), t, i, gx=-x*.5, open=(.07+.07*abs(np.sin(11*t)))*kk))
-        z = E(t, ti+.1, ti+.3); c.posa(pos=(0, -1.0, 0), giro=0, cab=(3*z, 5*z, 0), manoI=(.29, -.05, .45), manoD=(-.29, -.05, .45), cara=c_(dic(SONRIE, dict(open=0, w=.055, smile=-.15, lid=.38, bz=-.1), z), 0, 0, gx=P(t, (ti, 0), (ti+.2, .8), (ti+.45, -.8), (ti+.7, 0)), lid=.38*z+pulso(t, ti+.75, .15))); C.pon((0, -5.1+.12*t, 2.25), (0, -.2, .98), foco=4.4)
+        z = E(t, ti+.1, ti+.3); c.posa(pos=(0, -1.0, 0), giro=0, cab=(3*z, 5*z, 0), manoI=(.29, -.05, .45), manoD=(-.29, -.05, .45), cara=c_(dic(SONRIE, dict(open=0, w=.055, smile=-.15, lid=.38, bz=-.1), z), 0, 0, gx=P(t, (.1, 0), (.3, .8), (.6, .8), (.8, -.8), (ti-.2, -.8), (ti, 0), (ti+.2, .8), (ti+.45, -.8), (ti+.7, 0)), lid=.38*z+pulso(t, ti+.75, .15))); C.pon((0, -5.1+.12*t, 2.25), (0, -.2, .98), foco=4.4)
     return f
 def pw1(D, w):
     global C; C = Camara(34, 5, 700); G = dormitorio(hora='3:00', color='#3F8F78', lampara=.8); G['techo'].hide_render = True; c = camarero(); G['reloj'].location = (.60, .62, .50); G['reloj'].rotation_euler = (np.radians(-68), 0, 0); G['reloj'].scale = (.26,)*3; tc = w('cama', .4); to = w('abrió', .8)
@@ -524,13 +524,13 @@ def pw2(D, w):
     global C; C = Camara(38, 4); restaurante(); c = camarero(); j = Humano('Jefe', piel='#E8B48E', pelo_c='#D8D3CC', estilo='calvo', camisa='#3E4A6B', pant='#2E3650', zap='#3A2E2A', manga=.50, ribete='#2E3650', iris='#3A5A7A', esc=1.1); H = corazon(mat('corz2', '#F0394B', .45, emis=.25), .46); tq = w('quiero', .82)-.15; mc = caja((0, 0, 0), (.26, .07, .19), mat('cuero', '#8A4B32', .6, ruido=.08), None, .03)
     def f(t):
         k = R(t, tq, .32, 1.8); z = E(t, tq+.10, tq+.28); s = salD(t if z < .5 else tq+.2, 9, 1-z*.9); lab = .03+.07*abs(np.sin(9*t)); c.posa(pos=(.60, -.35, 0), giro=-36, cab=(0, 6*(1-z), -8), cara=c_(dic(dict(FELIZ, open=lab), dict(SUSTO, open=0, w=.06, smile=-.25, bz=1.), E(t, tq+.32, tq+.42)), 0, 0, gx=-.4, lid=0), manoI=(.29, -.05, .45), **s)
-        j.posa(pos=(-.60, -.25, 0), giro=38, cab=(-2, -8*z, 6), cara=c_(dic(SONRIE, dict(open=0, w=.045, smile=-.1, bz=.9, pup=.7), z), 0, 0, gx=.45, lid=pulso(t, tq+.55, .13)), manoD=(-.29, -.05, .45), manoI=(.29, -.10, .50)); m = j.mano('D', .10, 0); mc.location = (m[0], m[1], m[2]-.10); u = E(t, tq, tq+.45); H.location = (.30-.28*u, -.62, 1.40+.42*u); H.scale = (max(.001, k*(1+.06*np.sin(13*t))),)*3; H.rotation_euler = (np.pi/2, 0, .1*np.sin(6*t)); C.pon((.0, -4.55+.15*E(t, tq, D), 1.35), (0, 0, 1.20), foco=4.2)
+        j.posa(pos=(-.60, -.25, 0), giro=38, cab=(-2, -8*z, 6), cara=c_(dic(SONRIE, dict(open=0, w=.045, smile=-.1, bz=.9, pup=.7), z), 0, 0, gx=.45, lid=pulso(t, tq+.55, .13)), manoD=(-.29, -.05, .45), **(mez(dict(manoI=(.29, -.10, .50), dedI=(.2, -.1, -1), palI=(-1, 0, 0)), {q: v for q, v in sal(t, 7).items() if q != 'codoI'}, E(t, .7, .95)*(1-E(t, tq+.1, tq+.3))))); m = j.mano('D', .10, 0); mc.location = (m[0], m[1], m[2]-.10); u = E(t, tq, tq+.45); H.location = (.30-.28*u, -.62, 1.40+.42*u); H.scale = (max(.001, k*(1+.06*np.sin(13*t))),)*3; H.rotation_euler = (np.pi/2, 0, .1*np.sin(6*t)); C.pon((.0, -4.55+.15*E(t, tq, D), 1.35), (0, 0, 1.20), foco=4.2)
     return f
 def pw_():
     pass
 def sotano():
     pi = mat_losas('piedra_s', '#6A5B78', '#5B4E6C', '#3E3452', 1.6, .95); ma = mat('madera_so', '#8A5A3C', .8, ruido=.15); mundo('#2E2A4E', .45); su = plano((0, 0, 0), 7, 8, mat_losas('suelo_so', '#7A6458', '#6C574D', '#4A3B38', 1.3, .9)); su.rotation_euler = (0, 0, 0); b = plano((0, 1.7, 1.5), 7, 4, pi); [plano((s*1.95, 0, 1.5), 7, 4, pi).__setattr__('rotation_euler', (np.pi/2, 0, -s*np.pi/2)) for s in (-1, 1)]
-    for i in range(6): caja((-1.45, 1.35-.27*i, .95-.17*i), (.85, .28, .06), ma, None, .012); caja((-1.45, 1.35-.27*i, (.92-.17*i)/2), (.78, .04, .92-.17*i), ma, None, .005)
+    for i in range(6): caja((-1.02, 1.35-.27*i, .95-.17*i), (.85, .28, .06), ma, None, .012); caja((-1.02, 1.35-.27*i, (.92-.17*i)/2), (.78, .04, .92-.17*i), ma, None, .005)
     for z in (.62, 1.18, 1.74): caja((.65, 1.48, z), (2.1, .36, .05), ma, None, .012)
     for x in (-.38, 1.68): caja((x, 1.48, .95), (.06, .36, 1.9), ma, None, .012)
     for i in range(9): x = -.12+.72*(i % 3); z = [.10, .75, 1.31][i//3]; q = [CORAL, AMAR, '#5DB6B0'][(i*2) % 3]; caja((x, 1.42, z+.13), (.50-.06*(i % 2), .30, .30), mat('cart'+q, q, .9, ruido=.06), None, .02); caja((x, 1.265, z+.14), (.26, .012, .11), mat('eti', '#FFF7E8', .8), None, .004)
@@ -544,7 +544,7 @@ def ps1(D, w):
     global C; C = Camara(36, 4); l = sotano(); c = Cerebrito(1.15); g, ta, br = _caja_so(); po = [bola((0, 0, 0), .035+.012*(i % 3), mat('polvo', '#D9CBB4', 1, alfa=.45), n=10) for i in range(12)]; ta_ = w('abre', .6)
     def f(t):
         tl = ta_*.62; u = lin(t, 0, tl); i = u*5; e = i-np.floor(i); y = 1.35-.27*np.floor(i)-.27*E(e, .3, .9) if u < 1 else 0; z = max(0, .98-.17*np.floor(i)-.17*E(e, .5, 1.)+.10*np.sin(np.pi*min(1, e/.9)))
-        s = E(t, tl, ta_-.02); X = -1.40*(1-s)+(-.24)*s; Y = (1.35-.27*5*u-.0)*(1-s)+(-.62)*s if u >= 1 else y; Z = z if u < 1 else .10*abs(np.sin(np.pi*3*s)); k = R(t, ta_, .28, 1.3); kk = float(np.clip(k, 0, 1))
+        s = E(t, tl, ta_-.02); X = -.98*(1-s)+(-.24)*s; Y = (1.35-.27*5*u-.0)*(1-s)+(-.62)*s if u >= 1 else y; Z = z if u < 1 else .10*abs(np.sin(np.pi*3*s)); k = R(t, ta_, .28, 1.3); kk = float(np.clip(k, 0, 1))
         c.posa(pos=(X, Y, Z), giro=30*(1-s)+38*s, squash=1+.05*np.sin(14*t)*(t < ta_), cuerpo=(8*kk-4*kk, 0, 0), manoI=(.32, -.12, .30+.28*kk), manoD=(-.32, -.10, .22+.30*kk), cara=c_(dic(PICARO, dict(FELIZ, bz=.9), kk), t, 1, gx=.35, gz=-.5+.3*kk))
         for q, h in ta: h.rotation_euler[1] = np.radians(q*118*k)
         br.data.energy = 14*kk
@@ -556,7 +556,7 @@ def ps2(D, w):
     for q, h in ta: h.rotation_euler[1] = np.radians(q*118)
     fo = vacio(); d = os.path.join(BUILD, 'peli'); fs = sorted(os.listdir(d)) if os.path.isdir(d) else []; caja((0, .012, 0), (.56, .03, .44), mat('laton', '#E2B04A', .3, metal=.7), fo, .015); plano((0, -.006, 0), .48, .36, mat_img('fmarco', os.path.join(d, fs[-3]), emis=.5) if fs else mat('x', '#FFC94D'), fo)
     def f(t):
-        k = R(t, .05, .40, 1.3); kk = float(np.clip(k, 0, 1)); c.posa(pos=(-.24, -.62, .04*kk), giro=18-6*kk, cuerpo=(0, 4*np.sin(9*t)*kk, 0), manoI=(.20, -.30, .24+.36*k), manoD=(-.20, -.30, .24+.36*k), cara=c_(dict(PICARO, open=.05*kk, w=.11), 0, 0, gx=.2*(1-kk))); m = (np.array(c.mano('I'))+np.array(c.mano('D')))/2; suelta(fo, (m[0]+.02, m[1]-.04, m[2]+.22), (-4, 6*np.sin(9*t), 6)); C.pon((-.05, -3.5+.3*E(t, 0, D), 1.15), (-.04, -.6, .82))
+        k = R(t, .05, .40, 1.3); kk = float(np.clip(k, 0, 1)); c.posa(pos=(-.24, -.62, .04*kk), giro=18-6*kk, cuerpo=(0, 4*np.sin(9*t)*kk, 0), manoI=(.20, -.30, .24+.36*k), manoD=(-.20, -.30, .24+.36*k), cara=c_(dict(PICARO, open=.05*kk, w=.11), 0, 0, gx=.2*(1-kk))); m = (np.array(c.mano('I'))+np.array(c.mano('D')))/2; suelta(fo, (m[0]+.02, m[1]-.04, m[2]+.22), (-4, 6*np.sin(9*t), 6)); C.pon((-.05, -3.5+.3*E(t, 0, D), 1.15), (.10, -.6, .82))
     return f
 def _cono(m, r=.42, alto=3.2): return torno((0, 0, 0), [(r, 0), (.07, alto)], m)
 def _mhaz(nom='haz2', a=.13):

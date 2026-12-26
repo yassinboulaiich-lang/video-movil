@@ -116,7 +116,7 @@ class Manta:
     def alt(s, X, Y, k, t):
         cu = lambda cx, cy, rx, ry, h: h*np.clip(1-((X-cx)/rx)**2-((Y-cy)/ry)**2, 0, 1)**.6
         b = cu(k['x'], -.06, .31, .52, .325*k['cuerpo'])
-        for sd in (-1, 1): b = np.maximum(b, cu(k['x']+sd*.10, -.40, .17, .52, .27*k['cuerpo'])); b = np.maximum(b, cu(k['x']+sd*.10, -.57, .13, .17, .36*k['cuerpo'])); b = np.maximum(b, cu(k['x']+sd*.12, -.34+sd*.03, .16, .24, .28*k['rod']))
+        L = np.maximum(cu(k['x'], -.42, .30, .62, .23*k['cuerpo']), cu(k['x'], -.56, .24, .20, .31*k['cuerpo'])); b = np.maximum(b, L)-.0+.02*np.exp(-((b-L)/.05)**2)*(L > .02)   # piernas: un solo volumen suave
         for bx, by, bh, br in k['bul']: b = np.maximum(b, cu(bx, by, br, br, bh))
         w = .010*np.sin(X*13+Y*7+1.3*np.sin(Y*5))+.007*np.sin(Y*19-X*6)
         z = COLCH+.035+b+w; ax = np.abs(X); cae = np.clip((ax-.70)/.10, 0, 1); return z, cae

@@ -47,7 +47,7 @@ def fx():
     pon(S, tono(110, 50, .3, 12), en('10')+.29, .6); clic(max(pal('10', 'luz'), en('10', .5)), .9); pop(en('11')+.1, 380, .4)
     tb = pal('s1', 'abre', .6); [paso_(en('s1')+(tb-en('s1'))*.62*(i+1)/5, .35) for i in range(5)]; pon(S, ruido(.4, 200, 1400)*np.exp(-tt(.4)*7), tb, .4); u = tt(.45); pon(S, np.sin(2*np.pi*np.cumsum(300+240*u/.45+40*np.sin(2*np.pi*31*u))/SR)*np.sin(np.pi*u/.45), tb-.08, .07); fsh(en('s2')+.05, .3, .25); acorde(en('s2')+.35, (72, 78), .3, .0)
     clic(en('13', .62), .7); [pop(en('13', .62)+.05+.06*i, 700+90*(i % 4), .16) for i in range(6)]
-    fsh(en('16', .42), .9, .32, 250, 2200); [paso_(en('17')+i/3., .18) for i in range(int(dur('17')*.58*3))]
+    fsh(en('16', .27), .9, .32, 250, 2200); [paso_(en('17')+i/3., .18) for i in range(int(dur('17')*.58*3))]
     [clic(en('18')+.06+.14*i, .8) for i in range(2)]; acorde(pal('18', 'mitad', .7)-.33, (55, 58, 61), .4, .02)
     T = pal('19', 'uno', .5); pon(S, tono(300, 90, .12, 25)+.7*ruido(.12, 800, 6000)*np.exp(-tt(.12)*30), T, .5); acorde(T+.03, (72, 76, 79, 84)); [pon(S, ruido(.03, 3000, 9000)*np.exp(-tt(.03)*90), T+.15+.05*i, .10) for i in range(10)]
     clic(en('f1')+.02, .9); [paso_(en('f1')+i/3., .14) for i in range(int(dur('f1')*.6*3))]; [clic(en('20')+.02+.09*i, .5-.02*i) for i in range(9)]
