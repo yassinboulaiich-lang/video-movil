@@ -9,15 +9,22 @@
     "render": "npm run prep && remotion render src/index.ts Video out/video.mp4"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "6.0.0",
+    "@fontsource/abril-fatface": "6.0.0",
+    "@fontsource/anton": "6.0.0",
     "@fontsource/gochi-hand": "6.0.0",
+    "@fontsource/inter": "6.0.0",
     "@fontsource/permanent-marker": "6.0.0",
+    "@fontsource/special-elite": "6.0.0",
     "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
     "@remotion/renderer": "4.0.551",
     "@types/react": "19.3.4",
+    "@types/three": "0.188.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551",
+    "three": "0.188.0",
     "typescript": "7.1.2"
   }
 }
