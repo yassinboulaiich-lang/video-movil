@@ -150,7 +150,7 @@ class Cara:
             incl = np.degrees(np.arctan2(float(y(x+.03*sd, z)-y(x-.03*sd, z)), .06))*sd*.6
             L = Matrix.Translation((x, yy, z))@Matrix.Rotation(np.radians(incl), 4, 'Z')@Matrix.Diagonal((*rojo, 1))
             e = {}
-            for n, r, a, m in (('bla', 1, 180, blanco), ('iri', 1.012, 31, ir), ('bri', 1.03, 8.5, br), ('bri2', 1.03, 4.5, br), ('sup', 1.075, 90, par), ('inf', 1.07, 90, par)):
+            for n, r, a, m in (('bla', 1, 180, blanco), ('iri', 1.016, 31, ir), ('bri', 1.03, 8.5, br), ('bri2', 1.03, 4.5, br), ('sup', 1.075, 90, par), ('inf', 1.07, 90, par)):
                 v, t = casquete(r, a); e[n] = objeto('cara_'+n, v, t, m); e['v'+n] = np.array(v); s.objs.append(e[n])
             s.ojo.append((sd, L, e))
         s.mceja = mat('ceja'+pelo, pelo, .8)
@@ -176,7 +176,7 @@ class Cara:
         for sd, L, ob in s.ojo:
             W = M@L
             def pon(n, Q, dx=1.):
-                v = e_v[n]*V(dx, 1, dx); ob[n].data.vertices.foreach_set('co', (v@Q.T).astype(np.float32).ravel()); ob[n].data.update(); ob[n].matrix_world = W
+                v0 = e_v[n]; v = v0*V(dx, 1, dx); v = v*(np.linalg.norm(v0, axis=1, keepdims=True)/(np.linalg.norm(v, axis=1, keepdims=True)+1e-9)); ob[n].data.vertices.foreach_set('co', (v@Q.T).astype(np.float32).ravel()); ob[n].data.update(); ob[n].matrix_world = W
             e_v = {q: ob['v'+q] for q in ('bla', 'iri', 'bri', 'bri2', 'sup', 'inf')}
             g = lambda ax, az: rot('Z', ax)@rot('X', az)
             gx, gz = E['gx']*27, E['gz']*27; ob['bla'].matrix_world = W

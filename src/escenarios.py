@@ -110,14 +110,15 @@ def reloj(p, s, hora='3:07', r=-22):
 class Manta:
     """manta sobre el cuerpo; borde = y hasta donde llega, con pliegues y embozo"""
     def __init__(s, c='#D9634F'):
-        s.nx, s.ny = 84, 80; s.o = rejilla(s.nx, s.ny, mat('manta', c, .95, ruido=.06, escala=14)); s.e = rejilla(s.nx, 14, mat('embozo', '#FFE9C9', .95)); [q.modifiers.new('s', 'SOLIDIFY') for q in (s.o, s.e)]
+        s.nx, s.ny = 150, 130; s.o = rejilla(s.nx, s.ny, mat('manta', c, .95, ruido=.06, escala=14)); s.e = rejilla(s.nx, 14, mat('embozo', '#FFE9C9', .95)); [q.modifiers.new('s', 'SOLIDIFY') for q in (s.o, s.e)]
         for q in (s.o, s.e): q.modifiers['s'].thickness = .03; q.modifiers['s'].offset = 1
         s.pon()
     def alt(s, X, Y, k, t):
-        cu = lambda cx, cy, rx, ry, h: h*np.clip(1-((X-cx)/rx)**2-((Y-cy)/ry)**2, 0, 1)**.6
+        cu = lambda cx, cy, rx, ry, h: h*(1-np.clip(((X-cx)/rx)**2+((Y-cy)/ry)**2, 0, 1)**2.2)
         b = cu(k['x'], -.06, .31, .52, .325*k['cuerpo'])
-        L = np.maximum(cu(k['x'], -.42, .30, .62, .23*k['cuerpo']), cu(k['x'], -.56, .24, .20, .31*k['cuerpo'])); b = np.maximum(b, L)-.0+.02*np.exp(-((b-L)/.05)**2)*(L > .02)   # piernas: un solo volumen suave
+        L = cu(k['x'], -.50, .31, .50, .30*k['cuerpo']); b = (b**5+L**5+1e-12)**.2   # tronco y piernas: un solo volumen suave
         for bx, by, bh, br in k['bul']: b = np.maximum(b, cu(bx, by, br, br, bh))
+        from scipy.ndimage import gaussian_filter; b = gaussian_filter(b, (.035/max(abs(X[1, 0]-X[0, 0]), abs(X[s.nx//2, 0]-X[s.nx//2-1, 0])), .035/abs(Y[0, 1]-Y[0, 0])), mode='nearest')+.008*np.clip(b*20, 0, 1)
         w = .010*np.sin(X*13+Y*7+1.3*np.sin(Y*5))+.007*np.sin(Y*19-X*6)
         z = COLCH+.035+b+w; ax = np.abs(X); cae = np.clip((ax-.70)/.10, 0, 1); return z, cae
     def pon(s, borde=.35, x=0., cuerpo=1., rod=.0, bul=(), t=0):
