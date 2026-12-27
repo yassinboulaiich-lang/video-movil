@@ -1,0 +1,11 @@
+CRÉDITOS Y LICENCIAS
+
+Personajes, escenarios, atrezo, texturas y animación: originales, generados por código (carpeta src/).
+Música y efectos de sonido: originales, sintetizados por código (src/sonido_cinco.py).
+Locución: voz3.mp3, aportada por el titular del canal; acelerada a 1,15 y sin silencios largos.
+
+Tipografía: Montserrat ExtraBold, de Julieta Ulanovsky y colaboradores (SIL Open Font License 1.1).
+
+Programas: Blender 5.3.1 (GPL), motor EEVEE; faster-whisper, modelo "small" (MIT); ffmpeg; scikit-image, SciPy, NumPy y Pillow.
+
+Recursos externos CC0 (Poly Haven u otros): ninguno.

@@ -314,3 +314,10 @@ def pq3(D, w):
         for i, o in enumerate(po): u = t-.05*i-.05; x = 2.1*(1-lin(max(u, 0), 0, ts)); v = max(0, 1-(t-(.05*i+.05))*2.2) if u > 0 else 0; o.location = (x+.35, .15, .10+.25*max(u, 0)); o.scale = (.06*(1+2*max(u, 0))*max(v, .001),)*3
         k = E(t, ts, D-.2); C.pon(tuple(AS((.45, -4.1, 1.30))*(1-k)+AS(CAM0[0])*k), tuple(AS((.45, 0, .98))*(1-k)+AS(CAM0[1])*k), t, golpe(t, ts, .03, 9), foco=(3.9*(1-k)+3.0*k))
     return f
+
+def pportada(D, w):
+    global C; C = Cam(36, 5.6); S, n = _mesa('noche', horas=('11:00',)); S.hora(1.); b = Bicho(); luz((.9, -2.6, 2.3), (0, 0, 1.2), 95, .8, '#FFE3C4', sombra=False); luz((0, -1.2, 2.6), (0, .9, 1.9), 60, .8, '#B9A8FF', sombra=False)
+    O = [Onom(C, s_, 540, y, h, -1, 9, c, None, 0, star=False) for s_, y, h, c in (('¿POR QUÉ LO DEJAS', 320, 84, '#FFF7E8'), ('PARA MAÑANA?', 425, 108, '#FFC24B'))]
+    def f(t):
+        S.rel.pon('11:00', 0, 1, 0); b.posa((.62, .55, .62), 1.0, .3, -14, 1., 1., gx=-1, gz=-.4); sent(n, 0, cab=(-2, 0, 0), cara=c_(dict(SUSTO, open=.08, w=.075), 0, 0, lid=0, gx=0), **{**CARAS(1.), 'codoI': (1, -.1, -.2), 'codoD': (-1, -.1, -.2)}); C.pon((.03, -3.55, 1.50), (.03, -.1, 1.30), 1.)
+    return f
