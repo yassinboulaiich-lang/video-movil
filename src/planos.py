@@ -563,7 +563,7 @@ def ps2(D, w):
     for q, h in ta: h.rotation_euler[1] = np.radians(q*118)
     fo = vacio(); d = os.path.join(BUILD, 'peli'); fs = sorted(os.listdir(d)) if os.path.isdir(d) else []; caja((0, .012, 0), (.56, .03, .44), mat('laton', '#E2B04A', .3, metal=.7), fo, .015); plano((0, -.006, 0), .48, .36, mat_img('fmarco', os.path.join(d, fs[-3]), emis=.5) if fs else mat('x', '#FFC94D'), fo)
     def f(t):
-        k = R(t, .05, .40, 1.3); kk = float(np.clip(k, 0, 1)); c.posa(pos=(-.24, -.62, .04*kk), giro=18-6*kk, cuerpo=(0, 4*np.sin(9*t)*kk, 0), manoI=(.20, -.30, .24+.36*k), manoD=(-.20, -.30, .24+.36*k), cara=c_(dict(PICARO, open=.05*kk, w=.11), 0, 0, gx=.2*(1-kk))); m = (np.array(c.mano('I'))+np.array(c.mano('D')))/2; suelta(fo, (m[0]+.02, m[1]-.04, m[2]+.22), (-4, 6*np.sin(9*t), 6)); C.pon((-.05, -3.5+.3*E(t, 0, D), 1.15), (-.05, -.6, .86))
+        k = R(t, .05, .40, 1.3); kk = float(np.clip(k, 0, 1)); c.posa(pos=(-.24, -.62, .04*kk), giro=18-6*kk, cuerpo=(0, 4*np.sin(9*t)*kk, 0), manoI=(.20, -.30, .24+.36*k), manoD=(-.20, -.30, .24+.36*k), cara=c_(dict(PICARO, open=.05*kk, w=.11), 0, 0, gx=.2*(1-kk))); m = (np.array(c.mano('I'))+np.array(c.mano('D')))/2; suelta(fo, (m[0]+.02, m[1]-.04, m[2]+.22), (-4, 6*np.sin(9*t), 6)); C.pon((.19, -4.2+.1*E(t, 0, D), 1.10), (.19, -.6, .70))
     return f
 def _cono(m, r=.42, alto=3.2): return torno((0, 0, 0), [(r, 0), (.07, alto)], m)
 def _mhaz(nom='haz2', a=.13):
