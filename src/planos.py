@@ -107,9 +107,9 @@ def p6b(D, w):
         pon(t*15); l.data.energy = 28+7*np.sin(t*23)*np.sin(t*7); cama(n, t, 40, (20+3*np.sin(t), 0, 0), manoI=(.28, -.27, .46), manoD=(-.28, -.27, .46), cara=c_(PENA, t, 1, gz=.9, bz=.8)); G['manta'].pon(.0, cuerpo=.8); C.pon((.35-.08*t, -3.3, 1.30), (.0, .2, 1.58))
     return f
 def p7(D, w):
-    global C; C = Camara(40, 4); G = dormitorio(); n = nico(); T = vacio((0, .62, 1.91)); titulo('¿Y POR QUÉ', (0, 0, .15), .25, padre=T); titulo('HACES ESO?', (0, 0, -.12), .25, '#FFF1D6', padre=T); luz((0, -1.2, 1.9), (0, .5, 1.5), 22, .8, '#FFD9A0')
+    global C; C = Camara(40, 4); G = dormitorio(); n = nico(); T = vacio((0, .46, 1.893)); titulo('¿Y POR QUÉ', (0, 0, .15), .25, padre=T); titulo('HACES ESO?', (0, 0, -.12), .25, '#FFF1D6', padre=T); luz((0, -1.2, 1.9), (0, .5, 1.5), 22, .8, '#FFD9A0')
     def f(t):
-        s = max(.001, R(t, .02, .32, 2.)); T.scale = (s,)*3; T.rotation_euler = (np.radians(-6), 0, 0)
+        s = max(.001, .96*R(t, .02, .32, 1.)); T.scale = (s,)*3; T.rotation_euler = (np.radians(-6), 0, 0)
         cama(n, t, 34, (42, 0, -4), manoI=(.40, -.34, .70+.03*R(t, .1)), manoD=(-.40, -.34, .70+.03*R(t, .1)), dedI=(1, -.2, .3), dedD=(-1, -.2, .3), palI=(0, 1, .6), palD=(0, 1, .6), cara=c_(PENA, 0, 0, bz=.4+.6*R(t, .08), gx=0, smile=-.3, w=.055, open=.012)); G['manta'].pon(-.0, cuerpo=.8); C.pon((.0, -3.35+.10*t, 1.5), (0, .3, 1.40))
     return f
 def p8(D, w):
