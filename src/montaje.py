@@ -1,7 +1,7 @@
 """montaje.py <carpeta de fotogramas> <salida.mp4> <paso>: une los PNG, quema subtitulos y normaliza el sonido"""
 import sys, os, json, subprocess, re
 from video import R, B, PLANOS
- d, out, paso = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]); J = json.load(open(PLANOS)); L = []; falta = []
+d, out, paso = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]); J = json.load(open(PLANOS)); L = []; falta = []
 for p in J['planos']:
     for f in range(p['f1']-p['f0']):
         q = os.path.abspath(os.path.join(d, f"{p['id']}_{f//paso*paso:04d}.png"))
