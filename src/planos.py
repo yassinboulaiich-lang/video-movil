@@ -319,7 +319,7 @@ def polilla():
 def p23(D, w):
     global C; C = Camara(31, 4); G = _dorm2(calido=1., lamp=1.); g, d = _arch(G); n = nico(); c = Cerebrito(1.0); q, al = polilla(); q.scale = (1.5,)*3; ld = luz((.18, -2.1, 1.25), (.18, -2.0, .6), 5, .3, '#FFE9B8')
     def f(t):
-        a = .36*R(t, .10, .28, 1.); d.location.y = -.25-a; tv = t-.42; fz = 1.0+.30*min(tv, 1.6) if tv > 0 else .6; X = -.10+.12*np.sin(4.2*tv)*min(1, max(tv, 0)*2); Y = -2.36-.05*np.cos(5*tv); q.location = (X, Y, fz+.05*np.sin(9*tv)) if tv > 0 else (.18, -2.1, .60); q.rotation_euler = (np.radians(35), 0, np.radians(25*np.cos(4.2*tv)))
+        a = .36*R(t, .10, .28, 1.); d.location.y = -.25-a; tv = t-.42; fz = 1.0+.30*min(tv, 1.6) if tv > 0 else .6; X = -.10+.12*np.sin(4.2*tv)*min(1, max(tv, 0)*2); Y = -2.36-.05*np.cos(5*tv); q.location = (X, Y, fz+.05*np.sin(9*tv)) if tv > 0 else (.18, -1.80-.85*a, .60); q.rotation_euler = (np.radians(35), 0, np.radians(25*np.cos(4.2*tv)))
         for s, h in al: h.rotation_euler[1] = np.radians(-s*(15+50*np.sin(42*t)))
         gx = np.clip((X-.0)*2, -1, 1); gz = np.clip((fz-1.15)*2.2, -1, .8) if tv > 0 else -.9; k = E(t, D*.55, D*.75); enc = R(t, D*.6, .3, 1.)*k
         n.posa(pos=(-.62, -1.72, 0), giro=26, pecho=(10, 0, 0), cab=(18-22*max(0, gz), 0, 14), manoI=(.36, -.22, 1.0), dedI=(.8, -.5, 0), palI=(0, 0, -1), codoI=(1, .5, .1), manoD=(-.27, -.06, .46), cara=c_(dict(SUSTO, pup=.95, open=.035), t, 2, gx=.55+.4*gx, gz=gz))
