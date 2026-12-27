@@ -1,8 +1,9 @@
 """Subtitulos: SRT y ASS con la palabra activa resaltada. Anchura medida con la tipografia real."""
 import json, os, re
 from PIL import ImageFont
-R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); J = json.load(open(os.path.join(R, 'planos.json'))); F = '/usr/share/fonts/opentype/montserrat/Montserrat-ExtraBold.otf'; TAM = 68; MAX = 620; ft = ImageFont.truetype(F, TAM)
-an = lambda s: ft.getlength(s)+8; P = J['palabras']; PL = {p['id']: p for p in J['planos']}; OC = [(PL[i]['inicio'], PL[i]['fin']) for i in ('7', '18', '19')]
+from video import R, B as BD, CFG, PLANOS, FINAL
+J = json.load(open(PLANOS)); F = '/usr/share/fonts/opentype/montserrat/Montserrat-ExtraBold.otf'; TAM = 68; MAX = 620; ft = ImageFont.truetype(F, TAM)
+an = lambda s: ft.getlength(s)+8; P = J['palabras']; PL = {p['id']: p for p in J['planos']}; OC = [(PL[i]['inicio'], PL[i]['fin']) for i in CFG.get('ocultar', ('7', '18', '19'))]
 limpia = lambda s: s.replace('"', '').replace('...', '…')
 def lineas(ws):
     t = [limpia(w['txt']) for w in ws]
@@ -30,7 +31,7 @@ def bloques():
     return B
 def ts(t, s=','): t = max(t, 0); h, r = divmod(t, 3600); m, x = divmod(r, 60); return f'{int(h):02}:{int(m):02}:{int(x):02}{s}{int(round((x % 1)*1000))%1000:03}' if s == ',' else f'{int(h)}:{int(m):02}:{x:05.2f}'
 if __name__ == '__main__':
-    B = bloques(); os.makedirs(os.path.join(R, 'final'), exist_ok=True); srt = []; ev = []; mx = 0
+    B = bloques(); os.makedirs(FINAL, exist_ok=True); srt = []; ev = []; mx = 0
     for i, b in enumerate(B):
         a = b[0]['ini']-.03; z = B[i+1][0]['ini']-.03 if i+1 < len(B) else b[-1]['fin']+.4; z = min(z, b[-1]['fin']+.35); L = lineas(b) or [[limpia(w['txt']) for w in b]]; mx = max(mx, *(an(' '.join(l)) for l in L)); srt.append(f"{i+1}\n{ts(a)} --> {ts(z)}\n"+'\n'.join(' '.join(l) for l in L)+'\n')
         if any(x-.02 <= a+.05 < y-.02 for x, y in OC): continue
@@ -41,6 +42,6 @@ if __name__ == '__main__':
                 for x in l: r.append(('{\\c&H4BC2FF&}'+x+'{\\c&HE8F7FF&}') if k == j else x); k += 1
                 s.append(' '.join(r))
             an_ = '{\\fscx90\\fscy90\\t(0,100,\\fscx100\\fscy100)}' if j == 0 else ''; ev.append(f"Dialogue: 0,{ts(t0, '.')},{ts(t1, '.')},S,,0,0,0,,{{\\an5\\pos(540,1280)}}{an_}"+'\\N'.join(s))
-    open(os.path.join(R, 'final', 'subtitulos.srt'), 'w').write('\n'.join(srt)); asc = ImageFont.truetype(F, 1000); 
+    open(os.path.join(FINAL, 'subtitulos.srt'), 'w').write('\n'.join(srt)); asc = ImageFont.truetype(F, 1000); 
     from fontTools.ttLib import TTFont; f = TTFont(F); esc = (f['OS/2'].usWinAscent+f['OS/2'].usWinDescent)/f['head'].unitsPerEm      # libass mide por alto de linea
-    open(os.path.join(R, 'build', 'sub.ass'), 'w').write(f"[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: S,Montserrat ExtraBold,{TAM*esc:.0f},&H00E8F7FF,&H00E8F7FF,&H00301A14,&H80000000,0,0,0,0,100,100,0,0,1,4,3,5,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"+'\n'.join(ev)+'\n'); print(len(B), 'bloques; ancho maximo', round(mx), 'px')
+    open(os.path.join(BD, 'sub.ass'), 'w').write(f"[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: S,Montserrat ExtraBold,{TAM*esc:.0f},&H00E8F7FF,&H00E8F7FF,&H00301A14,&H80000000,0,0,0,0,100,100,0,0,1,4,3,5,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"+'\n'.join(ev)+'\n'); print(len(B), 'bloques; ancho maximo', round(mx), 'px')

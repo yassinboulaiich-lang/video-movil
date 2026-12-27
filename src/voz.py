@@ -1,7 +1,8 @@
 """voz.py: acelera 1,15, recorta silencios, respeta las pausas marcadas y crea build/voz.wav + planos.json.
 Entrada: build/palabras_crudo.json = [{txt, ini, fin}] sobre voz.mp3 (tiempos del reconocimiento)."""
 import json, os, re, subprocess, unicodedata, difflib, sys, numpy as np, soundfile as sf
-R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); B = os.path.join(R, 'build'); SR = 48000; VEL = 1.15
+from video import R, B, CFG, PLANOS, GUION
+SR = 48000; VEL = 1.15
 def norm(s): return re.sub(r'[^a-z0-9ñ]', '', ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('ñ', '~')) if not unicodedata.combining(c)).replace('~', 'ñ'))
 def alinea(crudo, guion):
     """pega los tiempos al texto exacto del guion; interpola lo que el reconocimiento no acierta"""
@@ -15,13 +16,14 @@ def alinea(crudo, guion):
     return g, T
 def procesa(entrada, crudo):
     tmp = os.path.join(B, 'v115.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', entrada, '-ac', '1', '-ar', str(SR), '-af', f'atempo={VEL}', tmp], check=True)
-    x, _ = sf.read(tmp); g, T = alinea(crudo, os.path.join(R, 'src', 'guion.txt'))
+    x, _ = sf.read(tmp); g, T = alinea(crudo, GUION)
     falta = [w for w, t in zip(g, T) if t is None]; print('palabras sin tiempo:', len(falta), falta[:12])
     P = [dict(txt=w, ini=t[0]/VEL, fin=t[1]/VEL) for w, t in zip(g, T) if t]
     h = int(.01*SR); e = np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(0, len(x)-h, h)]); u = max(e.max()*.018, 1e-4)
     trozos = []; marcas = []; pos = 0.; prev = 0
     clave = [norm(p['txt']) for p in P]
     def pausa(i):   # pausa obligatoria tras la palabra i
+        if CFG: return next((s for f, s in CFG['pausas'] if clave[max(0, i-len(f.split())+1):i+1] == [norm(q) for q in f.split()]), None)
         if clave[max(0, i-4):i+1][-5:] == ['y', 'por', 'que', 'haces', 'eso'] : return .40
         if clave[max(0, i-1):i+1] == ['te', 'espero']: return 1.20
         if clave[i+1:] == ['igualmente']: return .40
@@ -41,7 +43,7 @@ def procesa(entrada, crudo):
             if m or b-a > .35: cortes.append((a, b, m or .15))
         elif m: q = P[i]['fin']; cortes.append((q, q, m))
     ini = next((a for a, v in enumerate(voz) if v), 0)*.01; fin = (len(voz)-next((a for a, v in enumerate(voz[::-1]) if v), 0))*.01
-    y = []; mapa = []; t = 0.; cur = max(0, ini-.04)
+    e0 = CFG.get('entrada', 0.); y = [np.zeros(int(e0*SR))]; mapa = []; t = int(e0*SR)/SR; cur = max(0, ini-.04)
     for a, b, d in cortes+[(fin+.12, fin+.12, 0)]:
         if a < cur: continue
         s = x[int(cur*SR):int(a*SR)].copy(); n = min(len(s)//2, 240); s[:n] *= np.linspace(0, 1, n); s[-n:] *= np.linspace(1, 0, n) if n else 1; mapa.append((cur, a, t)); y += [s, np.zeros(int(d*SR))]; t += len(s)/SR+int(d*SR)/SR; cur = b
@@ -54,14 +56,16 @@ def procesa(entrada, crudo):
     sf.write(os.path.join(B, 'voz.wav'), y, SR); return P, len(y)/SR
 # id del plano, frase ancla
 ANCLAS = [('r1', 'El camarero te dijo'), ('r2', 'y tú le contestaste:'), ('r3', 'igualmente.'), ('5b', 'Eso fue hace cuatro'), ('6a', 'Son las tres y siete'), ('6b', 'y le sigues dando'), ('7', '¿Y por qué haces eso?'), ('9', 'De día,'), ('10', 'Pero de noche'), ('11', 'Y una cabeza'), ('s1', 'Así que baja'), ('s2', 'y saca justo'), ('13', 'lo del camarero.'), ('16', 'Unos psicólogos'), ('17', 'y los hicieron entrar'), ('18', '¿cuántos se han'), ('19', 'La verdad:'), ('f1', 'Vas por la vida'), ('20', 'pero es que los'), ('24', 'En otro estudio'), ('25', 'de lo que había'), ('r4', 'O sea, que igual'), ('21', 'Dime una vergüenza'), ('22', 'Venga, te espero.'), ('23', 'Cuesta, ¿eh?'), ('r5', 'Ah, el camarero.'), ('r6', '11 personas'), ('w1', 'Llegó a casa,'), ('w2', 'Estaba pensando'), ('29', 'Escríbela en'), ('28', 'Y si conoces'), ('27', 'Venga, que descanses.'), ('z1', '¿Qué se dice?')]
-def planos(P, dur, cola=.55):
+if CFG: ANCLAS = [tuple(a) for a in CFG['anclas']]
+def planos(P, dur, cola=CFG.get('cola', .55)):
     c = [norm(p['txt']) for p in P]; k = 0; t = []
     for _, a in ANCLAS:
+        if not a: t.append(0); continue
         q = [norm(x) for x in a.split()]; k = next((i for i in range(k, len(c)-len(q)+1) if c[i:i+len(q)] == q), None)
         if k is None: raise SystemExit('No encuentro la frase ancla: '+a)
         t.append(max(0, P[k]['ini']-.05))
     t[0] = 0; F = 30; f = [int(round(x*F)) for x in t]+[int(round((dur+cola)*F))]
     L = [dict(id=i, ancla=a, f0=f[n], f1=f[n+1], inicio=round(f[n]/F, 4), fin=round(f[n+1]/F, 4)) for n, (i, a) in enumerate(ANCLAS)]
-    json.dump(dict(fps=F, frames=f[-1], planos=L, palabras=P), open(os.path.join(R, 'planos.json'), 'w'), ensure_ascii=False, indent=1); return L
+    json.dump(dict(fps=F, frames=f[-1], planos=L, palabras=P), open(PLANOS, 'w'), ensure_ascii=False, indent=1); return L
 if __name__ == '__main__':
     P, d = procesa(sys.argv[1], json.load(open(os.path.join(B, 'palabras_crudo.json')))); print('voz procesada', round(d, 2), 's'); L = planos(P, d); print([(p['id'], p['f1']-p['f0']) for p in L])

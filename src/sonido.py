@@ -1,7 +1,8 @@
 """Musica y efectos generados por codigo, sincronizados con planos.json. Mezcla -> build/mezcla.wav"""
 import json, os, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); B = os.path.join(R, 'build'); SR = 48000; J = json.load(open(os.path.join(R, 'planos.json'))); D = J['frames']/30; N = int(D*SR); rg = np.random.default_rng(1)
+from video import R, B, PLANOS
+SR = 48000; J = json.load(open(PLANOS)); D = J['frames']/30; N = int(D*SR); rg = np.random.default_rng(1)
 PL = {p['id']: p for p in J['planos']}; dur = lambda i: PL[i]['fin']-PL[i]['inicio']; en = lambda i, k=0: PL[i]['inicio']+k*dur(i)
 def fil(x, t, f): return sosfilt(butter(2, np.array(f)/(SR/2), t, output='sos'), x)
 def tt(d): return np.arange(int(d*SR))/SR
@@ -14,8 +15,8 @@ def cuerda(f, d=.9):      # Karplus-Strong, timbre de ukelele
         m = min(n-1, len(o)-k); s = o[k-n:k-n+m+1]; o[k:k+m] = .4975*(s[:m]+s[1:m+1]) if len(s) > m else 0
     return o*np.exp(-tt(d)*2.6)
 f_ = lambda m: 440*2**((m-69)/12)
-def musica():
-    M = np.zeros(N); bpm = 116; q = 60/bpm; A = [(60, 64, 67, 72), (57, 64, 69, 72), (65, 69, 72, 77), (67, 71, 74, 79)]; mel = [76, 79, 84, 79, 81, 84, 81, 79, 77, 81, 84, 86, 83, 79, 74, 79]; C = {}
+def musica(bpm=116, A=((60, 64, 67, 72), (57, 64, 69, 72), (65, 69, 72, 77), (67, 71, 74, 79)), mel=(76, 79, 84, 79, 81, 84, 81, 79, 77, 81, 84, 86, 83, 79, 74, 79)):
+    M = np.zeros(N); q = 60/bpm; C = {}
     cu = lambda m, d=.9: C.setdefault((m, d), cuerda(f_(m), d)); t = 0; i = 0
     while t < D:
         a = A[(i//4) % 4]; b = i % 4; pon(M, np.sin(2*np.pi*f_(a[0]-24+(7 if b == 2 else 0))*tt(.35))*np.exp(-tt(.35)*7), t, .5 if b in (0, 2) else 0)

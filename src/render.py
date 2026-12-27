@@ -1,9 +1,9 @@
 """render.py <plano> <carpeta> <ancho> <alto> <muestras> <paso> [t1,t2,... | parte/partes]   (se puede cortar y reanudar)"""
 import sys, os, json, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import planos as PL; from util import *
+from video import CFG, PLANOS; PL = __import__(CFG.get('modulo', 'planos')); from util import *
 a = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 pid, out, W, H, spp, paso = a[0], a[1], int(a[2]), int(a[3]), int(a[4]), int(a[5]); sel = a[6] if len(a) > 6 else '0/1'; os.makedirs(out, exist_ok=True); FPS = 30
-J = json.load(open(os.path.join(RAIZ, 'planos.json'))) if os.path.exists(os.path.join(RAIZ, 'planos.json')) else {'planos': [], 'palabras': []}
+J = json.load(open(PLANOS)) if os.path.exists(PLANOS) else {'planos': [], 'palabras': []}
 p = next((q for q in J['planos'] if q['id'] == pid), dict(inicio=0, fin=dict(peli=1.9, fotos=4).get(pid, 2.4), f0=0, f1=dict(peli=57, fotos=4).get(pid, 72))); D = p['fin']-p['inicio']
 def w(s, d=.5):
     for q in J['palabras']:
