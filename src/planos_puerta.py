@@ -56,7 +56,7 @@ def _limon_cara(): li = limon(); return li, ojitos(li, (0, -.050, .062), .017, .
 def pa3(D, w):
     global C; C = Cam(30, 5.6); g, P_, l, n, li0 = P5._nevera(); li0.location = (0, 0, -5); li, oj, bo = _limon_cara(); caja((.20, .04, .85), (.30, .20, .07), mat('yog', '#FF9FD0', .6), None, .02); tc = w('contestar', .75); b = bocadillo('. . .', .075, cola=1); O = Onom(C, 'CRI, CRI...', 760, 1090, 64, tc-.1, .9, '#FFF7E8', '#2F8C8A', 5)
     def f(t):
-        P_.rotation_euler[2] = np.radians(118); l[0].data.energy = 26; k = E(t, .55, .9)*(1-E(t, tc-.3, tc)); q = E(t, tc, tc+.2); n.posa(pos=(0, -.84+.08*k, 0), giro=180, pecho=(8+6*k, 0, 0), cab=(4, 16*k, 8*k), cara=c_(dic(dict(CORTE, bz=.6), dict(PENA, w=.05), q), t, 3, gx=-.25+.1*k, gz=-.6, bzm=.5*k), manoI=(.32, -.14, .72), manoD=(-.52, -.20, 1.0)); s = 1+.10*pulso(t, tc-.4, .3); suelta(li, (.20, .04, .885), (0, 7*np.sin(5*t)*q, 180-20), 1.55*s); mira(oj, (0, -.050, .062), .017, .022, .5*np.sin(3*t)*(1-q), .6*(1-q)-.5*q); esc_ = max(R(t, tc-.35, .2, 1.8)*(1-E(t, D-.12, D)), 1e-3); suelta(b, (.40, -.02, 1.12), (0, 0, 180), esc_); P5._cam_nev(t, E(t, 0, D))
+        P_.rotation_euler[2] = np.radians(118); l[0].data.energy = 26; k = E(t, .55, .9)*(1-E(t, tc-.3, tc)); q = E(t, tc, tc+.2); n.posa(pos=(0, -.84+.08*k, 0), giro=180, pecho=(8+6*k, 0, 0), cab=(4, 16*k, 8*k), cara=c_(dic(dict(CORTE, bz=.6), dict(PENA, w=.05), q), t, 3, gx=-.25+.1*k, gz=-.6, bzm=.5*k), manoI=(.32, -.14, .72), manoD=(-.52, -.20, 1.0)); s = 1+.10*pulso(t, tc-.4, .3); suelta(li, (.20, .04, .885), (0, 7*np.sin(5*t)*q, 180-20), 1.55*s); mira(oj, (0, -.050, .062), .017, .022, .5*np.sin(3*t)*(1-q), .6*(1-q)-.5*q); esc_ = max(R(t, tc-.35, .2, 1.8)*(1-E(t, D-.12, D)), 1e-3); suelta(b, (.27, -.02, 1.11), (0, 0, 180), esc_); P5._cam_nev(t, E(t, 0, D))
     P5.C = C; return f
 # ---------- hace diez segundos ----------
 def pv1(D, w):
@@ -226,7 +226,7 @@ def pq1(D, w):
 def _ondas(k): return None
 def pq2(D, w):
     global C; C = Cam(38, 6.3); _sof(); n = nico(); m = megafono(); tj = w('tijeras', .5); O = Onom(C, '¡VOY POR LAS\nTIJERAS!', 540, 385, 92, .05, D, '#FFF7E8', '#F0383A', -4, tiem=1.5); T_, L = tijeras(); an = [torno((0, 0, 0), [(.16, 0), (.18, .02)], mat('ond', '#FFD84A', .6, emis=1.), None, 36, (90, 0, 0)) for _ in range(0)]
-    def f(t): g = .5+.5*abs(np.sin(13*t)); n.posa(pos=(-.22, .30, 0), giro=22, pecho=(-6, 0, 0), cab=(-4+2*np.sin(26*t), 0, 0), cara=c_(dict(open=.10*g, w=.10, smile=.2, brol=-14, bz=.3), 0, 0, lid=.35), **MEG, manoI=(.34, -.10, .60), **PIE); pon_meg(m, n, 58); k = R(t, tj-.08, .22, 2.); corta(L, 10+18*abs(np.sin(9*t))); suelta(T_, (.50, -.10, 1.62), (0, 14*np.sin(6*t), -8), max(k, 1e-3)*1.05); C.pon((.05, -3.5+.3*E(t, 0, D), 1.45), (.08, .2, 1.32), t, .012*g)
+    def f(t): g = .5+.5*abs(np.sin(13*t)); n.posa(pos=(-.22, .30, 0), giro=22, pecho=(-6, 0, 0), cab=(-4+2*np.sin(26*t), 0, 0), cara=c_(dict(open=.10*g, w=.10, smile=.2, brol=-14, bz=.3), 0, 0, lid=.35), **MEG, manoI=(.34, -.10, .60), **PIE); pon_meg(m, n, 58); k = R(t, tj-.08, .22, 2.); corta(L, 10+18*abs(np.sin(9*t))); suelta(T_, (.52, -.10, 1.36), (0, 14*np.sin(6*t), -8), max(k, 1e-3)*1.05); C.pon((.05, -3.5+.3*E(t, 0, D), 1.45), (.08, .2, 1.32), t, .012*g)
     return f
 def pq3(D, w):
     global C; C = Cam(36, 6.3); _sof(); n = nico(); m = megafono(); X = [extra(1), extra(2), extra(4)]; tr = w('raro', .6); O = Onom(C, '¿¿...??', 540, 345, 96, .25, D, '#2B2340', '#FFD84A', 4)
@@ -268,7 +268,7 @@ def pz2(D, w):
     return f
 def pz3(D, w):
     global C; C = Cam(40, 5.6); _sof(); n = nico(); I = Idea(); T_, L_ = tijeras(); g = nube_idea(); T_.parent = g; T_.location = (0, -.16, .04); T_.scale = (.70,)*3; L = luz((.1, -.8, 2.0), (0, .6, 1.2), 0, .5, '#FFE27A', sombra=False); O = Onom(C, '¡¡LAS TIJERAS!!', 540, 1080, 86, .08, D, '#FFF7E8', '#F0383A', -3, tiem=1.)
-    def f(t): k = R(t, .04, .22, 1.8); K = min(max(k, 0), 1); n.posa(pos=(-.28, .55, .10*pulso(t, .04, .3)), **SOFA, giro=4, cab=(-6*K, 0, 4), cara=c_(dic(CORTE, dict(FELIZ, open=.15, bz=1.), K), 0, 0, gz=.5*K, gx=.3), manoI=(.38, -.22, .70+.66*K), dedI=(.05, -.1, 1), palI=(0, -1, 0), manoD=(-.40, -.20, .66+.40*K)); I.posa((.50, .55, .44+.08*abs(np.sin(9*t))), t, 1.05, -10, 2.2, 1, -.6); corta(L_, 12+16*abs(np.sin(11*t))); suelta(g, (.36, .30, 1.80), (0, 5*np.sin(8*t), 0), max(k, 1e-3)*.80); L.data.energy = 30*K; C.pon((.05, -3.3+.3*E(t, 0, D), 1.52), (.08, .4, 1.40), t, golpe(t, .10, .02))
+    def f(t): k = R(t, .04, .22, 1.8); K = min(max(k, 0), 1); n.posa(pos=(-.28, .55, .10*pulso(t, .04, .3)), **SOFA, giro=4, cab=(-6*K, 0, 4), cara=c_(dic(CORTE, dict(FELIZ, open=.15, bz=1.), K), 0, 0, gz=.5*K, gx=.3), manoI=(.38, -.22, .70+.66*K), dedI=(.05, -.1, 1), palI=(0, -1, 0), manoD=(-.40, -.20, .66+.40*K)); I.posa((.50, .55, .44+.08*abs(np.sin(9*t))), t, 1.05, -10, 2.2, 1, -.6); corta(L_, 12+16*abs(np.sin(11*t))); suelta(g, (.36, .30, 1.80), (0, 5*np.sin(8*t), 0), max(k, 1e-3)*.80); L.data.energy = 8*K; C.pon((.05, -3.3+.3*E(t, 0, D), 1.52), (.08, .4, 1.40), t, golpe(t, .10, .02))
     return f
 def pz4(D, w): return _salta(D, w)
 def pz5(D, w):
