@@ -1,0 +1,293 @@
+{
+ "modulo": "planos_puerta",
+ "salida": "a_que_venia_yo.mp4",
+ "entrada": 0.32,
+ "cola": 0.35,
+ "ocultar": [
+  "a1"
+ ],
+ "pausas": [
+  [
+   "venia yo",
+   0.6
+  ],
+  [
+   "de pie",
+   0.25
+  ],
+  [
+   "contestar",
+   0.45
+  ],
+  [
+   "es nico",
+   0.25
+  ],
+  [
+   "clarisima",
+   0.4
+  ],
+  [
+   "con decision",
+   0.25
+  ],
+  [
+   "cruzo la puerta",
+   0.5
+  ],
+  [
+   "se acabo",
+   0.3
+  ],
+  [
+   "vacio",
+   0.8
+  ],
+  [
+   "un cajon",
+   0.25
+  ],
+  [
+   "es aqui",
+   0.3
+  ],
+  [
+   "abre otro",
+   0.3
+  ],
+  [
+   "tampoco",
+   0.45
+  ],
+  [
+   "disimular",
+   0.5
+  ],
+  [
+   "de quien",
+   0.3
+  ],
+  [
+   "vive solo",
+   0.5
+  ],
+  [
+   "papeles",
+   0.25
+  ],
+  [
+   "para que",
+   0.55
+  ],
+  [
+   "viejo",
+   0.4
+  ],
+  [
+   "tranquilo",
+   0.3
+  ],
+  [
+   "de la puerta",
+   0.45
+  ],
+  [
+   "una serie",
+   0.4
+  ],
+  [
+   "capitulo",
+   0.4
+  ],
+  [
+   "archiva",
+   0.3
+  ],
+  [
+   "la mision",
+   0.55
+  ],
+  [
+   "esta estudiado",
+   0.3
+  ],
+  [
+   "la cabeza",
+   0.5
+  ],
+  [
+   "que hacer",
+   0.4
+  ],
+  [
+   "levantarte",
+   0.25
+  ],
+  [
+   "las tijeras",
+   0.4
+  ],
+  [
+   "raro",
+   0.3
+  ],
+  [
+   "se te olvido",
+   0.35
+  ],
+  [
+   "pensaste",
+   0.35
+  ],
+  [
+   "sentada",
+   0.5
+  ],
+  [
+   "tu hoy",
+   0.55
+  ],
+  [
+   "al sofa",
+   0.3
+  ],
+  [
+   "se sienta",
+   0.6
+  ]
+ ],
+ "anclas": [
+  [
+   "a1",
+   ""
+  ],
+  [
+   "a2",
+   "Estás en la"
+  ],
+  [
+   "a3",
+   "Mirando la nevera"
+  ],
+  [
+   "v1",
+   "Este es Nico."
+  ],
+  [
+   "v2",
+   "Hace diez segundos,"
+  ],
+  [
+   "v3",
+   "Se levantó con"
+  ],
+  [
+   "v4",
+   "Cruzó la puerta..."
+  ],
+  [
+   "v5",
+   "Vacío."
+  ],
+  [
+   "b1",
+   "Abre un cajón."
+  ],
+  [
+   "b2",
+   "Abre otro."
+  ],
+  [
+   "b3",
+   "Se come una"
+  ],
+  [
+   "b4",
+   "¿Delante de quién?"
+  ],
+  [
+   "c1",
+   "Cerebrito revisa sus"
+  ],
+  [
+   "c2",
+   "No pone para"
+  ],
+  [
+   "p1",
+   "¿Te estás haciendo"
+  ],
+  [
+   "p2",
+   "Se llama el"
+  ],
+  [
+   "p3",
+   "Tu cerebro guarda"
+  ],
+  [
+   "p4",
+   "Y al cruzar"
+  ],
+  [
+   "p5",
+   "Lo de antes"
+  ],
+  [
+   "p6",
+   "Y tú te"
+  ],
+  [
+   "e1",
+   "Está estudiado."
+  ],
+  [
+   "e2",
+   "Y pasa más"
+  ],
+  [
+   "q1",
+   "¿Qué hacer?"
+  ],
+  [
+   "q2",
+   "\"Voy por las"
+  ],
+  [
+   "q3",
+   "Sí, pareces raro."
+  ],
+  [
+   "q4",
+   "Pero llegas con"
+  ],
+  [
+   "q5",
+   "¿Y si ya"
+  ],
+  [
+   "q6",
+   "A veces, la"
+  ],
+  [
+   "z1",
+   "Cuéntame: ¿qué fuiste"
+  ],
+  [
+   "z2",
+   "Nico vuelve al"
+  ],
+  [
+   "z3",
+   "¡Las tijeras!"
+  ],
+  [
+   "z4",
+   "Se levanta con"
+  ],
+  [
+   "z5",
+   "Cruza la puerta..."
+  ]
+ ]
+}

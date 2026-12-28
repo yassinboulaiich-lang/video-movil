@@ -1,0 +1,245 @@
+{
+ "modulo": "planos_punto",
+ "salida": "por_que_con_punto.mp4",
+ "entrada": 0.32,
+ "cola": 0.35,
+ "ocultar": [
+  "a1"
+ ],
+ "pausas": [
+  [
+   "ok con punto",
+   0.45
+  ],
+  [
+   "nunca pone punto",
+   0.45
+  ],
+  [
+   "es nico",
+   0.25
+  ],
+  [
+   "con chiste",
+   0.3
+  ],
+  [
+   "contestado",
+   0.4
+  ],
+  [
+   "punto grita",
+   0.45
+  ],
+  [
+   "desde marzo",
+   0.4
+  ],
+  [
+   "pasa algo",
+   0.2
+  ],
+  [
+   "lo borra tambien",
+   0.4
+  ],
+  [
+   "esta escribiendo",
+   0.45
+  ],
+  [
+   "ya no esta escribiendo",
+   0.5
+  ],
+  [
+   "el nombre",
+   0.5
+  ],
+  [
+   "nos pasa",
+   0.4
+  ],
+  [
+   "ni voz",
+   0.25
+  ],
+  [
+   "los rellena",
+   0.35
+  ],
+  [
+   "lo peor",
+   0.45
+  ],
+  [
+   "en serio",
+   0.35
+  ],
+  [
+   "la realidad",
+   0.4
+  ],
+  [
+   "una moneda",
+   0.45
+  ],
+  [
+   "que hacer",
+   0.35
+  ],
+  [
+   "el bano",
+   0.4
+  ],
+  [
+   "una vez",
+   0.35
+  ],
+  [
+   "el jaja",
+   0.45
+  ],
+  [
+   "otra persona",
+   0.4
+  ],
+  [
+   "la otra",
+   0.45
+  ],
+  [
+   "el sueno",
+   0.4
+  ],
+  [
+   "te leo",
+   0.3
+  ]
+ ],
+ "anclas": [
+  [
+   "a1",
+   ""
+  ],
+  [
+   "a2",
+   "¿Por qué con"
+  ],
+  [
+   "a3",
+   "Nunca pone"
+  ],
+  [
+   "v1",
+   "Este es Nico."
+  ],
+  [
+   "v2",
+   "Ha mandado un"
+  ],
+  [
+   "v3",
+   "Y le han"
+  ],
+  [
+   "c1",
+   "Cerebrito ya tiene"
+  ],
+  [
+   "c2",
+   "\"Algo le"
+  ],
+  [
+   "c3",
+   "Mira ese punto."
+  ],
+  [
+   "n1",
+   "Nico relee"
+  ],
+  [
+   "n2",
+   "Escribe: \"¿Te"
+  ],
+  [
+   "n3",
+   "\"Está escribiendo\"..."
+  ],
+  [
+   "m1",
+   "A estas alturas,"
+  ],
+  [
+   "m2",
+   "y se ha cambiado"
+  ],
+  [
+   "p1",
+   "¿Por qué nos"
+  ],
+  [
+   "p2",
+   "Porque un mensaje"
+  ],
+  [
+   "p3",
+   "Y a tu cerebro"
+  ],
+  [
+   "p4",
+   "Y cuando tienes"
+  ],
+  [
+   "e1",
+   "Hay un estudio"
+  ],
+  [
+   "e2",
+   "La gente creía"
+  ],
+  [
+   "e3",
+   "¿La realidad?"
+  ],
+  [
+   "e4",
+   "Casi como lanzar"
+  ],
+  [
+   "q1",
+   "¿Qué hacer?"
+  ],
+  [
+   "q2",
+   "Va con prisa."
+  ],
+  [
+   "q3",
+   "Está en el"
+  ],
+  [
+   "q4",
+   "Y si sigues"
+  ],
+  [
+   "q5",
+   "Una vez."
+  ],
+  [
+   "z1",
+   "Por cierto, ¿sabes"
+  ],
+  [
+   "z2",
+   "Llevaba la compra"
+  ],
+  [
+   "z3",
+   "¿Cuál es el"
+  ],
+  [
+   "z4",
+   "Te leo."
+  ]
+ ]
+}

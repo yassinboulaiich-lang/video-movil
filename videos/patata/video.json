@@ -1,0 +1,217 @@
+{
+ "modulo": "planos_patata",
+ "salida": "la_cancion_pegada.mp4",
+ "entrada": 0.32,
+ "cola": 0.35,
+ "ocultar": [
+  "a1"
+ ],
+ "pausas": [
+  [
+   "del amor",
+   0.55
+  ],
+  [
+   "la manana",
+   0.2
+  ],
+  [
+   "un concierto",
+   0.5
+  ],
+  [
+   "es nico",
+   0.25
+  ],
+  [
+   "madruga",
+   0.4
+  ],
+  [
+   "es cerebrito",
+   0.25
+  ],
+  [
+   "tiene microfono",
+   0.5
+  ],
+  [
+   "la cancion",
+   0.3
+  ],
+  [
+   "un trozo",
+   0.3
+  ],
+  [
+   "lo repite",
+   0.35
+  ],
+  [
+   "veces",
+   0.55
+  ],
+  [
+   "se te pega",
+   0.4
+  ],
+  [
+   "oido mucho",
+   0.35
+  ],
+  [
+   "al play",
+   0.45
+  ],
+  [
+   "en ella",
+   0.6
+  ],
+  [
+   "el volumen",
+   0.6
+  ],
+  [
+   "se quita",
+   0.45
+  ],
+  [
+   "mastica chicle",
+   0.45
+  ],
+  [
+   "por dentro",
+   0.45
+  ],
+  [
+   "el final",
+   0.35
+  ],
+  [
+   "funciona",
+   0.5
+  ],
+  [
+   "nico mastica",
+   0.5
+  ],
+  [
+   "silencio",
+   0.9
+  ],
+  [
+   "que paz",
+   0.8
+  ],
+  [
+   "ahora mismo",
+   0.35
+  ],
+  [
+   "a todos",
+   0.5
+  ],
+  [
+   "apaga el microfono",
+   0.9
+  ]
+ ],
+ "anclas": [
+  [
+   "a1",
+   ""
+  ],
+  [
+   "a2",
+   "Son las dos"
+  ],
+  [
+   "a3",
+   "y en tu"
+  ],
+  [
+   "v1",
+   "Este es Nico."
+  ],
+  [
+   "v2",
+   "Este es Cerebrito."
+  ],
+  [
+   "r1",
+   "Lo peor es"
+  ],
+  [
+   "r2",
+   "Se sabe un"
+  ],
+  [
+   "r3",
+   "Cuatrocientas veces."
+  ],
+  [
+   "p1",
+   "¿Por qué se"
+  ],
+  [
+   "p2",
+   "Porque es fácil,"
+  ],
+  [
+   "p3",
+   "Y cuando tu"
+  ],
+  [
+   "p4",
+   "Si intentas no"
+  ],
+  [
+   "p5",
+   "sube el volumen."
+  ],
+  [
+   "q1",
+   "¿Cómo se quita?"
+  ],
+  [
+   "q2",
+   "En serio, está"
+  ],
+  [
+   "q3",
+   "a tu cerebro le"
+  ],
+  [
+   "q4",
+   "O escucha la"
+  ],
+  [
+   "q5",
+   "A mucha gente"
+  ],
+  [
+   "s1",
+   "Nico mastica."
+  ],
+  [
+   "s2",
+   "Qué paz."
+  ],
+  [
+   "z1",
+   "¿Cuál tienes pegada"
+  ],
+  [
+   "z2",
+   "Escríbela, y así"
+  ],
+  [
+   "z3",
+   "Cerebrito apaga el"
+  ],
+  [
+   "z4",
+   "y lo vuelve"
+  ]
+ ]
+}
