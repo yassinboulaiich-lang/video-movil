@@ -1,6 +1,7 @@
 """Musica original por codigo, en estereo y con partes que siguen la historia.
 partes: lista de (segundo de inicio, estilo) con estilo A (alegre), B (intriga), T (tension que crece) o C (luminosa)."""
 import numpy as np
+from scipy.ndimage import uniform_filter1d
 from sonido import SR, N, D, fil, cuerda, f_, tt
 r = np.random.default_rng(7)
 # un acorde por compas: (bajo, notas). Tonalidad de fa
@@ -59,4 +60,4 @@ def componer(partes, bpm=126):
     M += wet*.16*np.sqrt((M**2).mean())/np.sqrt((wet**2).mean())*2; M = np.stack([fil(M[:, c], 'highpass', 55) for c in (0, 1)], 1); s = np.sqrt((M**2).mean()); return (np.tanh(M/(s*3.5))*s*3.5)[:N]
 def bajo_voz(M, act, rv, voz=-18.5, hueco=-12.5):
     """nivela la musica respecto a la voz (dB) y la deja respirar cuando nadie habla"""
-    e = np.clip(np.convolve(act.astype(float), np.ones(int(.25*SR))/int(.25*SR), 'same')*1.6, 0, 1); return M*(rv/np.sqrt((M**2).mean())*10**((hueco+(voz-hueco)*e)/20))[:, None]
+    e = np.clip(uniform_filter1d(act.astype(float), int(.25*SR), mode='constant')*1.6, 0, 1); return M*(rv/np.sqrt((M**2).mean())*10**((hueco+(voz-hueco)*e)/20))[:, None]
