@@ -115,7 +115,7 @@ def pa3(D, w):
     def f(t):
         q = grito(t, 1.); pon(t, **q); mi = P(t, (.15, .6), (.35, .6), (.45, -.9), (tc-.05, -.9), (tc+.08, 0)); k = E(t, tc-.05, tc+.1); en_mano(n, ch, t, r=(0, 4*np.sin(30*t)*(1-k), 14), gx=mi, gz=.3*(1-k), ab=.12+.35*k, an=.7, ceja=-20, sube=.7+.5*k, lid=pulso(t, .38, .12)); o = AS(ch.g.location); s = R(t, tc, .22, 1.8); suelta(b, (o[0]+.02, o[1]-.10, o[2]+.60+.01*np.sin(6*t)), (0, -5, 6), max(s, 1e-3)*.95)
         for i, g in enumerate(go): u = (t*1.3+i*.33) % 1; g.location = (o[0]+(-.115 if i % 2 else .115), o[1]-.06, o[2]+.32-.22*u); g.scale = (.011, .011, .016)
-        C.pon((o[0]*.6-.14, -2.10+.10*E(t, 0, D), 1.55), (-.20, .0, 1.55), t, 0, foco=1.80)
+        C.pon((o[0]*.6-.14, -2.42+.10*E(t, 0, D), 1.50), (-.16, .0, 1.47), t, 0, foco=2.12)
     return f
 # ---------- la escena de ayer ----------
 def _ayer():
@@ -231,7 +231,7 @@ def pc2(D, w):
             for j in range(18): a = (i/13-.5); b = j/17; X.append((.32+a*(.38+.45*b)+.55*b*q, -.60+.28*b+.09*np.sin(6*b*1.6-10*t+4*a)*b*q, RZ+.90-(.74-.38*b*q)*b+.05*np.sin(9*b-9*t+3*a)*b*q))
         sube(ca, X); c.posa(pos=(-.52, -1.95, .60), giro=26, cuerpo=(6, 0, 0), manoD=(-.33, -.12, .30), manoI=(.20, -.26, .30+.03*np.sin(20*t)), cara=c_(dict(PICARO, open=.03+.07*abs(np.sin(14*t))*(t < td+.6), w=.09), t, 2, gx=.6, gz=-.1)); pone(bo, c.M['cab'], (.03, 0, .575), (-6, 12, 0)); pone(me, Matrix.Translation(c.mano('I')), (0, -.04, .02), (12, 64, 0)); me.scale = (.85,)*3
         for i, o in enumerate(ho): u = (t*1.1+i*.137) % 1; suelta(o, (-1.5+3.2*u, -1.3-.3*(i % 3), .5+1.6*(i*.37 % 1)+.12*np.sin(7*u+i)), (200*u*(i % 3), 300*u, 40*i), q+1e-3)
-        C.pon((.06, -4.95+.35*E(t, td-.1, D), 1.36), (.03, -1., 1.25), t, golpe(t, tr, .014)+golpe(t, td, .02))
+        C.pon((.02, -5.3+.35*E(t, td-.1, D), 1.36), (-.03, -1., 1.25), t, golpe(t, tr, .014)+golpe(t, td, .02))
     puf_ = torno((-.52, -1.95, 0), [(.26, 0), (.26, .60)], mat('puf', '#FFC94D', .9, ruido=.05)); return f
 # ---------- por que ----------
 def pp1(D, w):
@@ -333,7 +333,7 @@ def pq3(D, w):
     te = vacio(); b1 = bocadillo('HOLA', .115, '#FFFFFF', '#2B2340', -1); b1.parent = te; gl = vacio(); bola((0, 0, .25), (.19, .19, .23), mat('globo', '#FF4D67', .25, emis=.1), gl); torno((0, 0, 0), [(.03, 0), (.005, .035)], mat('globo', '#FF4D67', .25, emis=.1), gl, 14); cil((0, 0, -.16), .005, .32, mat('neg', '#2B2340', .6), gl, n=6); O = Onom(C, '¡POP!', 270, 480, 84, T[0], .45, '#2B2340', '#FFD84A', -8); O2 = Onom(C, '¡POP!', 800, 420, 84, T[1], .5, '#FFF7E8', '#6C5BB0', 8)
     def f(t):
         for g, q in zip(pe, T): g.location.z = -.05+.79*R(t, q-.12, .25, 1.4)
-        k0, k1 = R(t, T[0], .25, 1.6), R(t, T[1], .25, 1.6); suelta(te, (-.47, -1.5, 1.06+.03*np.sin(6*t)), (0, 4*np.sin(5*t), 0), max(k0, 1e-3)); suelta(gl, (.47, -1.5, 1.12+.05*np.sin(3*t)+.0*k1), (0, 6*np.sin(3*t), 0), max(k1, 1e-3)*1.05); m = P(t, (T[0]-.1, 0), (T[0]+.1, -1), (T[1]-.1, -1), (T[1]+.1, 1), (D-.35, 1), (D-.15, 0)); a = E(t, .1, .4); n.posa(pos=(0, -.55, .0), giro=0, cab=(2, 6*m, 26*m), cara=c_(dict(smile=.1, w=.05, bz=.5, bzp=.6), t, 1, gx=.75*m, gz=-.1), manoI=(.12, -.36, .92*a+.5*(1-a)), dedI=(-.5, -.2, .9), palI=(0, 1, 0), codoI=(.5, .1, -1), manoD=(-.10, -.32, .72), dedD=(1, -.2, .1), palD=(0, 1, 0), **PIE); C.pon((0, -5.2+.2*E(t, 0, D), 1.48), (0, -1., 1.20), t)
+        k0, k1 = R(t, T[0], .25, 1.6), R(t, T[1], .25, 1.6); suelta(te, (-.47, -1.5, 1.06+.03*np.sin(6*t)), (0, 4*np.sin(5*t), 0), max(k0, 1e-3)); suelta(gl, (.47, -1.5, 1.12+.05*np.sin(3*t)+.0*k1), (0, 6*np.sin(3*t), 0), max(k1, 1e-3)*1.05); m = P(t, (T[0]-.1, 0), (T[0]+.1, -1), (T[1]-.1, -1), (T[1]+.1, 1), (D-.35, 1), (D-.15, 0)); a = E(t, .1, .4); n.posa(pos=(0, -.55, .0), giro=0, cab=(2, 6*m, 26*m), cara=c_(dict(smile=.1, w=.05, bz=.5, bzp=.6), t, 1, gx=.75*m, gz=-.1), manoI=(.12, -.36, .92*a+.5*(1-a)), dedI=(-.5, -.2, .9), palI=(0, 1, 0), codoI=(.5, .1, -1), manoD=(-.10, -.32, .72), dedD=(1, -.2, .1), palD=(0, 1, 0), **PIE); C.pon((.05, -5.75+.2*E(t, 0, D), 1.48), (.05, -1., 1.20), t)
     return f
 def pq4(D, w):
     global C; C = Cam(39, 5.6); _salon(); sofa((0, -.45, 0), '#5B8FC0', '#7DAEDB'); n = nico(); m = rival(); tz = []; tc = w('calma', .66)
@@ -383,8 +383,8 @@ def pz3(D, w):
         q = E(t, t1, D-.1); C.pon(tuple(AS((.04, -2.55, 1.54))*(1-q)+AS(CAM0[0])*q), tuple(AS((.06, .3, 1.42))*(1-q)+AS(CAM0[1])*q), t, foco=2.6*(1-q)+3.0*q)
     return f
 def pportada(D, w):
-    global C; C = Cam(36, 5.6); n, pon = _ducha(); _estante(); ch = Champu(); ro = luz((-.6, -2.4, 1.2), (0, .3, 1.4), 26, .8, '#FF7060', sombra=False); G = Gotas(C, -.3, 6); O = [Onom(C, s_, 540, y, h, -1, 9, c, None, 0, star=False) for s_, y, h, c in (('¿GANASTE LA', 325, 104, '#FFF7E8'), ('DISCUSIÓN?', 435, 118, '#FFC24B'))]
-    def f(t): pon(.4, **grito(.1, 1.)); en_mano(n, ch, 0, gx=.7, gz=.5, ab=.7, ceja=-18, sube=1, esc=1.35); C.pon((-.06, -2.75, 1.64), (-.06, .3, 1.54), 0.)
+    global C; C = Cam(36, 5.6); n, pon = _ducha(); _estante(); ch = Champu(); ro = luz((-.6, -2.4, 1.2), (0, .3, 1.4), 26, .8, '#FF7060', sombra=False); O = [Onom(C, '¿GANASTE LA\nDISCUSIÓN?', 540, 400, 108, -1, 9, '#FFF7E8', '#F0383A', -4, d=.62)]
+    def f(t): pon(.4, **grito(.1, 1.)); en_mano(n, ch, 0, gx=.7, gz=.5, ab=.7, ceja=-18, sube=1, esc=1.35); C.pon((-.06, -2.95, 1.70), (-.06, .3, 1.60), 0.)
     return f
 def pfilme(D, w):
     """la escena de ayer en apaisado, para proyectarla en el techo del plano p3"""
