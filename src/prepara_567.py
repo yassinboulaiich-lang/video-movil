@@ -64,7 +64,7 @@ for vid, d in V.items():
     if n == 5:      # fuera "nueve de cada diez veces": se corta en los puntos de menos energia
         tmp = f'{B}/voz5_cortada.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, '-ac', '1', '-ar', '48000', tmp], check=True); x, sr = sf.read(tmp)
         def valle(a, b): h = int(.012*sr); k = min(range(int(a*sr), int(b*sr), 48), key=lambda i: (x[i:i+h]**2).mean()); return k+h//2
-        i0, i1 = valle(39.98, 40.12), valle(41.36, 41.58); f = 480; a, b = x[:i0].copy(), x[i1:].copy(); a[-f:] *= np.linspace(1, 0, f); b[:f] *= np.linspace(0, 1, f); sf.write(tmp, np.r_[a, b], sr); q = (i1-i0)/sr; print('corte voz5', i0/sr, i1/sr)
+        i0, i1 = valle(40.04, 40.08), valle(41.36, 41.58); f = 1200; a, b = x[:i0].copy(), x[i1:].copy(); a[-f:] *= np.linspace(1, 0, f); b[:f] *= np.linspace(0, 1, f); sf.write(tmp, np.r_[a, b], sr); q = (i1-i0)/sr; print('corte voz5', i0/sr, i1/sr)
         W = [w for w in W if not (39.98 <= w['ini'] < 41.36)]; [w.update(ini=w['ini']-q, fin=w['fin']-q) for w in W if w['ini'] >= 41.36]; ent = tmp
     json.dump(W, open(f'{B}/palabras_crudo.json', 'w'), ensure_ascii=False); open(f'{D}/guion.txt', 'w').write(d['guion']+'\n')
     json.dump(dict(modulo='planos_'+vid, salida=d['salida'], entrada=.32, cola=.35, ocultar=d['ocultar'], pausas=[[''.join(c for c in __import__('unicodedata').normalize('NFD', f) if not __import__('unicodedata').combining(c)), s] for f, s in d['pausas']], anclas=[list(a) for a in d['anclas']]), open(f'{D}/video.json', 'w'), ensure_ascii=False, indent=1)
