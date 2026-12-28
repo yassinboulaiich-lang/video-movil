@@ -71,7 +71,7 @@ def pa3(D, w):
         k = R(t, .10, .3, 1.4); K = min(k, 1); j = abs(np.sin(8*t)); F_.act(t, K, 330); n.posa(pos=(0, 0, -.12), cab=(0, 3*np.sin(8*t), 0), cara=c_(dict(PENA, open=0, w=.07, lid=.25, bz=.5), t, 1, gz=.95, gx=.4*np.sin(4*t)), **OREJ, **PIE); z = 1.485; es.location = (0, 0, z-.03); [setattr(o, 'location', (.33*np.sin(q), -.33*np.cos(q), z-.03)) for o, q in zip(lu, np.linspace(-1.4, 1.4, 9))]
         c.posa(pos=(-.12, -.05, z+.05*j*K-.5*(1-K)), giro=10*np.sin(4*t), cuerpo=(-5, 8*np.sin(8*t), 0), manoD=(-.17, -.31, .38), manoI=(.36, -.06, .44+.06*np.sin(8*t)), cara=c_(dict(FELIZ, brol=-10), 0, 0, open=.10*canta_(t))); en_micro(m, c.mano('D'), (-16, 0, 0), .62); pa.posa((.20, .02, z+.20+.05*abs(np.sin(8*t+1))-.6*(1-K)), t, .30, 0, 0, canta_(t)); N.act(t, (0, 0, 1.55), K, .55, .55, .7, 1.0); suelta(di, (0, .45, 2.42+.6*(1-K)), (0, 0, 160*t), .9)
         for i, g in enumerate(ma): suelta(g, (-.75+.30*i, -.95-.05*(i % 2), .62+.06*np.sin(9*t+i*1.3)+.10*(i in (0, 5))), (0, 10*np.sin(5*t+i), 0), .0001 if .3 < abs(-.75+.30*i) < .3 else 1.)
-        C.pon((0, -4.6+.40*E(t, 0, D), 1.64), (0, 0, 1.56), t, .006*j+golpe(t, tc, .015), foco=4.3)
+        C.pon((0, -4.6+.40*E(t, 0, D), 1.62), (0, 0, 1.48), t, .006*j+golpe(t, tc, .015), foco=4.3)
     return f
 # ---------- presentaciones ----------
 def pv1(D, w):
