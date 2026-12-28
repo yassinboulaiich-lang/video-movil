@@ -293,5 +293,5 @@ def pz4(D, w):
     return f
 def pportada(D, w):
     global C; C = Cam(36, 5.6); _sof(); n = nico(); mo = movil(); P_ = Punto(); O = Onom(C, '¿POR QUÉ\nCON PUNTO?', 540, 400, 118, -1, 9, '#FFF7E8', '#F0383A', -4, d=.62)
-    def f(t): base(n, 0, pos=(-.30, .45, 0), giro=10, cab=(2, 0, 4), cara=c_(dict(SUSTO, open=.08, w=.07), 0, 0, gx=.7, gz=-.1), manoI=(.36, -.24, 1.16), dedI=(-.3, -.5, .8), palI=(-.6, -.6, 0)); telf(n, mo); P_.posa((.50, -.35, 1.12), .30, gx=-.7, gz=.1, ab=.25, an=1, giro=-14); C.pon((0, -3.0, 1.66), (0, .4, 1.56), 0., foco=3.4)
+    def f(t): base(n, 0, pos=(-.34, .45, 0), giro=10, cab=(2, 0, 4), cara=c_(dict(SUSTO, open=.08, w=.07), 0, 0, gx=.7, gz=-.1), manoI=(.36, -.24, 1.16), dedI=(-.3, -.5, .8), palI=(-.6, -.6, 0)); telf(n, mo); P_.posa((.36, -.35, 1.50), .235, gx=-.7, gz=.1, ab=.25, an=1, giro=-14); C.pon((0, -3.0, 1.66), (0, .4, 1.56), 0., foco=3.4)
     return f
