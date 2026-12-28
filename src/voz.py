@@ -35,6 +35,10 @@ def procesa(entrada, crudo):
             while j < len(voz) and not voz[j]: j += 1
             sil.append((k*.01, j*.01)); k = j
         else: k += 1
+    if CFG:      # si el reconocimiento empieza la palabra dentro de un silencio, se lleva al final de ese silencio
+        for i, p in enumerate(P):
+            for q, r in sil:
+                if r-q > .12 and q-.25 <= p['ini'] < r and r < p['fin']: p['ini'] = r-.02
     cortes = []
     for i in range(len(P)-1):
         c = [(max(0, min(b, P[i+1]['ini']+.15)-max(a, P[i]['fin']-.15)), a, b) for a, b in sil if b > P[i]['fin']-.15 and a < P[i+1]['ini']+.15 and b-a >= .04]; m = pausa(i)
