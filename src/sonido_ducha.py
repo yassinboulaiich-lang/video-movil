@@ -1,6 +1,7 @@
 """Sonido de "¿Ganaste la discusión?": musica y efectos por codigo, con los mismos tiempos que la imagen."""
 import sonido_cinco as SC
 from sonido_cinco import *
+import musica as MU
 def campana(t, g=.5, n=1):
     """campana de boxeo"""
     for k in range(n): u = tt(.9); ef('campana de boxeo', t+.17*k, sum(a*np.sin(2*np.pi*f*u)*np.exp(-u*d) for f, a, d in ((830, 1., 5), (1245, .6, 7), (2010, .5, 9), (2790, .35, 13)))+.5*np.r_[ruido(.02, 1500, 8000), np.zeros(len(u)-int(.02*SR))], g*.6)
@@ -47,10 +48,10 @@ def efectos():
     u = tt(.6); [ef('chirrido', e('z1')+.1+.92*k, np.sin(2*np.pi*np.cumsum(620+90*np.sin(2*np.pi*1.7*u))/SR)*np.sin(np.pi*u/.6)**2, .05) for k in range(3)]; pum(pw('z1', 'confiesa', .06), .5); T = pw('z1', 'quién', .28); whoosh(T-.12, .25, .3); pum(T, .7); rie(pw('z1', 'sin', .6)+.15); rie(e('z2')+.28, .22); pop(e('z2')+.28, 520, .3); agua('z2', .03)
     T = pw('z3', 'nada', .27); ef('cremallera', T+.20, ruido(.22, 1500, 8000)*(np.sign(np.sin(2*np.pi*np.cumsum(60+160*tt(.22)/.22)/SR)) > 0), .32)
 if __name__ == '__main__':
-    v, _ = sf.read(os.path.join(B, 'voz.wav')); v = np.r_[v, np.zeros(max(0, N-len(v)))][:N]; m = musica(132, ((60, 65, 69, 72), (62, 65, 70, 74), (58, 62, 65, 70), (60, 64, 67, 70)), (77, 81, 84, 81, 82, 86, 82, 77, 79, 82, 86, 84, 82, 79, 76, 79)); efectos()
-    act = np.abs(v) > .02*np.abs(v).max(); rv = np.sqrt((v[act]**2).mean()); m *= rv*10**(-20/20)/np.sqrt((m**2).mean()); env = np.convolve(act.astype(float), np.ones(int(.12*SR))/int(.12*SR), 'same')
+    v, _ = sf.read(os.path.join(B, 'voz.wav')); v = np.r_[v, np.zeros(max(0, N-len(v)))][:N]; m = MU.componer(((0, 'A'), (en('p1'), 'B'), (en('k1'), 'T'), (en('q1'), 'C'), (en('z1'), 'A')), 126); efectos()
+    act = np.abs(v) > .02*np.abs(v).max(); rv = np.sqrt((v[act]**2).mean()); m = MU.bajo_voz(m, act, rv); env = np.convolve(act.astype(float), np.ones(int(.12*SR))/int(.12*SR), 'same')
     s = S*rv*2.6/np.abs(S).max(); s = np.tanh(s/(rv*1.8))*rv*1.8*(1-.45*np.clip(env*2, 0, 1)); g = np.ones(N); gs = np.ones(N); at = lambda q, i: next(p for p in W if PL[i]['inicio']-.05 <= p['ini'] < PL[i]['fin'] and q in p['txt'].lower())
     # silencio total: en "Vale" y antes del final; solo musica fuera: en los remates
     for a, b in ((at('contestó', 'v3')['fin'], PL['v3']['fin']-.03), (at('nada', 'z3')['fin']+.50, PL['z3']['fin']-.02)): g[int(a*SR):int(b*SR)] = 0; gs[int(a*SR):int(b*SR)] = 0
     for a, b in ((0, PL['a1']['fin']+.95), (at('ex', 'g5')['fin'], PL['g5']['fin']), (at('haces', 'p1')['fin'], PL['p1']['fin']), (at('enfadas', 'k5')['fin'], PL['k5']['fin'])): g[int(a*SR):int(b*SR)] = 0
-    k = int(.03*SR); K = np.ones(k)/k; g = np.convolve(g, K, 'same'); gs = np.convolve(gs, K, 'same'); s *= gs; s[:int(.30*SR)] *= 1.8; x = v+m*g+s; sf.write(os.path.join(B, 'mezcla.wav'), x/np.abs(x).max()*.9, SR); print('mezcla', round(D, 2), 's;', len(LOG), 'efectos; tipos distintos por tramo de 10 s:', [len({n for t, n in LOG if a <= t < a+10}) for a in range(0, int(D), 10)]); q = lambda y: 20*np.log10(np.sqrt((y[act]**2).mean())/rv); print('bajo la voz: musica %.1f dB, efectos %.1f dB' % (q(m*g), q(s)))
+    k = int(.03*SR); K = np.ones(k)/k; g = np.convolve(g, K, 'same'); gs = np.convolve(gs, K, 'same'); s *= gs; s[:int(.30*SR)] *= 1.8; m = m*g[:, None]; x = v[:, None]+m+s[:, None]; sf.write(os.path.join(B, 'mezcla.wav'), x/np.abs(x).max()*.9, SR); print('mezcla', round(D, 2), 's;', len(LOG), 'efectos; tipos distintos por tramo de 10 s:', [len({n for t, n in LOG if a <= t < a+10}) for a in range(0, int(D), 10)]); q = lambda y: 20*np.log10(np.sqrt((y[act]**2).mean())/rv); print('bajo la voz: musica %.1f dB, efectos %.1f dB' % (q(m), q(s[:, None])))
