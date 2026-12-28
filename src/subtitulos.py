@@ -4,7 +4,7 @@ from PIL import ImageFont
 from video import R, B as BD, CFG, PLANOS, FINAL
 J = json.load(open(PLANOS)); F = '/usr/share/fonts/opentype/montserrat/Montserrat-ExtraBold.otf'; TAM = 68; MAX = 620; ft = ImageFont.truetype(F, TAM)
 an = lambda s: ft.getlength(s)+8; P = J['palabras']; PL = {p['id']: p for p in J['planos']}; OC = [(PL[i]['inicio'], PL[i]['fin']) for i in CFG.get('ocultar', ('7', '18', '19'))]
-limpia = lambda s: s.replace('"', '').replace('...', '…')
+limpia = lambda s: s.replace('"', '').replace('...', '…').replace('?.', '?')
 def lineas(ws):
     t = [limpia(w['txt']) for w in ws]
     if an(' '.join(t)) <= MAX: return [t]
