@@ -38,15 +38,15 @@ def _alcoba():
         s = min(max(on, 0), 1); a = dict(MB); b_ = {**TELD, **TELI, 'manoD': (-.13, -.40, .66), 'manoI': (.15, -.41, .63)}; m_ = mez({q_: a[q_] for q_ in a}, {q_: b_[q_] for q_ in a}, k)
         ca = dic(TRI, ESP, s) if k > .5 else dic(dict(open=0, w=.06, smile=.1, lid=.55, low=.2), TRI, k*2)
         encama(n, t, 0, giro=4, cab=(9*k-3*(1-k), 2*np.sin(1.7*t), 5+3*np.sin(1.1*t)), **m_, cara=c_(ca, t if abs(t) > .3 else .3, 1, gz=-.55*k+.2*(1-k)+.35*pulso(on, .2, .6)*0, gx=.20*k+.45*(1-k)*0)); telf(n, mo)
-        if k < 1: p1 = mo.matrix_world.translation.copy(); z = k; suelta(mo, tuple(AS(p1)*z+AS((.24, -.36, .735))*(1-z)), (-90+65*z, 0, 160), 1.2)
+        if k < 1: p1 = mo.matrix_world.translation.copy(); z = k; suelta(mo, tuple(AS(p1)*z+AS((-.10, -.30, .42))*(1-z)), (-25, 0, 160), 1.2)
         c.posa(pos=(-.50, .26, .52+.02*abs(np.sin(5*t))*s), giro=22, cuerpo=(4, 5*np.sin(5*t)*s, 0), manoD=(-.30, -.12, .24+.12*s), manoI=(.28, -.16, .26+.16*s), cara=c_(dic(dict(PICARO, lid=.3), FELIZ, s*kc), t if abs(t) > .3 else .3, 3, gx=.6, gz=.1))
         b.act(t, (.385, -.02, 1.66), .82*on, 3*np.sin(2*t)); suelta(q, (.40, -.02, 1.62+.02*np.sin(5*t)), (90, 0, 10*np.sin(4*t)), max(1e-3, du)); lt.data.energy = 1.5+3.5*s*k; lt2.data.energy = 5*s; tinte(L['contra'], s); em(H, .35+.60*s)
     return pon, n, c
 def _camq(t, k): C.pon((.03+.05*np.sin(.8*t), -2.95+.35*k, 1.46), (.0, .4, 1.13), t, 0, foco=3.2-.35*k)
 def pq1(D, w):
-    global C; C = Cam(40, 4.0, yc=900); pon, n, c = _alcoba(); te, tc, tg = w('engancha', .3), w('claro', .65), w('gustas', .9); cs = [coraz(i, .11) for i in range(7)]
+    global C; C = Cam(40, 4.0, yc=900); pon, n, c = _alcoba(); te, tc, tg = w('engancha', .3), w('claro', .65), w('gustas', .9)
     def f(t):
-        on = 1-E(t, te-.05, te+.06)+R(t, tc-.35, .28, 1.8)*(1-E(t, tg+.02, tg+.12)); on = max(0, on); pon(t, on, 1., R(t, tg+.08, .25, 2.)); lluvia(cs, t, tc-.25, (-.10, -.08, 1.62), .62, .30, 1., 1.3); _camq(t, E(t, 0, D)); return
+        on = 1-E(t, te-.05, te+.06)+R(t, tc-.35, .28, 1.8)*(1-E(t, tg+.02, tg+.12)); on = max(0, on); pon(t, on, 1., R(t, tg+.08, .25, 2.)); _camq(t, E(t, 0, D)); return
     return f
 def pq17(D, w):
     global C; C = Cam(40, 4.0, yc=900); pon, n, c = _alcoba(); tv, tm, te = w('vuelves', .35), w('mirar', .45), w('escrito', .7)
@@ -55,12 +55,12 @@ def pq17(D, w):
     return f
 # ---------- el plato del experimento ----------
 XS = (-.84, 0, .84)
-def cortinon(c='#5B2FA8', y=1.75, luces=True):
+def cortinon(c='#5B2FA8', y=1.75, luces=True, zl=3.08):
     """telon de terciopelo con focos arriba: el fondo nunca queda vacio"""
     nx = 220; x = np.linspace(-4, 4, nx); o = rejilla(nx, 8, mat('telq'+c, c, .75), 'telq'); X = np.stack([np.stack([x, y+.10*np.sin(x*11+.5*np.sin(x*3))*(1-.25*z/4), np.full(nx, z)], 1) for z in np.linspace(0, 5, 8)], 1); sube(o, X); [solo(luz((q, y-1.1, .15), (q*.8, y, 2.2), e, .4, k, sombra=False), [o]) for q, e, k in ((-1.5, 60, AZ), (1.5, 60, RO), (0, 34, '#8B5BFF'))]
-    if luces: a = np.linspace(-1.75, 1.75, 15); [bola((q, y-.35, 2.62+.16*(q/1.75)**2), .040, mat('bomq', '#FFD890', .4, emis=3.2), n=12) for q in a]; cil((0, y-.30, 2.72), .0001, .01, mat('neg', '#2B2340', .6))
-def _plato(quien=(0, 1, 2)):
-    limbo('#3A2E8C'); L = teatro('#4E50B4', .60, (0, 0, 1.1)); cortinon(); ex = {}; H = {}; S = {}
+    if luces: a = np.linspace(-1.75, 1.75, 15); [bola((q, y-.35, zl+.16*(q/1.75)**2), .040, mat('bomq', '#FFD890', .4, emis=3.2), n=12) for q in a]; cil((0, y-.30, 2.72), .0001, .01, mat('neg', '#2B2340', .6))
+def _plato(quien=(0, 1, 2), zl=3.08):
+    limbo('#3A2E8C'); L = teatro('#4E50B4', .60, (0, 0, 1.1)); cortinon(zl=zl); ex = {}; H = {}; S = {}
     for i in quien:
         ex[i] = extra((0, 4, 2)[i], **({'estilo': 'melena', 'pelo_c': '#3A2230'} if i == 0 else {})); x = XS[i]; cil((x, 0, .07), .37, .14, mat('podio', '#4B4FC0', .4)); cil((x, 0, .145), .38, .025, mat('aro%d' % i, '#8FB4FF', .4, emis=.6)); H[i] = halo((x, .9, 1.20), .60, '#7FA8FF', '#3A2FC0', .5, 'hq%d' % i); S[i] = luz((x-.2, -1.9, 3.0), (x, 0, 1.), 0, .15, '#FFF0DC', 'SPOT', 32, sombra=False); ex[i].mo = movil(['#A8D0FF', '#A9E3CF', '#FFB0DC'][i], 1.8)
     return L, ex, H, S
@@ -76,10 +76,10 @@ def tres_cor(n):
         for i in range(n): o = coraz(i, .19); o.parent = g; o.location = ((i-(n-1)/2)*.22, -.045, 0)
     return h
 def pq2(D, w):
-    global C; C = Cam(36, 5.6, yc=1015); L, ex, H, S = _plato(); L['clave'].data.energy = 45; L['contra'].data.energy = 60; tg, tm = w('ganó', .6), w('menos', .8); m = mat('oro', '#FFC23D', .25, metal=.55, emis=.10); cu = vacio(); torno((0, 0, 0), [(.15, 0), (.15, .04), (.035, .08), (.035, .20), (.16, .30), (.21, .52), (.19, .52), (.0, .34)], m, cu); [torno((q*.21, 0, .40), [(.07, -.015), (.09, 0), (.07, .015)], m, cu, 20, (90, 0, 0)) for q in (-1, 1)]; q = interr(.30, '#7A2FD0', cu); q.location = (0, -.215, .39); cf = confeti(34)
+    global C; C = Cam(36, 5.6, yc=1015); L, ex, H, S = _plato(zl=2.44); L['clave'].data.energy = 45; L['contra'].data.energy = 60; tg, tm = w('ganó', .6), w('menos', .8); m = mat('oro', '#FFC23D', .25, metal=.55, emis=.10); cu = vacio(); torno((0, 0, 0), [(.15, 0), (.15, .04), (.035, .08), (.035, .20), (.16, .30), (.21, .52), (.19, .52), (.0, .34)], m, cu); [torno((q*.21, 0, .40), [(.07, -.015), (.09, 0), (.07, .015)], m, cu, 20, (90, 0, 0)) for q in (-1, 1)]; q = interr(.30, '#7A2FD0', cu); q.location = (0, -.215, .39); cf = confeti(34)
     def f(t):
-        for i, e in ex.items(): a = t > .12+.28*i; S[i].data.energy = 330*a; em(H[i], .8*a+.02); g = E(t, tg-.15, tg+.1); de_pie(e, XS[i], t, i, cab=(6-14*g, 0, (4-8*i*0)), cara=c_(dic(dict(open=0, w=.06, smile=.2), dict(SUSTO, open=.05), g), t, i, gz=-.6+1.4*g, gx=-.5*XS[i]*g)); e.mo.scale = (1e-3,)*3 if 0 else e.mo.scale
-        h = bota(t, tg+.05, 1.2, .16, .4); suelta(cu, (0, -.35, 1.90+h if t > tg-.12 else 9), (0, 0, 22*np.sin(3*(t-tg))), .92); lanza(cf, t, tg+.10, (0, -.6, 2.2), .8); C.pon((.20*np.sin(.5*t), -4.75+.35*E(t, 0, D), 1.55), (0, 0, 1.25), t, golpe(t, tg+.05, .02), foco=4.7)
+        for i, e in ex.items(): a = t > .10+.48*i; S[i].data.energy = 330*a; em(H[i], .8*a+.02); g = E(t, tg-.15, tg+.1); de_pie(e, XS[i], t, i, cab=(6-14*g, 0, (4-8*i*0)), cara=c_(dic(dict(open=0, w=.06, smile=.2), dict(SUSTO, open=.05), g), t, i, gz=-.6+1.4*g, gx=-.5*XS[i]*g)); e.mo.scale = (1e-3,)*3 if 0 else e.mo.scale
+        h = bota(t, tg+.05, 1.2, .16, .4); suelta(cu, (0, -.35, 1.90+h if t > tg-.12 else 9), (0, 0, 22*np.sin(3*(t-tg))), .92); lanza(cf, t, tg+.10, (0, -.6, 2.2), .8); C.pon((.20*np.sin(.5*t), -4.95+.60*E(t, 0, D), 1.55), (0, 0, 1.25), t, golpe(t, tg+.05, .02), foco=4.7)
     return f
 def pq3(D, w):
     global C; C = Cam(38, 4.5, yc=1015); L, ex, H, S = _plato((1,)); L['clave'].data.energy = 110; t4, tc, tv = w('cuarenta', .1), w('chicos', .6), w('visto', .8); n47 = titulo('47', (0, 0, 0), .52, '#FFD84A', None, .06, .5); al = [extra(0, estilo='melena', pelo_c='#3A2230'), extra(2), extra(6)]; L['clave'].location = (-.35, -3.0, 2.7); L['clave'].rotation_euler = (Vector((0, .3, 1.1))-L['clave'].location).to_track_quat('-Z', 'Y').to_euler(); L['clave'].data.energy = 150; oj = []; g = vacio(); caja((0, 0, -.03), (1.0, .05, .48), mat('fich', '#FFFDF6', .7, emis=.12), g, .06); caja((0, .012, -.03), (1.06, .045, .54), mat('fichb', '#8B4BD8', .6), g, .07); texto('HAN VISTO TU PERFIL', (0, -.03, -.19), .078, mat('txev', '#7A2FD0', .8), g, .002, 0); L_ = [ojitos(g, (x, -.03, .06), .062, .068) for x in (-.30, 0, .30)]
@@ -111,7 +111,7 @@ def pq6(D, w):
         tono_h(H[2], k); tinte(L['contra'], k); suelta(q, (x+.52, -.1, 1.45+.05*np.sin(5*t)), (90, 0, 14*s), max(1e-3, R(t, ts+.10, .25, 2.))); z = E(t, 0, .45); C.pon((x-.55*(1-z)+.10*t/D, -3.35+.40*E(t, tm, D), 1.64), (x-.45*(1-z), 0, 1.42), t, golpe(t, ts-.1, .012), foco=3.1)
     return f
 def pq7(D, w):
-    global C; C = Cam(36, 5.6, yc=1015); L, ex, H, S = _plato(); L['clave'].data.energy = 90; ta, tl, ts = w('atraídas', .5), w('las', .6), w('sabían', .85); K = [corazon(mat('cm%d' % i, '#FF2F6E', .35, emis=.45), .30) for i in range(3)]; cs = [coraz(j, .13) for j in range(14)]; ts = max(ts-.1, ta+.5)
+    global C; C = Cam(36, 5.6, yc=1015); L, ex, H, S = _plato(zl=2.44); L['clave'].data.energy = 90; ta, tl, ts = w('atraídas', .5), w('las', .6), w('sabían', .85); K = [corazon(mat('cm%d' % i, '#FF2F6E', .35, emis=.45), .30) for i in range(3)]; cs = [coraz(j, .13) for j in range(14)]; ts = max(ts-.1, ta+.5)
     def f(t):
         g = E(t, ts-.1, ts+.2); bt = 1+.10*abs(np.sin(9*t))
         for i, e in ex.items():

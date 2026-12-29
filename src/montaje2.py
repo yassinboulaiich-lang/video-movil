@@ -9,11 +9,11 @@ d, out, paso = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]); J = 
 C = json.load(open(os.path.join(D, 'capa.json'))); nn = lambda s: s.strip('¿?¡!.,;:"«»').lower()
 def bloques():
     """bloques de 1 a 4 palabras que caben en UNA linea, cortando por el sentido"""
-    b, L = [], []; ancho = lambda q: encima.ancho([x['txt'].strip('"') for x in q]); pl = lambda x: next(i for i, p in PL.items() if p['inicio']-.06 <= x['ini'] < p['fin']+.01)
+    b, L = [], []; ancho = lambda q: encima.ancho([x['txt'].replace('"', '') for x in q]); pl = lambda x: next(i for i, p in PL.items() if p['inicio']-.06 <= x['ini'] < p['fin']+.01)
     for i, w in enumerate(W):
         if b and (len(b) == 4 or ancho(b+[w]) > 760 or pl(b[-1]) != pl(w)): L.append(b); b = []
         b.append(w)
-        if w['txt'].strip('"')[-1] in '.,?!:;': L.append(b); b = []
+        if w['txt'].replace('"', '')[-1] in '.,?!:;': L.append(b); b = []
     if b: L.append(b)
     i = 1
     while i < len(L):      # nada de palabras cortas sueltas al final de un bloque ("de", "y", "que")
@@ -28,7 +28,7 @@ def nivel(t):
     if not z: return a[-1][1]
     (t0, v0), (t1, v1) = a[-1], z[0]; u = (t-t0)/max(t1-t0, 1e-6); u = u*u*(3-2*u); return v0+(v1-v0)*u
 @lru_cache(64)
-def capa(k, i, j): return encima.capa(None if k < 0 else k/60, tuple(x['txt'].strip('"') for x in BL[i]) if i >= 0 else (), j, i >= 0 and nn(BL[i][j]['txt']) in C['claves'], C['nombre'], C['bajo'], C['alto'])
+def capa(k, i, j): return encima.capa(None if k < 0 else k/60, tuple(x['txt'].replace('"', '') for x in BL[i]) if i >= 0 else (), j, i >= 0 and nn(BL[i][j]['txt']) in C['claves'], C['nombre'], C['bajo'], C['alto'])
 def estado(f):
     t = f/30; p = next(q for q in J['planos'] if q['f0'] <= f < q['f1']); k = round(nivel(t)*60) if p['id'] in C['con_barra'] else -1; i = max((n for n, b in enumerate(BL) if b[0]['ini']-.06 <= t), default=-1)
     if i >= 0 and t > BL[i][-1]['fin']+.45 and (i+1 >= len(BL) or BL[i+1][0]['ini']-t > .1): i = -1

@@ -6,7 +6,7 @@ def aire(t, d, g=.05): u = tt(d); ef('ambiente', t, ruido(d, 120, 520)*np.sin(np
 def efectos():
     e = en
     T, X, G = ini('q1', 'engancha'), ini('q1', 'claro'), ini('q1', 'gustas'); pum(.02, .8); pop(.03, 520, .5); camp(.05, (76, 83), .30); [pop(.30+.18*i, 420+40*i, .16) for i in range(3)]; baja(T-.02, .35, .22); pop(T-.04, 260, .3); pop(X-.30, 560, .45); corazones(X-.2, 5); [latido(X-.1+.34*i, .45) for i in range(3)]; clic(G+.04, .8); pop(G+.10, 330, .4); boing(G+.12, 280, .18)
-    T = ini('q2', 'ganó'); [clic(e('q2')+.12+.28*i, 1.1) for i in range(3)]; [pum(e('q2')+.13+.28*i, .35) for i in range(3)]; whoosh(T-.25, .30, .30); pum(T+.05, .8); camp(T+.06, (72, 76, 79, 84), .34); publico(T+.05, .9, .20); boing(ini('q2', 'menos'), 320, .14)
+    T = ini('q2', 'ganó'); [clic(e('q2')+.10+.48*i, 1.1) for i in range(3)]; [pum(e('q2')+.11+.48*i, .35) for i in range(3)]; whoosh(T-.25, .30, .30); pum(T+.05, .8); camp(T+.06, (72, 76, 79, 84), .34); publico(T+.05, .9, .20); boing(ini('q2', 'menos'), 320, .14)
     T, X, V = ini('q3', 'cuarenta'), ini('q3', 'chicos'), ini('q3', 'visto'); pum(T, .6); [pop(T+.08*i, 480+80*i, .34) for i in range(3)]; whoosh(X-.25, .22, .24); pop(X-.05, 620, .38); camp(V-.10, (79, 84), .28); [clic(V+.12*i, .35) for i in range(3)]
     T = ini('q4', 'mucho'); whoosh(T-.34, .25, .26); pop(T-.20, 520, .40); camp(T, (76, 80, 83, 88), .34); corazones(T+.05, 5)
     T = ini('q5', 'normal'); whoosh(T-.34, .25, .22); pop(T-.20, 420, .36); camp(T, (72,), .30); cuac(T+.16, .20)
