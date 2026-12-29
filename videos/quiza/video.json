@@ -1,0 +1,126 @@
+{
+ "modulo": "planos_quiza",
+ "salida": "le_gustas_o_no.mp4",
+ "entrada": 0.0,
+ "cola": 0.12,
+ "pausas": [
+  [
+   "le gustas",
+   0.22
+  ],
+  [
+   "no se sabe",
+   0.35
+  ],
+  [
+   "mas atraidas",
+   0.42
+  ],
+  [
+   "mas vueltas",
+   0.22
+  ],
+  [
+   "gustandote mas",
+   0.28
+  ],
+  [
+   "no es amor",
+   0.3
+  ],
+  [
+   "sin resolver",
+   0.35
+  ],
+  [
+   "la salida",
+   0.28
+  ],
+  [
+   "pregunta",
+   0.45
+  ],
+  [
+   "duele",
+   0.42
+  ],
+  [
+   "tener meses",
+   0.42
+  ],
+  [
+   "tu cabeza",
+   0.25
+  ]
+ ],
+ "anclas": [
+  [
+   "q1",
+   ""
+  ],
+  [
+   "q2",
+   "Un experimento"
+  ],
+  [
+   "q3",
+   "A cuarenta"
+  ],
+  [
+   "q4",
+   "A unas"
+  ],
+  [
+   "q5",
+   "A otras:"
+  ],
+  [
+   "q6",
+   "Y a las últimas"
+  ],
+  [
+   "q7",
+   "¿Quiénes"
+  ],
+  [
+   "q8",
+   "Porque eran"
+  ],
+  [
+   "q9",
+   "Tu cerebro"
+  ],
+  [
+   "q10",
+   "Así que le da"
+  ],
+  [
+   "q11",
+   "Y de tanto"
+  ],
+  [
+   "q12",
+   "Así que, a veces,"
+  ],
+  [
+   "q13",
+   "¿La salida?"
+  ],
+  [
+   "q14",
+   "Un \"no\""
+  ],
+  [
+   "q15",
+   "Un \"quizá\""
+  ],
+  [
+   "q16",
+   "Sígueme"
+  ],
+  [
+   "q17",
+   "Y si esta noche"
+  ]
+ ]
+}
