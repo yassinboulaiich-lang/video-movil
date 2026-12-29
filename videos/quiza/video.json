@@ -51,6 +51,46 @@
   [
    "tu cabeza",
    0.25
+  ],
+  [
+   "vota",
+   0.22
+  ],
+  [
+   "la c",
+   0.3
+  ],
+  [
+   "test rapido",
+   0.3
+  ],
+  [
+   "en linea",
+   0.35
+  ],
+  [
+   "chat entero",
+   0.35
+  ],
+  [
+   "simple jaja",
+   0.45
+  ],
+  [
+   "los hijos",
+   0.4
+  ],
+  [
+   "comentarios",
+   0.3
+  ],
+  [
+   "la c tres",
+   0.45
+  ],
+  [
+   "tres dos",
+   0.45
   ]
  ],
  "anclas": [
@@ -79,6 +119,18 @@
    "Y a las últimas"
   ],
   [
+   "v1",
+   "¡Espera!"
+  ],
+  [
+   "v2",
+   "¿Quién crees"
+  ],
+  [
+   "v3",
+   "Tres..."
+  ],
+  [
    "q7",
    "¿Quiénes"
   ],
@@ -101,6 +153,30 @@
   [
    "q12",
    "Así que, a veces,"
+  ],
+  [
+   "t1",
+   "¡Test rápido!"
+  ],
+  [
+   "t2",
+   "Un punto"
+  ],
+  [
+   "t3",
+   "Otro, si has"
+  ],
+  [
+   "t4",
+   "Y otro,"
+  ],
+  [
+   "t5",
+   "¿Tres de tres?"
+  ],
+  [
+   "t6",
+   "Pon tu nota"
   ],
   [
    "q13",

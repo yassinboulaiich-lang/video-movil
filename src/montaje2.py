@@ -33,7 +33,28 @@ def estado(f):
     t = f/30; p = next(q for q in J['planos'] if q['f0'] <= f < q['f1']); k = round(nivel(t)*60) if p['id'] in C['con_barra'] else -1; i = max((n for n, b in enumerate(BL) if b[0]['ini']-.06 <= t), default=-1)
     if i >= 0 and t > BL[i][-1]['fin']+.45 and (i+1 >= len(BL) or BL[i+1][0]['ini']-t > .1): i = -1
     j = max((n for n, x in enumerate(BL[i]) if x['ini']-.05 <= t), default=0) if i >= 0 else 0; g = f-p['f0']; return os.path.join(d, f"{p['id']}_{g//paso*paso:04d}.png"), (k, i, j)
-def cuadro(f): r, e = estado(f); im = Image.open(r).convert('RGB'); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.BICUBIC); c = capa(*e); im.paste(c, (0, 0), c); return im.tobytes()
+_P = {}
+def pieza(fn, *a): return _P.setdefault((fn, a), getattr(encima, fn)(*a)) if (fn, a) not in _P else _P[(fn, a)]
+def cuando(p, s, dt):
+    q = PL[p]; return next((x['ini'] for x in W if q['inicio']-.05 <= x['ini'] < q['fin'] and s and s in x['txt'].lower()), q['inicio'])+dt
+def rebote(t, d=.24, a=2.):
+    x = min(max(t/d, 0), 1); return 0. if x <= 0 else 1+(a+1)*(x-1)**3+a*(x-1)**2
+G_ = [(g[0], cuando(g[0], g[1], g[2]), g[3], g[4], g[5]) for g in C.get('ganchos', []) if g[0] in PL]
+_c = [i for i, g in enumerate(G_) if g[3] == 'cuenta']
+for i, j in zip(_c, _c[1:]+[None]): g = G_[i]; G_[i] = (g[0], g[1], (G_[j][1] if j is not None else PL[g[0]]['fin'])-g[1], g[3], g[4])
+def ganchos(im, f):
+    t = f/30; p = next(q['id'] for q in J['planos'] if q['f0'] <= f < q['f1'])
+    for q, t0, dur, tipo, o in G_:
+        u = t-t0
+        if q != p and tipo != 'mas': continue
+        if not 0 <= u < dur: continue
+        fuera = min(1, (dur-u)/.12); k = rebote(u)*fuera
+        if tipo == 'peg': encima.pegar(im, pieza('pegatina', *o['a']), o['x'], o['y'], k*(1+.025*np.sin(9*u)))
+        elif tipo == 'mas': encima.pegar(im, pieza('suelto', *o['a']), o.get('x', 290), o.get('y', 640)-90*u/dur, rebote(u), min(1, (dur-u)/.25))
+        elif tipo == 'aviso': y = o['y']; h = 1-(1-min(u/.22, 1))**3; encima.pegar(im, pieza('aviso', *o['a']), 540, y-170*(1-h), 1., min(h*1.2, 1)*fuera)
+        elif tipo == 'puntos': n = sum(t >= cuando(a, b, c) for a, b, c in C['suma'] if a in PL); ult = max((cuando(a, b, c) for a, b, c in C['suma'] if a in PL and t >= cuando(a, b, c)), default=-9); encima.pegar(im, pieza('puntos', n), 150, 720, 1+.16*np.exp(-7*(t-ult))*(t-ult < 1))
+        elif tipo == 'cuenta': encima.pegar(im, encima.cuenta(o['n'], 1-u/dur), o['x'], o['y'], rebote(u, .18))
+def cuadro(f): r, e = estado(f); im = Image.open(r).convert('RGB'); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.BICUBIC); c = capa(*e); im.paste(c, (0, 0), c); ganchos(im, f); return im.tobytes()
 def srt(r):
     h = lambda t: '%02d:%02d:%02d,%03d' % (t//3600, t//60 % 60, t % 60, round(t*1000) % 1000); open(r, 'w').write('\n'.join(f"{i+1}\n{h(b[0]['ini'])} --> {h(min(b[-1]['fin']+.15, BL[i+1][0]['ini'] if i+1 < len(BL) else 1e9))}\n{' '.join(x['txt'] for x in b)}\n" for i, b in enumerate(BL)))
 def medir(mez, af):

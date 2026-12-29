@@ -23,8 +23,20 @@ def efectos():
     T, X = ini('q14', 'no'), ini('q14', 'duele'); whoosh(T-.15, .20, .34); pum(T+.06, 1.2); clic(T+.06, 1.); campana(T+.07, .30); boing(T+.12, 180, .26); pop(X-.02, 520, .36); [pop(T+.40+.12*i, 900+80*i, .10) for i in range(3)]
     T, X = ini('q15', 'quizá'), ini('q15', 'meses'); pop(T-.05, 460, .4); camp(T, (74, 78), .24); [papel(T+.45+.14*i, 1, .24) for i in range(int((fp('q15')-T-.5)/.14))]; tictac(T+.45, int((fp('q15')-T-.5)/.25), .25, .22); baja(X-.05, .5, .18); grillo(X+.15, 4, .10)
     T = ini('q16', 'sígueme'); pop(e('q16')+.05, 520, .4); clic(T+.36, 1.3); pum(T+.36, .5); camp(T+.38, (76, 81, 84), .32); corazones(T+.42, 6)
+    T = ini('v1', 'vota'); whoosh(e('v1'), .14, .3); pum(e('v1')+.12, 1.); rasca(e('v1')+.10); boing(e('v1')+.2, 260, .2); pop(T-.08, 620, .5); campana(T, .30); camp(T+.03, (79, 84), .25)
+    L_ = [ini('v2', 'a,'), ini('v2', 'b'), ini('v2', 'c?')]; whoosh(e('v2'), .25, .24); [(pop(q, 460+130*i, .5), camp(q+.02, (72+4*i, 79+4*i), .26)) for i, q in enumerate(L_)]
+    for i, k in enumerate(('tres', 'dos', 'uno')): T = ini('v3', k); pum(T-.05, .8); ef('cuenta', T-.05, tono(880 if i < 2 else 1320, 880 if i < 2 else 1320, .22, 7), .30)
+    r0 = e('v3')+.05; tictac(r0, int((fp('v3')-r0)/.12), .12, .24)
+    T = ini('t1', 'test'); pum(T, .7); camp(T, (67, 72, 76, 79, 84), .34, .045); publico(T+.05, .9, .26)
+    punto = lambda t: (clic(t, .8), camp(t+.02, (84, 91), .38, .06), ef('punto', t+.02, tono(990, 1480, .12, 9), .26))
+    T = ini('t2', 'línea'); [ef('sigilo', e('t2')+.12+.30*i, tono(260+40*(i % 2), 200, .09, 18), .24) for i in range(int((T-e('t2')-.2)/.30))]; pop(T-.10, 640, .4); punto(T+.05)
+    T = ini('t3', 'entero'); [ef('deslizar', e('t3')+.08+.13*i, ruido(.07, 1500, 6000)*np.sin(np.pi*tt(.07)/.07), .20) for i in range(int((T-e('t3')-.1)/.13))]; punto(T)
+    T = ini('t4', 'jaja'); [ef('suspense', e('t4')+.15+.42*i, tono(160+22*i, 150+22*i, .30, 5), .24) for i in range(int((T-e('t4')-.3)/.42))]; pop(T-.05, 540, .45); rie(T+.12, .16); punto(T+.05)
+    A, X, H_ = ini('t5', 'elegido'), ini('t5', 'nombre'), ini('t5', 'hijos'); pum(e('t5')+.04, .7); confe(e('t5')+.05, .32); [latido(e('t5')+.4+.34*i, .4) for i in range(2)]; [pop(A+.10+.16*i, 520+110*i, .45) for i in range(3)]; camp(X, (72, 76, 79), .26); boing(H_, 300, .22); cuac(H_+.18, .24)
+    T, X = ini('t6', 'nota'), ini('t6', 'comentarios'); pop(T-.20, 520, .4); [tic(T+.17*i, i % 2, .26) for i in range(4)]; whoosh(X-.15, .25, .25); pum(X, .6); camp(X, (76, 81), .28)
+    T = ini('q9', 'cerebro'); bzz(e('q9')+.22, .30, .30); camp(e('q9')+.30, (88, 93), .22)
     N_, M, X = ini('q17', 'noche'), ini('q17', 'mirar'), ini('q17', 'escrito'); [ef('grillo', N_+.05*i, np.sin(2*np.pi*4300*tt(.035))*np.sin(np.pi*tt(.035)/.035), .10) for i in range(4)]; whoosh(M-.32, .35, .26); clic(M+.08, .8); pop(X+.08, 520, .5); camp(X+.10, (76, 83), .26); [latido(X+.30+.34*i, .42) for i in range(max(1, int((fp('q17')-X-.4)/.34)))]
 if __name__ == '__main__':
-    LOG.clear(); S[:] = 0; efectos(); p = ((0, 'A'), (en('q3'), 'B'), (en('q7'), 'A'), (en('q9'), 'T'), (en('q11'), 'A'), (en('q12'), 'B'), (en('q13'), 'C'), (en('q15'), 'B'), (en('q16'), 'A')); d = os.path.join(B, 'mezcla.wav')
+    LOG.clear(); S[:] = 0; efectos(); p = ((0, 'A'), (en('q3'), 'B'), (en('v1'), 'T'), (en('q7'), 'A'), (en('q9'), 'T'), (en('q11'), 'A'), (en('q12'), 'B'), (en('t1'), 'A'), (en('q13'), 'C'), (en('q15'), 'B'), (en('q16'), 'A')); d = os.path.join(B, 'mezcla.wav')
     mezcla(p, 122, silencio=((fin('q7', 'atraídas')+.08, max(ini('q7', 'las')-.03, fin('q7', 'atraídas')+.10)),), voz=-20); shutil.copy(d, os.path.join(B, 'mezcla_musica.wav'))
     MZ.MU.bajo_voz = lambda m, *a: m*0; LOG2 = len(LOG); mezcla(p, 122)
