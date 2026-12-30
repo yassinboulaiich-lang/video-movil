@@ -1,0 +1,13 @@
+CRÉDITOS Y LICENCIAS
+
+Personajes, escenarios, atrezo, texturas y animación: originales, generados por código (carpeta src/).
+Música y efectos de sonido: originales, sintetizados por código (src/sonido_gratis.py y src/musica.py).
+Locución: voz sintética original (no imita a ninguna persona real), creada con Qwen3-TTS-12Hz-1.7B-VoiceDesign y Qwen3-TTS-12Hz-1.7B-Base (Apache-2.0); acelerada a 1,15 y sin silencios largos.
+
+Tipografía: Montserrat ExtraBold, de Julieta Ulanovsky y colaboradores (SIL Open Font License 1.1).
+
+Programas: Blender 5.3.1 (GPL), motor EEVEE; faster-whisper, modelo "small" (MIT); ffmpeg; scikit-image, SciPy, NumPy, OpenCV (Apache-2.0) y Pillow.
+
+Recursos externos CC0 (Poly Haven u otros): ninguno.
+
+Estudio citado: Shampanier, Mazar y Ariely (2007), "Zero as a Special Price: The True Value of Free Products", Marketing Science 26(6). Con precios de 15 y 1 centavos, 73 % eligió la trufa; con 14 y 0, 69 % eligió el gratuito. https://people.duke.edu/~dandan/webfiles/PapersPI/Zero%20as%20a%20Special%20Price.pdf
