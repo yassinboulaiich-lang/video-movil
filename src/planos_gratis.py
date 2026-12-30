@@ -4,18 +4,20 @@ from planos_quiza import letra, CL
 from planos_silencio import pantalla
 from planos_movil import VACILA
 OJOS = dict(FELIZ, open=.08, bz=.9, pup=1.25)
-MES = dict(manoI=(.36, -.30, .80), dedI=(.2, -.9, 0), palI=(0, 0, -1), manoD=(-.36, -.30, .80), dedD=(-.2, -.9, 0), palD=(0, 0, -1))
-def _casa(e=1., c=(0, -.2, 1.15), mueble=True, **k): L = luces(c, '#FFDDB4', con='#FF9A3A', con2='#3FA8FF', m='#3E5AA0', e=e, **k); return L, Casa(mueble)
+MES = dict(manoI=(.27, -.38, .74), dedI=(.2, -.9, 0), palI=(0, 0, -1), manoD=(-.27, -.38, .74), dedD=(-.2, -.9, 0), palD=(0, 0, -1))
+def _casa(e=1., c=(0, -.2, 1.15), mueble=True, **k): L = luces(c, '#FFDDB4', e=e, **{**dict(con='#FF9A3A', con2='#3FA8FF', m='#3E5AA0'), **k}); return L, Casa(mueble)
 def _pie(n, t, **k): return n.posa(**{**dict(pos=(0, .20, .10), squash=resp(t), **PIE, **MES), **k})
+def sinsombra(o):
+    o.visible_shadow = False; [sinsombra(h) for h in o.children]
 # ---------- el cajon ----------
 def _abre(n, t, H, a, k):
     """cajon abierto que rebosa: pose que abre y cierra el video. a = salida, k = susto"""
-    H.cajon(t, a, k); s = np.sin(9*t); _pie(n, t, squash=resp(t)+.015*k*s, pecho=(10, 0, 0), cab=(12, 4*np.sin(3*t), 0), manoI=(.40, -.30, .82), manoD=(-.40, -.30, .82), cara=c_(dic(dict(VACILA), dict(SUSTO, open=.07, w=.065, bz=1., pup=.62), k), t, 1, gz=-.75))
+    H.cajon(t, a, k); s = np.sin(9*t); _pie(n, t, squash=resp(t)+.015*k*s, pecho=(10, 0, 0), cab=(12, 4*np.sin(3*t), 0), manoI=(.29, -.38, .75), manoD=(-.29, -.38, .75), cara=c_(dic(dict(VACILA), dict(SUSTO, open=.07, w=.065, bz=1., pup=.62), k), t, 1, gz=-.75))
 def pg1(D, w):
     global C; C = Cam(38, 3.8, yc=1010); L, H = _casa(); n = Nico(); lz = luz((0, -1.5, .5), (0, .0, 1.0), 9, .4, '#FFC24A', sombra=False); tq = w('querías', .8); V = [llavero(), pato_(), boli('#FF5F7A'), calcetin(), ketchup(), boli('#3D7BFF')]; r = np.random.default_rng(5); pr = r.uniform(-1, 1, (6, 3))
     def f(t):
         q = E(t, tq-.05, tq+.15); _abre(n, t, H, 1., 1.)
-        if q > 0: H.cajon(t, 1., 1.); s = np.sin(9*t); _pie(n, t, squash=resp(t)+.015*(1-q)*s, pecho=(10-8*q, 0, 0), cab=(12-10*q, 4*np.sin(3*t), 9*q), manoI=(.40, -.30, .82), manoD=(-.40, -.30, .82), cara=c_(dic(dict(SUSTO, open=.07, w=.065, bz=1., pup=.62), dict(CORTE, bz=.8), q), t, 1, gz=-.75*(1-q)))
+        if q > 0: H.cajon(t, 1., 1.); s = np.sin(9*t); _pie(n, t, squash=resp(t)+.015*(1-q)*s, pecho=(10-8*q, 0, 0), cab=(12-10*q, 4*np.sin(3*t), 9*q), manoI=(.29, -.38, .75), manoD=(-.29, -.38, .75), cara=c_(dic(dict(SUSTO, open=.07, w=.065, bz=1., pup=.62), dict(CORTE, bz=.8), q), t, 1, gz=-.75*(1-q)))
         for i, o in enumerate(V): u = t-.02-.10*i; x = (-.62+.25*i)*(1+.25*u); suelta(o, (x, -1.0-.15*abs(pr[i, 1]), .62+3.0*max(0, u)-3.9*max(0, u)**2), (0, 260*u*pr[i, 0], 60*pr[i, 2]), 1.35 if 0 < u < 1.1 else 1e-3)
         lz.data.energy = 9+3*np.sin(9*t); z = E(t, 0, D); C.pon((0, -3.45+.18*z, 1.72), (0, 0, 1.06), t, .003*(1-q)+golpe(t, 0, .012)+golpe(t, tq, .008), foco=3.0)
     return f
@@ -24,22 +26,22 @@ def pe4(D, w):
     global C; C = Cam(38, 3.8, yc=1010); L, H = _casa(); n = Nico(); lz = luz((0, -1.5, .5), (0, .0, 1.0), 9, .4, '#FFC24A', sombra=False); ta = w('abras', .3)
     def f(t):
         s = t-D; a = E(t, ta-.05, ta+.30); k = E(t, ta+.05, ta+.45); _abre(n, s, H, a, k)
-        if a < 1: H.cajon(s, a, k); _pie(n, s, squash=resp(s)+.015*k*np.sin(9*s), pecho=(10*a, 0, 0), cab=(2+10*a, 4*np.sin(3*s), 0), manoI=(.40, -.30-.12*pulso(t, ta-.2, .5), .82), manoD=(-.40, -.30-.12*pulso(t, ta-.2, .5), .82), cara=c_(dic(dict(SILBA, lid=.1), dict(SUSTO, open=.07, w=.065, bz=1., pup=.62), k), s, 1, gz=-.75*a, gx=.4*(1-a)))
+        if a < 1: H.cajon(s, a, k); _pie(n, s, squash=resp(s)+.015*k*np.sin(9*s), pecho=(10*a, 0, 0), cab=(2+10*a, 4*np.sin(3*s), 0), manoI=(.29, -.38-.10*pulso(t, ta-.2, .5), .75), manoD=(-.29, -.38-.10*pulso(t, ta-.2, .5), .75), cara=c_(dic(dict(SILBA, lid=.1), dict(SUSTO, open=.07, w=.065, bz=1., pup=.62), k), s, 1, gz=-.75*a, gx=.4*(1-a)))
         lz.data.energy = (9+3*np.sin(9*s))*a; z = E(t, 0, D); C.pon((0, -3.75+.30*z, 1.72), (0, 0, 1.06), t, .003*E(t, D-.4, D)+golpe(t, ta+.25, .012), foco=3.3-.30*z)
     return f
 def pg2(D, w):
     """salen uno a uno, como si fueran tesoros"""
-    global C; C = Cam(40, 3.4, yc=1010); L, H = _casa(); n = Nico(); K_ = llavero(); B_ = [boli(c) for c in ('#3D7BFF', '#FF5F7A', '#22C07A')]; tl, tb = w('llavero', .2), w('bolígrafos', .6); h1 = halo((-.42, -.50, 1.42), .30, '#FFE08A', '#FF8A3A', .7, 'hg2a'); h2 = halo((.42, -.50, 1.42), .34, '#A8D8FF', '#3D7BFF', .7, 'hg2b')
+    global C; C = Cam(40, 3.4, yc=1010); L, H = _casa(); n = Nico(); K_ = llavero(); B_ = [boli(c) for c in ('#3D7BFF', '#FF5F7A', '#22C07A')]; tl, tb = w('llavero', .2), w('bolígrafos', .6); [sinsombra(o) for o in [K_]+B_]
     def f(t):
-        H.cajon(t, .85, .25); a = R(t, tl-.14, .3, 1.7); b = E(t, tb-.15, tb+.1); suelta(K_, (-.42, -.66, .75+.70*E(t, tl-.16, tl+.12)), (0, 12*np.sin(6*t), 12*np.sin(3*t)), max(1e-3, a*2.0)); em(h1, .8*E(t, tl-.05, tl+.15)); em(h2, .8*b)
-        for i, o in enumerate(B_): q = tb-.12+.12*i; suelta(o, (.42+.13*(i-1), -.66, .75+.68*E(t, q-.02, q+.24)), (0, 14*(i-1)+5*np.sin(7*t+i), 0), max(1e-3, R(t, q, .28, 1.7)*1.55))
+        H.cajon(t, .85, .25); a = R(t, tl-.14, .3, 1.7); b = E(t, tb-.15, tb+.1); suelta(K_, (-.47, -.60, .75+.62*E(t, tl-.16, tl+.12)), (0, 12*np.sin(6*t), 12*np.sin(3*t)), max(1e-3, a*1.65));
+        for i, o in enumerate(B_): q = tb-.12+.12*i; suelta(o, (.47+.11*(i-1), -.60, .75+.64*E(t, q-.02, q+.24)), (0, 14*(i-1)+5*np.sin(7*t+i), 0), max(1e-3, R(t, q, .28, 1.7)*1.55))
         _pie(n, t, cab=(0, 5*np.sin(3*t), -14*(1-b)*E(t, tl-.2, tl)+14*b), cara=c_(dic(dict(SONRIE, lid=.1), dict(VACILA, bz=.9), b), t, 1, gx=-.7*(1-b)+.7*b, gz=.1)); C.pon((-.10+.20*E(t, 0, D), -3.15+.15*E(t, 0, D), 1.55), (0, 0, 1.17), t, golpe(t, tl, .008)+golpe(t, tb, .008), foco=2.75)
     return f
 def pg3(D, w):
     """la gorra de un banco ajeno, y el del banco mirando"""
     global C; C = Cam(40, 3.6, yc=1010); L, H = _casa(); n = Nico(); g = gorra_b(); b = Extra(3); tg, tu = w('gorra', .15), w('tuyo', .8)
     def f(t):
-        H.cajon(t, .7, .15); k = E(t, tg-.20, tg+.06); c = golpe(t, tg+.06, 1, 9); u = E(t, tu-.25, tu); _pie(n, t, pos=(-.30, .20, .10), squash=1-.07*c, cab=(3, 5*np.sin(3*t), 20*u), manoI=(.28, -.32, .80), manoD=(-.34, -.32, .80), cara=c_(dic(dict(SONRIE, lid=.1), dict(CORTE, bz=.8, smile=-.1), u), t, 1, gx=.7*u, gz=.6*(1-u)*k)); g.matrix_world = Matrix.Translation((0, 0, .75*(1-k)))@n.M['cab']@Matrix.Translation((0, .0, 1.245))@Matrix.Rotation(np.radians(-7), 4, 'X')
+        H.cajon(t, .7, .15); k = E(t, tg-.20, tg+.06); c = golpe(t, tg+.06, 1, 9); u = E(t, tu-.25, tu); _pie(n, t, pos=(-.30, .20, .10), squash=1-.07*c, cab=(3, 5*np.sin(3*t), 20*u), manoI=(.25, -.38, .74), manoD=(-.27, -.38, .74), cara=c_(dic(dict(SONRIE, lid=.1), dict(CORTE, bz=.8, smile=-.1), u), t, 1, gx=.7*u, gz=.6*(1-u)*k)); g.matrix_world = Matrix.Translation((0, 0, .75*(1-k)))@n.M['cab']@Matrix.Translation((0, .0, 1.245))@Matrix.Rotation(np.radians(-7), 4, 'X')
         b.posa(pos=(1.30-.86*E(t, tu-.75, tu-.30), .26, .06), giro=-26, squash=resp(t, 1), cab=(0, 0, -10), **PIE, manoI=(.14, -.26, .70), manoD=(-.14, -.26, .74), cara=c_(dict(open=0, w=.055, smile=-.35, lid=.28, brol=-14), t, 2, gx=-.7, gz=.35)); C.pon((.05*np.sin(t), -3.30+.18*E(t, 0, D), 1.55), (0, 0, 1.22), t, golpe(t, tg+.06, .010), foco=2.95)
     return f
 def pg4(D, w):
@@ -55,12 +57,12 @@ def _precio(g, p, t, i, e=1.): suelta(g, p, (0, 5*np.sin(3*t+i), 0), max(1e-3, e
 def pc1(D, w):
     global C; C = Cam(36, 4.8, yc=1010); L, P_ = _pue(); c = Cer(1.35); T_, B_ = trufa(1.15), bombon(1.15); td = w('dos', .35); tv = w('venta', .8); ca = letrero('DOS CHOCOLATES', .13, '#FFF7E8'); g = vacio((0, -.70, 2.02)); caja((0, 0, 0), (1.42, .06, .27), mat('letp', '#8A1F4A', .5), g, .05); texto('DOS CHOCOLATES', (0, -.035, 0), .135, mat('letpt', '#FFE27A', .5, emis=.7), g, .003, 0)
     def f(t):
-        s = abs(np.sin(6*t)); u = E(t, td-.1, td+.15); c.posa(pos=(0, .18, .50+.04*s), squash=1+.03*np.sin(12*t), cuerpo=(0, 5*np.sin(4*t), 0), manoI=(.20+.18*u, -.24, .42+.03*s), manoD=(-.20-.18*u, -.24, .42+.03*s), dedI=(.4, -.3, 1), dedD=(-.4, -.3, 1), cara=c_(dict(FELIZ, open=.05+.08*abs(np.sin(13*t)), brol=-8), t, 3)); suelta(T_, (XT, -.42, .795), (0, 0, 40*t), max(1e-3, R(t, td-.10, .3, 1.6)*1.15)); suelta(B_, (XB, -.42, .795), (0, 0, 20), max(1e-3, R(t, td+.08, .3, 1.6)*1.15)); g.location.z = 2.02+.01*np.sin(3*t); z = E(t, 0, D); C.pon((.55*(1-z), -5.0+.9*z, 1.75-.20*z), (0, 0, 1.34), t, golpe(t, td, .008), foco=4.6-.9*z)
+        s = abs(np.sin(6*t)); u = E(t, td-.1, td+.15); c.posa(pos=(0, .18, .58+.04*s), squash=1+.03*np.sin(12*t), cuerpo=(0, 5*np.sin(4*t), 0), manoI=(.20+.18*u, -.24, .42+.03*s), manoD=(-.20-.18*u, -.24, .42+.03*s), dedI=(.4, -.3, 1), dedD=(-.4, -.3, 1), cara=c_(dict(FELIZ, open=.05+.08*abs(np.sin(13*t)), brol=-8), t, 3)); suelta(T_, (XT, -.42, .795), (0, 0, 40*t), max(1e-3, R(t, td-.10, .3, 1.6)*1.15)); suelta(B_, (XB, -.42, .795), (0, 0, 20), max(1e-3, R(t, td+.08, .3, 1.6)*1.15)); g.location.z = 2.02+.01*np.sin(3*t); z = E(t, 0, D); C.pon((.55*(1-z), -4.55+.85*z, 1.72-.17*z), (0, 0, 1.30), t, golpe(t, td, .008), foco=4.1-.85*z)
     return f
 def _macro(cual, D, w, precio, tp, bueno):
-    global C; C = Cam(48, 2.6, yc=1010); L, P_ = _pue(.8, (0, -.4, 1.0)); L['clave'].data.energy *= .8; ob = trufa(2.35) if bueno else bombon(2.0); e_ = etiqueta(precio, '#FFD84A' if bueno else '#CFE0F5', tam=.115); h = halo((0, .15, 1.20), .75, '#FFC24A', '#F0305A', .8, 'hmac') if bueno else None; br = [coraz(9, .05, '#FFE27A', 1.2) for _ in range(0)]; mo = mosca() if not bueno else None; r = np.random.default_rng(2); ch = [bola((0, 0, 0), .012, mat('chisp', '#FFF3C0', .5, emis=4.), n=8) for _ in range(12 if bueno else 0)]
+    global C; C = Cam(48, 2.6, yc=1010); L, P_ = _pue(.8, (0, -.4, 1.0)); L['clave'].data.energy *= .8; ob = trufa(2.2) if bueno else bombon(3.0); e_ = etiqueta(precio, '#FFD84A' if bueno else '#CFE0F5', tam=.092); h = halo((0, .15, 1.20), .75, '#FFC24A', '#F0305A', .8, 'hmac') if bueno else None; br = [coraz(9, .05, '#FFE27A', 1.2) for _ in range(0)]; mo = mosca() if not bueno else None; r = np.random.default_rng(2); ch = [bola((0, 0, 0), .012, mat('chisp', '#FFF3C0', .5, emis=4.), n=8) for _ in range(12 if bueno else 0)]
     def f(t):
-        suelta(ob, (0, -.42, .795), (0, 0, (55 if bueno else 5)*t), (2.35 if bueno else 2.0)*(1+.03*np.sin(4*t)*bueno)); _precio(e_, (.02, -.86, .935 if bueno else .93), t, 0, R(t, tp-.12, .28, 1.8))
+        suelta(ob, (0, -.42, .795), (0, 0, (55 if bueno else 5)*t), (2.2 if bueno else 3.0)*(1+.03*np.sin(4*t)*bueno)); _precio(e_, (.0, -.72, .70), t, 0, R(t, tp-.12, .28, 1.8))
         if h: em(h, .55+.2*np.sin(4*t))
         for i, o in enumerate(ch): u = (t*.7+i/12) % 1; a = i*2.4; o.location = (.42*np.cos(a), -.42+.2*np.sin(a), .95+.75*u); o.scale = (.012*np.sin(np.pi*u)*(1+.6*np.sin(20*t+i)),)*3
         z = E(t, 0, D); C.pon(((-.28 if bueno else .20)*(1-z), -2.65+.25*z, 1.30), (0, 0, 1.13), t, golpe(t, tp, .006), foco=2.15)
@@ -73,18 +75,18 @@ def _gente(ex, t, k, x, salto=1.):
         s = abs(np.sin(8*t+i*1.1)); X = (-.62, 0, .62)[i]; e.posa(pos=(X, .32+.12*(i == 1), .05+.06*s*k*salto), giro=(x-X)*16*k, squash=resp(t, i)+.02*k*np.sin(16*t+i), cab=(6*k, 5*np.sin(3*t+i), (x-X)*14*k), **PIE, manoI=(.20, -.34, .84+.10*k*(x > X)), manoD=(-.20, -.34, .84+.10*k*(x <= X)), dedI=(.1, -.6, .8), dedD=(-.1, -.6, .8), cara=c_(dic(dict(open=0, w=.055, smile=.2), dict(OJOS), k), t, i, gx=.75*np.sign(x-X+1e-3)*k, gz=-.45))
 def pc4(D, w):
     """todos al bueno. logico"""
-    global C; C = Cam(37, 4.4, yc=1010); L, P_ = _pue(); ex = [Extra(i) for i in (1, 4, 5)]; T_, B_ = trufa(1.25), bombon(1.25); et = [etiqueta('15', tam=.12), etiqueta('1', '#CFE0F5', tam=.12)]; te, tl = w('eligió', .25), w('lógico', .75); cs = [coraz(j, .10) for j in range(6)]
+    global C; C = Cam(37, 4.4, yc=1010); L, P_ = _pue(); ex = [Extra(i) for i in (1, 4, 5)]; T_, B_ = trufa(1.25), bombon(1.25); et = [etiqueta('15 CTS', tam=.105), etiqueta('1 CT', '#CFE0F5', tam=.105)]; te, tl = w('eligió', .25), w('lógico', .75); cs = [coraz(j, .10) for j in range(6)]
     def f(t):
-        k = E(t, te-.10, te+.20); l = E(t, tl-.05, tl+.10); _gente(ex, t, k*(1-.35*l), XT); suelta(T_, (XT, -.42, .795), (0, 0, 40*t), 1.25*(1+.08*pulso(t, te, .3))); suelta(B_, (XB, -.42, .795), (0, 0, 20), 1.25); _precio(et[0], (XT, -.72, .80), t, 0); _precio(et[1], (XB, -.72, .80), t, 1); lluvia(cs, t, te, (XT, -.55, 1.15), .35, .8, 1., 1.6); C.pon((-.18*k+.05*np.sin(t), -4.25+.30*E(t, 0, D), 1.52), (-.04*k, 0, 1.26), t, golpe(t, te, .008), foco=3.7)
+        k = E(t, te-.10, te+.20); l = E(t, tl-.05, tl+.10); _gente(ex, t, k*(1-.35*l), XT); suelta(T_, (XT, -.42, .795), (0, 0, 40*t), 1.25*(1+.08*pulso(t, te, .3))); suelta(B_, (XB, -.42, .795), (0, 0, 20), 1.25); _precio(et[0], (XT, -.70, .70), t, 0); _precio(et[1], (XB, -.70, .70), t, 1); lluvia(cs, t, te, (XT, -.55, 1.15), .35, .8, 1., 1.6); C.pon((-.18*k+.05*np.sin(t), -3.75+.25*E(t, 0, D), 1.52), (-.04*k, 0, 1.20), t, golpe(t, te, .008), foco=3.2)
     return f
 def pc5(D, w):
     """los dos bajan un centimo, y se arma"""
-    global C; C = Cam(37, 4.4, yc=1010); L, P_ = _pue(); ex = [Extra(i) for i in (1, 4, 5)]; T_, B_ = trufa(1.25), bombon(1.25); E1 = [etiqueta('15', tam=.12), etiqueta('14', tam=.12)]; E2 = [etiqueta('1', '#CFE0F5', tam=.12), etiqueta('GRATIS', '#FF2F5E', '#FFFFFF', .135)]; M_ = [titulo('-1', (0, 0, 0), .24, '#5BFFA0', None, .04, .8) for _ in range(2)]; tc, t4, tg = w('bajaron', .1), w('catorce', .5), w('gratis', .8); h = halo((XB, .05, 1.0), .55, '#FFE08A', '#FF2F5E', 1., 'hc5'); lz = luz((XB, -1.0, 1.7), (XB, -.42, .9), 0, .15, '#FFE08A', sombra=False); cf = confeti(34); tm = tc+.35
+    global C; C = Cam(37, 4.4, yc=1010); L, P_ = _pue(); ex = [Extra(i) for i in (1, 4, 5)]; T_, B_ = trufa(1.25), bombon(1.25); E1 = [etiqueta('15 CTS', tam=.105), etiqueta('14 CTS', tam=.105)]; E2 = [etiqueta('1 CT', '#CFE0F5', tam=.105), etiqueta('GRATIS', '#FF2F5E', '#FFFFFF', .135)]; M_ = [titulo('-1', (0, 0, 0), .26, '#5BFFA0', None, .05, 1.2) for _ in range(2)]; tc, t4, tg = w('bajaron', .1), w('catorce', .5), w('gratis', .8); h = halo((XB, .05, 1.0), .55, '#FFE08A', '#FF2F5E', 1., 'hc5'); lz = luz((XB, -1.0, 1.7), (XB, -.42, .9), 0, .15, '#FFE08A', sombra=False); cf = confeti(34); tm = tc+.35
     def f(t):
         a = E(t, t4-.10, t4+.05); g = E(t, tg-.06, tg+.08); r = E(t, tg+.02, tg+.28); x = XT*(1-r)+XB*r; _gente(ex, t, .75-.45*pulso(t, tg-.15, .3)+.25*r, x, .5+r); suelta(T_, (XT, -.42, .795), (0, 0, 40*t), 1.25*(1-.12*r)); suelta(B_, (XB, -.42, .795+.05*r*abs(np.sin(7*t))), (0, 0, 20+90*r*(t-tg)), 1.25*(1+.18*r)); v = lambda q: 1+.25*pulso(t, q-.1, .3)
-        _precio(E1[0], (XT, -.72, .80), t, 0, 1-a); _precio(E1[1], (XT, -.72, .80), t, 0, a*v(t4)); _precio(E2[0], (XB, -.72, .80), t, 1, 1-g); _precio(E2[1], (XB+.04*np.sin(5*t)*r, -.74, .80), t, 1, g*v(tg)*(1+.04*np.sin(9*t)))
-        for i, o in enumerate(M_): u = np.clip((t-tm-.10*i)/1.1, 0, 1); suelta(o, ((XT, XB)[i], -.70, 1.10+.25*u), (90, 0, 6*np.sin(6*t)), max(1e-3, R(t, tm+.10*i, .25, 1.8)*(1-E(u, .75, 1))))
-        em(h, 1.1*r*(.8+.2*np.sin(10*t))); lz.data.energy = 22*r; lanza(cf, t, tg, (XB, -.7, 1.3), 1.); z = E(t, tg-.1, tg+.5); C.pon((.05*np.sin(t)+.16*z, -4.10+.10*E(t, 0, tg)-.0+.45*z, 1.52-.03*z), (.06*z, 0, 1.26), t, golpe(t, tc, .006)+golpe(t, tg, .020), foco=3.55-.4*z)
+        _precio(E1[0], (XT, -.70, .70), t, 0, 1-a); _precio(E1[1], (XT, -.70, .70), t, 0, a*v(t4)); _precio(E2[0], (XB, -.70, .70), t, 1, 1-g); _precio(E2[1], (XB+.04*np.sin(5*t)*r, -.74, .70), t, 1, g*v(tg)*(1+.04*np.sin(9*t)))
+        for i, o in enumerate(M_): u = np.clip((t-tm-.10*i)/1.1, 0, 1); suelta(o, ((XT, XB)[i]*1.0, -.80, .92+.16*u), (90, 0, 6*np.sin(6*t)), max(1e-3, R(t, tm+.10*i, .25, 1.8)*(1-E(u, .75, 1))))
+        em(h, 1.1*r*(.8+.2*np.sin(10*t))); lz.data.energy = 22*r; lanza(cf, t, tg, (XB, -.7, 1.3), 1.); z = E(t, tg-.1, tg+.5); C.pon((.05*np.sin(t)+.16*z, -3.70+.10*E(t, 0, tg)+.25*z, 1.52-.03*z), (.06*z, 0, 1.20), t, golpe(t, tc, .006)+golpe(t, tg, .020), foco=3.15-.25*z)
     return f
 # ---------- votacion ----------
 class Duelo:
@@ -99,16 +101,16 @@ XD = (-.46, .46)
 def pc6(D, w):
     global C; C = Cam(38, 4.4, yc=1010); L = _plat(); V_ = Duelo(); c = Cer(1.15); m, _ = micro(); te, tv, tg = w('espera', .03), w('vota', .25), w('ganó', .45); ta, tb = w('bueno', .7), w('gratis', .9)
     def f(t):
-        s = bota(t, .06, .8, .12, .4); u = E(t, tv-.1, tv+.2); c.posa(pos=(0, -.75+.10*u, .03+s), giro=0, squash=1-.10*golpe(t, .08, 1, 8), manoD=(-.24, -.36, .20), manoI=(.36, -.14, .44+.05*np.sin(9*t)), dedI=(.1, -.6, .8) if t < tv else (.2, -.2, 1), palI=(0, -1, 0), cara=c_(dict(FELIZ, open=.05+.08*abs(np.sin(13*t)), brol=-10), t, 3, gx=-.6*pulso(t, ta-.1, .6)+.6*pulso(t, tb-.1, .6))); en_micro(m, c.mano('D'), (-10, 14, 0), 1.0)
+        s = bota(t, .06, .8, .12, .4); u = E(t, tv-.1, tv+.2); c.posa(pos=(0, -.75+.10*u, .03+s), giro=0, squash=1-.10*golpe(t, .08, 1, 8), manoD=(-.24, -.36, .20), manoI=(.36, -.14, .44+.05*np.sin(9*t)), dedI=(.1, -.6, .8) if t < tv else (.2, -.2, 1), cara=c_(dict(FELIZ, open=.05+.08*abs(np.sin(13*t)), brol=-10), t, 3, gx=-.6*pulso(t, ta-.1, .6)+.6*pulso(t, tb-.1, .6))); en_micro(m, c.mano('D'), (-10, 14, 0), 1.0)
         for i, q in enumerate((ta, tb)): V_.pon(i, (XD[i], .10, 1.36), R(t, tv-.05+.14*i, .3, 1.6)*(1+.10*pulso(t, q-.05, .35)), t, 3*np.sin(4*t+i))
-        C.pon((.08*np.sin(t), -4.30+.40*E(t, 0, D), 1.40), (0, 0, 1.24), t, golpe(t, .06, .020)+golpe(t, ta, .008)+golpe(t, tb, .008), foco=3.75)
+        C.pon((.08*np.sin(t), -3.95+.30*E(t, 0, D), 1.38), (0, 0, 1.18), t, golpe(t, .06, .020)+golpe(t, ta, .008)+golpe(t, tb, .008), foco=3.4)
     return f
 def pc7(D, w):
     global C; C = Cam(38, 4.4, yc=1010); L = _plat(); V_ = Duelo(); c = Cer(1.0); T = [w('tres', .1), w('dos', .4), w('uno', .7)]
     def f(t):
         n = sum(t > q for q in T); q = int(t*(4+2*n)) % 2
         for i in range(2): V_.pon(i, (XD[i], .10, 1.22), 1.06 if q == i else .92, t, 3*np.sin(9*t+i))
-        c.posa(pos=(0, -.75, .03), squash=1+.05*np.sin(14*t), manoI=(.18, -.28, .34), manoD=(-.18, -.28, .34), cara=c_(dict(SUSTO, open=.02, w=.06, smile=-.3), .3, 3, gx=.9*(2*q-1), gz=.5)); C.pon((0, -4.10+.30*E(t, 0, D), 1.40), (0, 0, 1.26), t, .003*n+sum(golpe(t, x, .012) for x in T), foco=3.4)
+        c.posa(pos=(0, -.75, .03), squash=1+.05*np.sin(14*t), manoI=(.18, -.28, .34), manoD=(-.18, -.28, .34), cara=c_(dict(SUSTO, open=.02, w=.06, smile=-.3), .3, 3, gx=.9*(2*q-1), gz=.5)); C.pon((0, -3.65+.25*E(t, 0, D), 1.36), (0, 0, 1.16), t, .003*n+sum(golpe(t, x, .012) for x in T), foco=3.0)
     return f
 def pc8(D, w):
     """gana el gratis: siete de cada diez"""
@@ -117,7 +119,7 @@ def pc8(D, w):
     for i in range(10):
         for j, m in enumerate((si, no_)): q = vacio(); bola((0, 0, .105), .042, m, q, n=16); torno((0, 0, -.06), [(.018, 0), (.052, .02), (.050, .09), (.020, .12)], m, q, 18); r[j].append(q)
     def f(t):
-        k = E(t, tg-.05, tg+.25); s = abs(np.sin(7*t)); suelta(B_, (0, -.10, 1.40+.05*s), (0, 0, 120*t), max(1e-3, R(t, tg-.05, .3, 1.7)*2.3)); G_.act(t, (0, -.55, 1.18), R(t, tg-.02, .3, 1.8), 3*np.sin(6*t), 0, .1, .5+.5*np.sin(9*t)); lanza(cf, t, tg, (0, -.6, 1.7), 1.2); em(H, .3+.6*k)
+        k = E(t, tg-.05, tg+.25); s = abs(np.sin(7*t)); suelta(B_, (0, -.10, 1.50+.05*s), (0, 0, 120*t), max(1e-3, R(t, tg-.05, .3, 1.7)*2.3)); G_.act(t, (0, -.55, 1.18), R(t, tg-.02, .3, 1.8), 3*np.sin(6*t), 0, .1, .5+.5*np.sin(9*t)); lanza(cf, t, tg, (0, -.6, 1.7), 1.2); em(H, .3+.6*k)
         for i in range(10): u = ts-.35+.055*i; z = R(t, u, .22, 1.8); p = (-.54+.27*(i % 5), -.70, .72-.30*(i//5)); on = i < 7 and t > u+.12; suelta(r[0][i], (p[0], p[1], p[2]+.05*pulso(t, u+.12, .25)), (0, 0, 0), max(1e-3, z*1.05*on)); suelta(r[1][i], p, (0, 0, 0), max(1e-3, z*1.05*(not on)))
         suelta(g, (0, -.66, .93), (90, 0, 0), max(1e-3, R(t, ts, .26, 1.8)*.80)); C.pon((.05*np.sin(t), -4.05+.25*E(t, 0, D), 1.36), (0, 0, 1.16), t, golpe(t, tg, .022)+golpe(t, ts, .010), foco=3.4)
     return f
@@ -148,7 +150,7 @@ def pd3(D, w):
         p = AS(c.mano('D')); p0 = AS((0, -1.00, .55)); suelta(q, tuple(p0) if u <= 0 else (-.25-.55*u, -.75+.9*u, .95+2.9*u-3.6*u*u), (-20+0*t, 420*u, 200*u), 1.15*(1-E(u, .75, .95))+1e-3); C.pon((.06*np.sin(t), -3.55+.22*E(t, 0, D), 1.40), (0, 0, 1.16), t, golpe(t, td, .010)+golpe(t, th, .014), foco=2.9)
     return f
 # ---------- test en el super ----------
-def _sup(cartel='OFERTAS', e=1., c=(0, -.2, 1.15), **k): L = luces(c, '#FFE6CC', con='#FF5A7A', con2='#4FA0FF', m='#4A5CB0', e=e, **k); return L, Super(cartel)
+def _sup(cartel='OFERTAS', e=1., c=(0, -.2, 1.15), **k): L = luces(c, '#FFE6CC', e=e, **{**dict(con='#FF5A7A', con2='#4FA0FF', m='#4A5CB0'), **k}); return L, Super(cartel)
 def pt1(D, w):
     global C; C = Cam(38, 3.8, yc=1010); L, S_ = _sup(None); c = Cer(1.25); m, _ = micro(); g = vacio(); caja((0, 0, 0), (1.10, .08, .44), mat('vot', '#FFC21A', .5, emis=.2), g, .07); caja((0, .014, 0), (1.17, .07, .51), mat('votb', '#FFFDF6', .6), g, .08); texto('TEST RÁPIDO', (0, -.055, 0), .155, mat('vott', '#2B1450', .6), g, .006, .001); cf = confeti(30); tt_ = w('test', .1); caja((0, -.40, .30), (.80, .55, .60), mat('mosu', '#3D5BC8', .5), None, .05); caja((0, -.40, .61), (.90, .62, .05), metal('balda', '#5A74A8', .42, 'x'), None, .02)
     def f(t): s = abs(np.sin(8*t)); c.posa(pos=(0, -.40, .64+.10*s), squash=1+.05*np.sin(16*t), manoD=(-.24, -.36, .17), manoI=(.32, -.10, .46+.05*np.sin(10*t)), dedI=(0, 0, 1), cara=c_(FELIZ, t, 3, open=.05+.09*abs(np.sin(13*t)))); en_micro(m, c.mano('D'), (-10, 14, 0), 1.0); suelta(g, (0, -.10, 1.84), (0, 3*np.sin(5*t), 0), max(1e-3, R(t, tt_-.05, .26, 1.9))); lanza(cf, t, tt_, (0, -.7, 1.8), 1.); C.pon((.08*np.sin(t), -3.55+.35*E(t, 0, D), 1.50), (0, 0, 1.28), t, golpe(t, tt_+.03, .016), foco=2.9)
