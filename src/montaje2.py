@@ -53,7 +53,7 @@ def ganchos(im, f):
         elif tipo == 'mas': encima.pegar(im, pieza('suelto', *o['a']), o.get('x', 290), o.get('y', 640)-90*u/dur, rebote(u), min(1, (dur-u)/.25))
         elif tipo == 'aviso': y = o['y']; h = 1-(1-min(u/.22, 1))**3; encima.pegar(im, pieza('aviso', *o['a']), 540, y-170*(1-h), 1., min(h*1.2, 1)*fuera)
         elif tipo == 'puntos': n = sum(t >= cuando(a, b, c) for a, b, c in C['suma'] if a in PL); ult = max((cuando(a, b, c) for a, b, c in C['suma'] if a in PL and t >= cuando(a, b, c)), default=-9); encima.pegar(im, pieza('puntos', n), 150, 720, 1+.16*np.exp(-7*(t-ult))*(t-ult < 1))
-        elif tipo == 'cuenta': encima.pegar(im, encima.cuenta(o['n'], 1-u/dur), o['x'], o['y'], rebote(u, .18))
+        elif tipo == 'cuenta': encima.pegar(im, encima.cuenta(o['n'], 1-u/dur), o['x'], o['y'], o.get('k', 1)*rebote(u, .18))
 def cuadro(f): r, e = estado(f); im = Image.open(r).convert('RGB'); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.BICUBIC); c = capa(*e); im.paste(c, (0, 0), c); ganchos(im, f); return im.tobytes()
 def srt(r):
     h = lambda t: '%02d:%02d:%02d,%03d' % (t//3600, t//60 % 60, t % 60, round(t*1000) % 1000); open(r, 'w').write('\n'.join(f"{i+1}\n{h(b[0]['ini'])} --> {h(min(b[-1]['fin']+.15, BL[i+1][0]['ini'] if i+1 < len(BL) else 1e9))}\n{' '.join(x['txt'] for x in b)}\n" for i, b in enumerate(BL)))
