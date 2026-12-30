@@ -32,6 +32,7 @@ def nivel(t):
 def capa(k, i, j): return encima.capa(None if k < 0 else k/60, tuple(x['txt'].replace('"', '') for x in BL[i]) if i >= 0 else (), j, i >= 0 and nn(BL[i][j]['txt']) in C['claves'], C['nombre'], C['bajo'], C['alto'])
 def estado(f):
     t = f/30; p = next(q for q in J['planos'] if q['f0'] <= f < q['f1']); k = round(nivel(t)*60) if p['id'] in C['con_barra'] else -1; i = max((n for n, b in enumerate(BL) if b[0]['ini']-.06 <= t), default=-1)
+    if p['id'] in C.get('sin_texto', []): i = -1
     if i >= 0 and t > BL[i][-1]['fin']+.45 and (i+1 >= len(BL) or BL[i+1][0]['ini']-t > .1): i = -1
     j = max((n for n, x in enumerate(BL[i]) if x['ini']-.05 <= t), default=0) if i >= 0 else 0; g = f-p['f0']; return os.path.join(d, f"{p['id']}_{g//paso*paso:04d}.png"), (k, i, j)
 _P = {}
@@ -47,13 +48,13 @@ def ganchos(im, f):
     t = f/30; p = next(q['id'] for q in J['planos'] if q['f0'] <= f < q['f1'])
     for q, t0, dur, tipo, o in G_:
         u = t-t0
-        if q != p and tipo != 'mas': continue
+        if q != p: continue
         if not 0 <= u < dur: continue
         fuera = min(1, (dur-u)/.12); k = rebote(u)*fuera
         if tipo == 'peg': encima.pegar(im, pieza('pegatina', *o['a']), o['x'], o['y'], k*(1+.025*np.sin(9*u)))
         elif tipo == 'mas': encima.pegar(im, pieza('suelto', *o['a']), o.get('x', 290), o.get('y', 640)-90*u/dur, rebote(u), min(1, (dur-u)/.25))
-        elif tipo == 'aviso': y = o['y']; h = 1-(1-min(u/.22, 1))**3; encima.pegar(im, pieza('aviso', *o['a']), 540, y-170*(1-h), 1., min(h*1.2, 1)*fuera)
-        elif tipo == 'puntos': n = sum(t >= cuando(a, b, c) for a, b, c in C['suma'] if a in PL); ult = max((cuando(a, b, c) for a, b, c in C['suma'] if a in PL and t >= cuando(a, b, c)), default=-9); encima.pegar(im, pieza('puntos', n), 150, 720, 1+.16*np.exp(-7*(t-ult))*(t-ult < 1))
+        elif tipo == 'aviso': y = o['y']; h = 1-(1-min(u/.22, 1))**3; encima.pegar(im, pieza('aviso', *o['a']), 540, y-60*(1-h), 1., min(h*1.2, 1)*fuera)
+        elif tipo == 'puntos': n = sum(t >= cuando(a, b, c) for a, b, c in C['suma'] if a in PL); ult = max((cuando(a, b, c) for a, b, c in C['suma'] if a in PL and t >= cuando(a, b, c)), default=-9); encima.pegar(im, pieza('puntos', n), 150, 625, 1+.16*np.exp(-7*(t-ult))*(t-ult < 1))
         elif tipo == 'cuenta': encima.pegar(im, encima.cuenta(o['n'], 1-u/dur), o['x'], o['y'], o.get('k', 1)*rebote(u, .18))
 @lru_cache(12)
 def _px(f): return np.array(Image.open(estado(f)[0]).convert('RGB'))

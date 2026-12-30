@@ -5,7 +5,7 @@ def ancho(ps, T=70): fb = ImageFont.truetype(F % 'ExtraBold', T); return sum(fb.
 def capa(k=None, palabras=(), act=0, clave=False, nombre='ENFADO', bajo=(47, 150, 255), alto=(255, 38, 52), W=1080, H=1920):
     s = X4; im = Image.new('RGBA', (W*s, H*s), (0, 0, 0, 0)); som = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(im); q = ImageDraw.Draw(som); R = lambda *a: [v*s for v in a]
     if k is not None:
-        x, y0, y1 = 172, *((900, 530) if len(nombre) > 7 else (1120, 650)); u = min(max((k-.25)/.45, 0), 1); u = u*u*(3-2*u); c = tuple(int(a+(b-a)*u) for a, b in zip(bajo, alto)); q.rounded_rectangle(R(x-34, y1-14, x+34, y0+14), 34*s, fill=(8, 4, 26, 200)); d.rounded_rectangle(R(x-30, y1-10, x+30, y0+10), 30*s, fill=(16, 9, 38, 235), outline=(255, 244, 224, 255), width=5*s); y = y0-(y0-y1)*k
+        x, y0, y1 = 158, *((735, 500) if len(nombre) > 7 else (1120, 650)); u = min(max((k-.25)/.45, 0), 1); u = u*u*(3-2*u); c = tuple(int(a+(b-a)*u) for a, b in zip(bajo, alto)); q.rounded_rectangle(R(x-34, y1-14, x+34, y0+14), 34*s, fill=(8, 4, 26, 200)); d.rounded_rectangle(R(x-30, y1-10, x+30, y0+10), 30*s, fill=(16, 9, 38, 235), outline=(255, 244, 224, 255), width=5*s); y = y0-(y0-y1)*k
         d.rounded_rectangle(R(x-19, min(y, y0-38), x+19, y0), 19*s, fill=c+(255,)); d.rounded_rectangle(R(x-11, min(y, y0-38)+10, x-5, y0-14), 3*s, fill=(255, 255, 255, 95)); f = ImageFont.truetype(F % 'ExtraBold', (29 if len(nombre) < 8 else 26)*s); d.text((x*s, (y1-36)*s), nombre, font=f, fill=(255, 247, 232, 255), anchor='mm', stroke_width=4*s, stroke_fill=(16, 9, 38, 255))
     if palabras:
         T = 70; fb, fr = ImageFont.truetype(F % 'ExtraBold', T*s), ImageFont.truetype(F % 'SemiBold', T*s); L = [[]]; an = lambda i: fb.getlength(palabras[i]); e = 20*s
@@ -40,7 +40,7 @@ def puntos(n):
         y = 220+225*i; on = i < n; d.ellipse((110, y-90, 290, y+90), fill='#22C07A' if on else (70, 56, 112, 255), outline=(255, 244, 224, 255), width=7)
         if on: d.line([(155, y+4), (188, y+42), (250, y-38)], fill='white', width=26, joint='curve'); [d.ellipse((x-13, z-13, x+13, z+13), fill='white') for x, z in ((155, y+4), (250, y-38))]
         else: d.text((200, y), str(i+1), font=_f('ExtraBold', 48), fill=(170, 156, 214, 255), anchor='mm')
-    d.text((200, 880), f'{n}/3', font=_f('ExtraBold', 58), fill='#FFFFFF', anchor='mm'); return im.resize((220, 500), Image.LANCZOS)
+    d.text((200, 880), f'{n}/3', font=_f('ExtraBold', 58), fill='#FFFFFF', anchor='mm'); return im.resize((176, 400), Image.LANCZOS)
 def cuenta(n, k):
     """numero gigante con anillo que se vacia"""
     im = Image.new('RGBA', (760, 760), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.ellipse((30, 30, 730, 730), fill=(22, 9, 48, 215)); d.arc((40, 40, 720, 720), -90, -90+360*max(k, .001), fill={4: '#4F8CFF', 3: '#22C07A', 2: '#FFC24B', 1: '#FF2F5E'}[n], width=56); d.text((380, 372), str(n), font=_f('ExtraBold', 190), fill='#FFFFFF', anchor='mm'); return im.resize((380, 380), Image.LANCZOS)
