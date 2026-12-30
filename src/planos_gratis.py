@@ -12,7 +12,7 @@ def sinsombra(o):
 def hal(h, k, e=1.):
     """el resplandor crece y se apaga sin dejar un disco negro"""
     if 'b0' not in h: h['b0'] = tuple(h.scale)
-    q = max(1e-3, k); h.scale = tuple(x*q for x in h['b0']); em(h, e); h.hide_render = k < .02
+    q = max(1e-3, k); h.scale = tuple(x*q for x in h['b0']); em(h, e); h.hide_render = bool(k < .02)
 # ---------- el cajon ----------
 def _abre(n, t, H, a, k):
     """cajon abierto que rebosa: pose que abre y cierra el video. a = salida, k = susto"""
