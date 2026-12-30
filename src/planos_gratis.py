@@ -85,12 +85,14 @@ def pc4(D, w):
     return f
 def pc5(D, w):
     """los dos bajan un centimo, y se arma"""
-    global C; C = Cam(37, 4.4, yc=1010); L, P_ = _pue(); ex = [Extra(i) for i in (1, 4, 5)]; T_, B_ = trufa(1.25), bombon(1.25); E1 = [etiqueta('15 CTS', tam=.105), etiqueta('14 CTS', tam=.105)]; E2 = [etiqueta('1 CT', '#CFE0F5', tam=.105), etiqueta('GRATIS', '#FF2F5E', '#FFFFFF', .135)]; M_ = [titulo('-1', (0, 0, 0), .26, '#5BFFA0', None, .05, 1.2) for _ in range(2)]; tc, t4, tg = w('bajaron', .1), w('catorce', .5), w('gratis', .8); h = halo((XB, .05, 1.0), .55, '#FFE08A', '#FF2F5E', 1., 'hc5'); lz = luz((XB, -1.0, 1.7), (XB, -.42, .9), 0, .15, '#FFE08A', sombra=False); cf = confeti(34); tm = tc+.35
+    global C; C = Cam(37, 4.4, yc=1010); L, P_ = _pue(); ex = [Extra(i) for i in (1, 4, 5)]; T_, B_ = trufa(1.25), bombon(1.25); E1 = [etiqueta('15 CTS', tam=.105), etiqueta('14 CTS', tam=.105)]; E2 = [etiqueta('1 CT', '#CFE0F5', tam=.105), etiqueta('GRATIS', '#FF2F5E', '#FFFFFF', .135)]; M_ = [titulo('-1', (0, 0, 0), .26, '#5BFFA0', None, .05, 1.2) for _ in range(2)]; tc, t4, tg = w('bajaron', .1), w('catorce', .5), w('gratis', .8); tbu, tno = w('bueno', .45)-.05, w('normalito', .7)-.05; h = halo((XB, .05, 1.0), .55, '#FFE08A', '#FF2F5E', 1., 'hc5'); lz = luz((XB, -1.0, 1.7), (XB, -.42, .9), 0, .15, '#FFE08A', sombra=False); cf = confeti(34); tm = tc+.35
     def f(t):
         a = E(t, t4-.10, t4+.05); g = E(t, tg-.06, tg+.08); r = E(t, tg+.02, tg+.28); x = XT*(1-r)+XB*r; _gente(ex, t, .75-.45*pulso(t, tg-.15, .3)+.25*r, x, .5+r); suelta(T_, (XT, -.42, .795), (0, 0, 40*t), 1.25*(1-.12*r)); suelta(B_, (XB, -.42, .795+.05*r*abs(np.sin(7*t))), (0, 0, 20+90*r*(t-tg)), 1.25*(1+.18*r)); v = lambda q: 1+.25*pulso(t, q-.1, .3)
         _precio(E1[0], (XT, -.70, .70), t, 0, 1-a); _precio(E1[1], (XT, -.70, .70), t, 0, a*v(t4)); _precio(E2[0], (XB, -.70, .70), t, 1, 1-g); _precio(E2[1], (XB+.04*np.sin(5*t)*r, -.74, .70), t, 1, g*v(tg)*(1+.04*np.sin(9*t)))
         for i, o in enumerate(M_): u = np.clip((t-tm-.10*i)/1.1, 0, 1); suelta(o, ((XT, XB)[i]*1.0, -.80, .92+.16*u), (90, 0, 6*np.sin(6*t)), max(1e-3, R(t, tm+.10*i, .25, 1.8)*(1-E(u, .75, 1))))
-        hal(h, r, 1.1*(.8+.2*np.sin(10*t))); lz.data.energy = 22*r; lanza(cf, t, tg, (XB, -.7, 1.3), 1.); z = E(t, tg-.1, tg+.5); C.pon((.05*np.sin(t)+.16*z, -3.70+.10*E(t, 0, tg)+.25*z, 1.52-.03*z), (.06*z, 0, 1.20), t, golpe(t, tc, .006)+golpe(t, tg, .020), foco=3.15-.25*z)
+        hal(h, r, 1.1*(.8+.2*np.sin(10*t))); lz.data.energy = 22*r; lanza(cf, t, tg, (XB, -.7, 1.3), 1.); z = E(t, tg-.1, tg+.5); 
+        if tbu <= t < tno: u = (t-tbu)/(tno-tbu); C.pon((XT*.55, -2.62+.14*u, 1.22), (XT*.92, 0, 1.03), t, golpe(t, t4, .012), foco=2.05)     # corte a primer plano del precio
+        else: C.pon((.05*np.sin(t)+.16*z, -3.70+.10*E(t, 0, tg)+.25*z, 1.52-.03*z), (.06*z, 0, 1.20), t, golpe(t, tc, .006)+golpe(t, tg, .020), foco=3.15-.25*z)
     return f
 # ---------- votacion ----------
 class Duelo:
