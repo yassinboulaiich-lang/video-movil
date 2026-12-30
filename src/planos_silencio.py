@@ -112,7 +112,7 @@ def pe4(D, w):
     return f
 # ---------- la cabeza por dentro ----------
 def _control(**k): L = luces((0, 0, 1.0), **{**dict(con='#FF9A5A', con2='#8A5BFF', m='#5A3FC0'), **k}); return Control(), L
-def pantalla(K, s, tam=.30, c='#FFFFFF', c2='#E0183C'): g = vacio((0, 1.235, 1.72)); caja((0, .0, 0), (1.74, .02, .90), mat('pt'+c2, c2, .5, emis=.16), g, .05); texto(s, (0, -.02, 0), tam, mat('ptx'+c, c, .5, emis=.9), g, .004, 0, inter=.85); return g
+def pantalla(K, s, tam=.30, c='#FFFFFF', c2='#B80F30'): g = vacio((0, 1.235, 1.72)); caja((0, .0, 0), (1.74, .02, .90), mat('pt'+c2, c2, .5, emis=.16), g, .05); texto(s, (0, -.02, 0), tam, mat('ptx'+c, c, .5, emis=.9), g, .004, 0, inter=.85); return g
 def _grita(K, c, m, t, td, k=1.):
     a = np.sin(17*t); c.posa(pos=(.03*a, -.45, .03+.10*abs(np.sin(8.5*t))), squash=1+.05*np.sin(17*t), cuerpo=(-6, 5*a, 0), manoD=(-.13, -.36, .30), manoI=(.32, -.12, .36+.08*a), cara=c_(dict(open=.13+.04*a, w=.11, smile=-.1, bz=.4, brol=-22), .3, 3)); suelta(m, tuple(c.M['cab']@Vector((-.02, -.33, .245))), (0, 0, 14), 1.15)
 def ps3(D, w):
@@ -140,7 +140,7 @@ def ps14(D, w):
         C.pon((.08*np.sin(t), -3.75+.4*E(t, 0, D), 1.42), (0, 0, 1.16), t, golpe(t, tn-.03, .022), foco=3.0)
     return f
 def ps15(D, w):
-    global C; C = Cam(38, 3.8, yc=1010); K, L = _control(); P_ = pantalla(K, 'SILENCIO', .30); ca = vacio((0, -.62, 0)); m = madera('cajq', '#B5743F', .6, 0); [caja(p, d, m, ca, .015) for p, d in (((0, -.24, .22), (.92, .04, .44)), ((0, .24, .22), (.92, .04, .44)), ((-.45, 0, .22), (.04, .5, .44)), ((.45, 0, .22), (.04, .5, .44)))]; caja((0, -.27, .23), (.80, .02, .20), mat('eti', '#FFFDF6', .7, emis=.1), ca, .02); texto('LO PRIMERO QUE PILLE', (0, -.285, .23), .062, mat('letr', '#2B1450', .6), ca, .001, 0); c = Cer(1.4); ts, tp = w('suelta', .5), w('pilla', .85); n47 = [pato(), limon(), taza((0, 0, 0)), pato(), vacio(), taza((0, 0, 0), '#5DB6B0')]; copo(n47[4], 1.1, (0, 0, .08)); t0 = .15; q = max(.22, (D-.45)/6)
+    global C; C = Cam(38, 3.8, yc=1010); K, L = _control(); P_ = pantalla(K, 'SILENCIO', .30); ca = vacio((0, -.62, 0)); m = madera('cajq', '#B5743F', .6, 0); [caja(p, d, m, ca, .015) for p, d in (((0, -.24, .22), (.92, .04, .44)), ((0, .24, .22), (.92, .04, .44)), ((-.45, 0, .22), (.04, .5, .44)), ((.45, 0, .22), (.04, .5, .44)))]; caja((0, -.27, .23), (.80, .02, .20), mat('eti', '#FFFDF6', .7, emis=.1), ca, .02); texto('LO PRIMERO QUE PILLE', (0, -.285, .23), .064, mat('letr', '#2B1450', .6), ca, .001, 0); c = Cer(1.4); ts, tp = w('suelta', .5), w('pilla', .85); n47 = [pato(), limon(), taza((0, 0, 0)), pato(), vacio(), taza((0, 0, 0), '#5DB6B0')]; copo(n47[4], 1.1, (0, 0, .08)); t0 = .15; q = max(.22, (D-.45)/6)
     def f(t):
         a = np.sin(2*np.pi*(t-t0)/(2*q)); K.sirena(t, .8); c.posa(pos=(0, -.24, .16+.05*abs(a)), squash=1+.05*a, cuerpo=(10, 8*a, 0), manoI=(.32, -.26, .22+.24*max(0, a)), manoD=(-.32, -.26, .22+.24*max(0, -a)), cara=c_(dict(SUSTO, open=.07, w=.08, brol=12), .3 if t > .5 else t, 3, gz=-.5+.9*abs(a), gx=.5*a))
         for i, o in enumerate(n47):
@@ -177,7 +177,7 @@ def ps7(D, w):
 def ps8(D, w):
     global C; C = Cam(38, 4.0, yc=1010); L, T_, ex, pp = _exp(); tn = w('no.', .7); O = [titulo('NO', (0, 0, 0), .24, c, None, .05, .4) for c in ('#FF5C7A', '#FFD84A', '#5DE0C8')]
     def f(t):
-        T_.act(t, 1.); k = E(t, tn-.12, tn+.05); _publico(ex, pp, t, cab=lambda i: (0, 0, 20*np.sin(13*t+i*.6)*k), cara=lambda i: c_(dic(dict(open=0, w=.05, smile=.1, bz=.9*(i == 1), brol=8), dict(CORTE, smile=-.1, lid=.2), k), t, i+1, gz=.1, gx=(.7*(1-i))*(1-k))); [suelta(o, ((i-1)*.70, -.50, (1.98, 1.80, 1.92)[i]+.03*np.sin(6*t+i)), (90, 0, 6*np.sin(8*t+i)), max(1e-3, R(t, tn-.06+.09*i, .22, 2.))) for i, o in enumerate(O)]; C.pon((-.75+.20*t, -3.75, 1.36), (0, -.05, 1.24), t, golpe(t, tn, .010), foco=3.6)
+        T_.act(t, 1.); k = E(t, tn-.12, tn+.05); _publico(ex, pp, t, cab=lambda i: (0, 0, 20*np.sin(13*t+i*.6)*k), cara=lambda i: c_(dic(dict(open=0, w=.05, smile=.1, bz=.9*(i == 1), brol=8), dict(CORTE, smile=-.1, lid=.2), k), t, i+1, gz=.1, gx=(.7*(1-i))*(1-k))); [suelta(o, ((-.66, 0, .56)[i], -.50, (1.98, 1.80, 1.92)[i]+.03*np.sin(6*t+i)), (90, 0, 6*np.sin(8*t+i)), max(1e-3, R(t, tn-.06+.09*i, .22, 2.))) for i, o in enumerate(O)]; C.pon((-.75+.20*t, -3.75, 1.36), (0, -.05, 1.24), t, golpe(t, tn, .010), foco=3.6)
     return f
 def ps9(D, w):
     global C; C = Cam(36, 4.2, yc=1010); L, T_, ex, pp = _exp(); tr = w('rechazadas', .6); nb = [nubecilla('#7F8FC0') for _ in range(3)]; ga = [[gota() for _ in range(7)] for _ in range(3)]; la = luz((0, -1.4, 2.8), (0, -.2, .9), 0, .8, '#4F7CFF', sombra=False)
