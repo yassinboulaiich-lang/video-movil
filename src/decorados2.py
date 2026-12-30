@@ -1,5 +1,6 @@
 """Decorados de «El movil que no vibro»: autobus en marcha, oficina al atardecer, aula y torre de vigilancia dentro del bolsillo."""
 from calidad import *
+from calidad import _enchufa
 class Bus:
     """autobus urbano: ventanas con ciudad que pasa, asientos, barras y asideros que se balancean"""
     def __init__(s, y=1.05, z=2.75):
@@ -27,14 +28,14 @@ class Oficina:
         for z in (1.45, 1.92): caja((-1.62, y-.18, z), (.98, .28, .045), no, None, .01)
         [caja((-2.0+.085*i, y-.20, 1.47+.145), (.070, .20, .24+.05*(i % 3)), mat('lib%d' % (i % 5), ['#FF6F59', '#FFC24B', '#46B5A5', '#7A6BD8', '#F08AB0'][i % 5], .7), None, .006, (0, 7*(i == 7), 0)) for i in range(8)]; torno((-1.32, y-.18, 1.945), [(.06, 0), (.09, .13), (.09, .15)], mat('mac_c', '#3F8F88', .6), n=20); [bola((-1.32+.06*np.cos(i), y-.18+.06*np.sin(i), 2.20+.05*(i % 3)), (.035, .02, .13), mat('hoja_c', '#3E9A62', .55, ruido=.2), rot=(26*np.sin(i), 30*np.cos(i), 0), n=12) for i in range(8)]
         s.m = vacio((0, -.45, 0)); caja((0, 0, .70), (1.95, .62, .06), me, s.m, .025); [caja((q*.86, 0, .34), (.07, .50, .66), no, s.m, .015) for q in (-1, 1)]; caja((0, .20, .46), (1.7, .04, .40), no, s.m, .01)
-        f = vacio((.80, .10, .73), s.m); la = metal('laton2', '#E08A3A', .3); cil((0, 0, .015), .10, .03, la, f); cil((.0, 0, .20), .012, .38, la, f, rot=(0, -12, 0), n=12); cil((-.10, 0, .45), .012, .26, la, f, rot=(0, -58, 0), n=12); torno((-.22, 0, .44), [(.11, -.03), (.10, .02), (.04, .10)], la, f, 26, (0, 28, 0)); bola((-.23, 0, .43), .045, mat('bombc', '#FFE0A0', .4, emis=6.), f, n=14); s.lf = luz((.56, -.42, 1.14), (.40, -.45, .73), 5, .12, '#FFC98A', sombra=False)
+        s.f = f = vacio((.80, .10, .73), s.m); la = metal('laton2', '#E08A3A', .3); cil((0, 0, .015), .10, .03, la, f); cil((.0, 0, .20), .012, .38, la, f, rot=(0, -12, 0), n=12); cil((-.10, 0, .45), .012, .26, la, f, rot=(0, -58, 0), n=12); torno((-.22, 0, .44), [(.11, -.03), (.10, .02), (.04, .10)], la, f, 26, (0, 28, 0)); bola((-.23, 0, .43), .045, mat('bombc', '#FFE0A0', .4, emis=6.), f, n=14); s.lf = luz((.56, -.42, 1.14), (.40, -.45, .73), 5, .12, '#FFC98A', sombra=False)
         t = taza((-.80, -.55, .73), '#F2557A')
 class Aula:
     """aula: pizarra, pupitres y globo terraqueo"""
     def __init__(s, pizarra=None):
-        no = madera('nogal2', '#6B3A2A', .5, 0); plano((0, 0, 0), 9, 9, madera('suaul', '#7A4632', .4, 1), r=(0, 0, 0)); caja((0, 2.0, 1.7), (7, .12, 3.4), mat('parau', '#35408E', .85, ruido=.05), None, 0); caja((0, 1.93, .42), (7, .08, .84), no, None, .01)
+        no = madera('nogal2', '#6B3A2A', .5, 0); plano((0, 0, 0), 9, 9, madera('suaul', '#7A4632', .4, 1), r=(0, 0, 0)); caja((0, 2.0, 2.4), (7, .12, 4.8), mat('parau', '#35408E', .85, ruido=.05), None, 0); caja((0, 1.93, .42), (7, .08, .84), no, None, .01)
         caja((0, 1.90, 1.98), (2.3, .06, 1.10), mat('pizarra', '#12594E', .7, ruido=.12, escala=9), None, .01); [caja(p, d, no, None, .015) for p, d in (((0, 1.88, 2.56), (2.44, .10, .08)), ((0, 1.86, 1.40), (2.44, .16, .08)), ((-1.18, 1.88, 1.98), (.08, .10, 1.2)), ((1.18, 1.88, 1.98), (.08, .10, 1.2)))]
-        if pizarra: texto(pizarra, (0, 1.865, 1.98), .26, mat('tiza', '#F4FBF6', .95, emis=.35), None, .001, 0)
+        if pizarra: texto(pizarra, (0, 1.865, 2.20), .27, mat('tiza', '#F4FBF6', .95, emis=.35), None, .001, 0)
     @staticmethod
     def pupitre(x, y): g = vacio((x, y, 0)); caja((0, 0, .60), (.62, .36, .05), madera('mesac', '#A5623A', .32, 0), g, .02); [caja((q*.27, 0, .29), (.04, .30, .58), metal('pata', '#3A3350', .35), g, .01) for q in (-1, 1)]; return g
 class Bolsillo:
