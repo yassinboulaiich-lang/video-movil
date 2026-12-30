@@ -5,6 +5,7 @@ from functools import lru_cache
 from PIL import Image
 from video import B, PLANOS, D, CFG
 import encima
+if CFG.get('estela'): import estela
 d, out, paso = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]); J = json.load(open(PLANOS)); PL = {p['id']: p for p in J['planos']}; W = J['palabras']; N = J['frames']
 C = json.load(open(os.path.join(D, 'capa.json'))); nn = lambda s: s.strip('¿?¡!.,;:"«»').lower()
 def bloques():
@@ -54,7 +55,11 @@ def ganchos(im, f):
         elif tipo == 'aviso': y = o['y']; h = 1-(1-min(u/.22, 1))**3; encima.pegar(im, pieza('aviso', *o['a']), 540, y-170*(1-h), 1., min(h*1.2, 1)*fuera)
         elif tipo == 'puntos': n = sum(t >= cuando(a, b, c) for a, b, c in C['suma'] if a in PL); ult = max((cuando(a, b, c) for a, b, c in C['suma'] if a in PL and t >= cuando(a, b, c)), default=-9); encima.pegar(im, pieza('puntos', n), 150, 720, 1+.16*np.exp(-7*(t-ult))*(t-ult < 1))
         elif tipo == 'cuenta': encima.pegar(im, encima.cuenta(o['n'], 1-u/dur), o['x'], o['y'], o.get('k', 1)*rebote(u, .18))
-def cuadro(f): r, e = estado(f); im = Image.open(r).convert('RGB'); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.BICUBIC); c = capa(*e); im.paste(c, (0, 0), c); ganchos(im, f); return im.tobytes()
+@lru_cache(12)
+def _px(f): return np.array(Image.open(estado(f)[0]).convert('RGB'))
+def movida(f):
+    p = next(q for q in J['planos'] if q['f0'] <= f < q['f1']); v = lambda g: _px(g) if p['f0'] <= g < p['f1'] else None; return Image.fromarray(estela.estela(v(f-1), _px(f), v(f+1)))
+def cuadro(f): r, e = estado(f); im = movida(f) if CFG.get('estela') and paso == 1 else Image.open(r).convert('RGB'); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.BICUBIC); c = capa(*e); im.paste(c, (0, 0), c); ganchos(im, f); return im.tobytes()
 def srt(r):
     h = lambda t: '%02d:%02d:%02d,%03d' % (t//3600, t//60 % 60, t % 60, round(t*1000) % 1000); open(r, 'w').write('\n'.join(f"{i+1}\n{h(b[0]['ini'])} --> {h(min(b[-1]['fin']+.15, BL[i+1][0]['ini'] if i+1 < len(BL) else 1e9))}\n{' '.join(x['txt'] for x in b)}\n" for i, b in enumerate(BL)))
 def medir(mez, af):
@@ -71,5 +76,5 @@ if __name__ == '__main__':
     with ThreadPoolExecutor(3) as ex:
         for i in range(0, N, 24): [p.stdin.write(b) for b in ex.map(cuadro, range(i, min(N, i+24)))]
     p.stdin.close(); assert p.wait() == 0
-    for m, o in (('mezcla.wav', out), ('mezcla_musica.wav', out[:-4]+'_con_musica.mp4')):
+    for m, o in ((('mezcla.wav', out),) if CFG.get('una') else (('mezcla.wav', out), ('mezcla_musica.wav', out[:-4]+'_con_musica.mp4'))):
         r = os.path.join(B, m); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-i', r, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', volumen(r), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{N/30:.4f}', '-movflags', '+faststart', o], check=True); print('listo', o, N, 'fotogramas')

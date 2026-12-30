@@ -43,7 +43,7 @@ def puntos(n):
     d.text((200, 880), f'{n}/3', font=_f('ExtraBold', 58), fill='#FFFFFF', anchor='mm'); return im.resize((220, 500), Image.LANCZOS)
 def cuenta(n, k):
     """numero gigante con anillo que se vacia"""
-    im = Image.new('RGBA', (760, 760), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.ellipse((30, 30, 730, 730), fill=(22, 9, 48, 215)); d.arc((40, 40, 720, 720), -90, -90+360*max(k, .001), fill=('#22C07A', '#FFC24B', '#FF2F5E')[3-n], width=56); d.text((380, 372), str(n), font=_f('ExtraBold', 190), fill='#FFFFFF', anchor='mm'); return im.resize((380, 380), Image.LANCZOS)
+    im = Image.new('RGBA', (760, 760), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.ellipse((30, 30, 730, 730), fill=(22, 9, 48, 215)); d.arc((40, 40, 720, 720), -90, -90+360*max(k, .001), fill={4: '#4F8CFF', 3: '#22C07A', 2: '#FFC24B', 1: '#FF2F5E'}[n], width=56); d.text((380, 372), str(n), font=_f('ExtraBold', 190), fill='#FFFFFF', anchor='mm'); return im.resize((380, 380), Image.LANCZOS)
 def pegar(im, s, x, y, k=1., alfa=1.):
     """pega s centrada en x, y con escala k y opacidad alfa"""
     if k <= .02 or alfa <= .02: return

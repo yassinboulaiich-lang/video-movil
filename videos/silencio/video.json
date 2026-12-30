@@ -1,0 +1,208 @@
+{
+ "modulo": "planos_silencio",
+ "salida": "silencio_incomodo.mp4",
+ "una": 1,
+ "estela": 1,
+ "entrada": 0.0,
+ "cola": 0.12,
+ "pausas": [
+  [
+   "tonterias",
+   0.38
+  ],
+  [
+   "el tema",
+   0.35
+  ],
+  [
+   "di algo",
+   0.25
+  ],
+  [
+   "refresca",
+   0.38
+  ],
+  [
+   "en agosto",
+   0.4
+  ],
+  [
+   "charla normal",
+   0.22
+  ],
+  [
+   "cuatro segundos otras",
+   0.3
+  ],
+  [
+   "el silencio no",
+   0.35
+  ],
+  [
+   "rechazadas",
+   0.4
+  ],
+  [
+   "probar",
+   0.2
+  ],
+  [
+   "sin hablar",
+   0.25
+  ],
+  [
+   "no te rias",
+   4.45
+  ],
+  [
+   "los comentarios",
+   0.38
+  ],
+  [
+   "caigo bien",
+   0.32
+  ],
+  [
+   "que pilla",
+   0.3
+  ],
+  [
+   "test rapido",
+   0.3
+  ],
+  [
+   "un ascensor",
+   0.35
+  ],
+  [
+   "dijera nada",
+   0.35
+  ],
+  [
+   "mirar",
+   0.4
+  ],
+  [
+   "la hora",
+   0.35
+  ],
+  [
+   "de tres",
+   0.25
+  ],
+  [
+   "respira",
+   0.45
+  ],
+  [
+   "otra persona",
+   0.3
+  ],
+  [
+   "que decir",
+   0.35
+  ],
+  [
+   "tu cabeza",
+   0.25
+  ]
+ ],
+ "anclas": [
+  [
+   "s1",
+   ""
+  ],
+  [
+   "s2",
+   "Estás con alguien."
+  ],
+  [
+   "s3",
+   "Y tu cerebro"
+  ],
+  [
+   "s4",
+   "Y tú dices:"
+  ],
+  [
+   "s5",
+   "Estáis en agosto."
+  ],
+  [
+   "s6",
+   "Un experimento"
+  ],
+  [
+   "s7",
+   "Otras, la misma"
+  ],
+  [
+   "s8",
+   "¿Notaron"
+  ],
+  [
+   "s9",
+   "Pero se"
+  ],
+  [
+   "s10",
+   "Vamos a probar."
+  ],
+  [
+   "s11",
+   "Y no te rías."
+  ],
+  [
+   "s13",
+   "¿Has aguantado,"
+  ],
+  [
+   "s14",
+   "Tu cerebro confunde"
+  ],
+  [
+   "s15",
+   "Y para tapar"
+  ],
+  [
+   "t1",
+   "¡Test rápido!"
+  ],
+  [
+   "t2",
+   "Un punto"
+  ],
+  [
+   "t3",
+   "Otro, si te"
+  ],
+  [
+   "t4",
+   "Y otro,"
+  ],
+  [
+   "t5",
+   "¿Tres de tres?"
+  ],
+  [
+   "e1",
+   "La próxima vez,"
+  ],
+  [
+   "e2",
+   "y pregunta"
+  ],
+  [
+   "e3",
+   "Seguramente"
+  ],
+  [
+   "e4",
+   "Sígueme"
+  ],
+  [
+   "e5",
+   "Y si hoy"
+  ]
+ ]
+}
