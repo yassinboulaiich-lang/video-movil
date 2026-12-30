@@ -1,3 +1,240 @@
-{"modulo": "planos_movil", "salida": "el_movil_que_no_vibro.mp4", "una": 1, "estela": 1, "entrada": 0.0, "cola": 0.12,
- "pausas": [["ha vibrado", 0.38], ["lo sacas", 0.3], ["nada lo", 0.3], ["lo guardas", 0.32], ["otra vez", 0.3], ["ahora si", 0.35], ["si nada", 0.38], ["y el movil", 0.35], ["la mesa", 0.42], ["estas loco", 0.28], ["les pasaba", 0.25], ["crees que si", 0.28], ["cada diez b", 0.25], ["la mitad", 0.25], ["casi todos", 0.35], ["tres dos", 0.5], ["dos uno", 0.5], ["uno la", 0.45], ["la c a nueve", 0.25], ["un mensaje", 0.28], ["tu bolsillo", 0.25], ["escriben", 0.3], ["perderse una", 0.38], ["test rapido", 0.3], ["que sonara", 0.35], ["hora es", 0.35], ["por el", 0.4], ["tres de tres", 0.28], ["a ti", 0.38], ["de bolsillo", 0.35], ["guardia", 0.4], ["mas o menos", 0.35], ["tu cabeza", 0.25]],
- "anclas": [["v1", ""], ["v2", "Lo sacas."], ["v3", "Otra vez."], ["v4", "Y el móvil..."], ["k1", "No estás loco."], ["k2", "Preguntaron"], ["k3", "¿A cuántos"], ["k4", "A: a uno"], ["k5", "Tres... dos"], ["k6", "La C."], ["b1", "Tu cerebro está"], ["b2", "Así que vigila"], ["b3", "Le roza"], ["b4", "Prefiere"], ["t1", "¡Test rápido!"], ["t2", "Un punto"], ["t3", "Otro, si has"], ["t4", "Y otro,"], ["t5", "¿Tres de tres?"], ["e1", "La salida:"], ["e2", "y cámbialo"], ["e3", "Tu cerebro dejará"], ["e4", "Sígueme"], ["e5", "Y si dentro"]]}
+{
+ "modulo": "planos_movil",
+ "salida": "el_movil_que_no_vibro.mp4",
+ "una": 1,
+ "estela": 1,
+ "entrada": 0.0,
+ "cola": 0.12,
+ "pausas": [
+  [
+   "ha vibrado",
+   0.47
+  ],
+  [
+   "lo sacas",
+   0.39
+  ],
+  [
+   "nada lo",
+   0.39
+  ],
+  [
+   "lo guardas",
+   0.41
+  ],
+  [
+   "otra vez",
+   0.39
+  ],
+  [
+   "ahora si",
+   0.44
+  ],
+  [
+   "si nada",
+   0.47
+  ],
+  [
+   "y el movil",
+   0.44
+  ],
+  [
+   "la mesa",
+   0.51
+  ],
+  [
+   "estas loco",
+   0.37
+  ],
+  [
+   "les pasaba",
+   0.34
+  ],
+  [
+   "crees que si",
+   0.37
+  ],
+  [
+   "cada diez b",
+   0.34
+  ],
+  [
+   "la mitad",
+   0.34
+  ],
+  [
+   "casi todos",
+   0.44
+  ],
+  [
+   "tres dos",
+   0.62
+  ],
+  [
+   "dos uno",
+   0.62
+  ],
+  [
+   "uno la",
+   0.54
+  ],
+  [
+   "la c a nueve",
+   0.34
+  ],
+  [
+   "un mensaje",
+   0.37
+  ],
+  [
+   "tu bolsillo",
+   0.34
+  ],
+  [
+   "escriben",
+   0.39
+  ],
+  [
+   "perderse una",
+   0.47
+  ],
+  [
+   "test rapido",
+   0.39
+  ],
+  [
+   "que sonara",
+   0.44
+  ],
+  [
+   "hora es",
+   0.44
+  ],
+  [
+   "por el",
+   0.49
+  ],
+  [
+   "tres de tres",
+   0.37
+  ],
+  [
+   "a ti",
+   0.47
+  ],
+  [
+   "de bolsillo",
+   0.44
+  ],
+  [
+   "guardia",
+   0.49
+  ],
+  [
+   "mas o menos",
+   0.44
+  ],
+  [
+   "tu cabeza",
+   0.34
+  ]
+ ],
+ "anclas": [
+  [
+   "v1",
+   ""
+  ],
+  [
+   "v2",
+   "Lo sacas."
+  ],
+  [
+   "v3",
+   "Otra vez."
+  ],
+  [
+   "v4",
+   "Y el móvil..."
+  ],
+  [
+   "k1",
+   "No estás loco."
+  ],
+  [
+   "k2",
+   "Preguntaron"
+  ],
+  [
+   "k3",
+   "¿A cuántos"
+  ],
+  [
+   "k4",
+   "A: a uno"
+  ],
+  [
+   "k5",
+   "Tres... dos"
+  ],
+  [
+   "k6",
+   "La C."
+  ],
+  [
+   "b1",
+   "Tu cerebro está"
+  ],
+  [
+   "b2",
+   "Así que vigila"
+  ],
+  [
+   "b3",
+   "Le roza"
+  ],
+  [
+   "b4",
+   "Prefiere"
+  ],
+  [
+   "t1",
+   "¡Test rápido!"
+  ],
+  [
+   "t2",
+   "Un punto"
+  ],
+  [
+   "t3",
+   "Otro, si has"
+  ],
+  [
+   "t4",
+   "Y otro,"
+  ],
+  [
+   "t5",
+   "¿Tres de tres?"
+  ],
+  [
+   "e1",
+   "La salida:"
+  ],
+  [
+   "e2",
+   "y cámbialo"
+  ],
+  [
+   "e3",
+   "Tu cerebro dejará"
+  ],
+  [
+   "e4",
+   "Sígueme"
+  ],
+  [
+   "e5",
+   "Y si dentro"
+  ]
+ ]
+}
