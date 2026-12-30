@@ -1,0 +1,13 @@
+CRÉDITOS Y LICENCIAS
+
+Personajes, escenarios, atrezo, texturas y animación: originales, generados por código (carpeta src/).
+Música y efectos de sonido: originales, sintetizados por código (src/sonido_silencio.py y src/musica.py).
+Locución: voz sintética original (no imita a ninguna persona real), creada con Qwen3-TTS-12Hz-1.7B-VoiceDesign y Qwen3-TTS-12Hz-1.7B-Base (Apache-2.0); acelerada a 1,15 y sin silencios largos.
+
+Tipografía: Montserrat ExtraBold, de Julieta Ulanovsky y colaboradores (SIL Open Font License 1.1).
+
+Programas: Blender 5.3.1 (GPL), motor EEVEE; faster-whisper, modelo "small" (MIT); ffmpeg; scikit-image, SciPy, NumPy, OpenCV (Apache-2.0) y Pillow.
+
+Recursos externos CC0 (Poly Haven u otros): ninguno.
+
+Estudio citado: Koudenburg, Postmes y Gordijn (2011), "Disrupting the flow: How brief silences in group conversations affect social needs", Journal of Experimental Social Psychology. Resumen: https://rug.nl/news/2011/01/009_stiltes?lang=en

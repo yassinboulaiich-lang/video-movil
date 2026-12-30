@@ -121,7 +121,7 @@ def bocadillo(w=.62, h=.34, c='#FFFDF6', lado=-1, cont=None):
 def letrero(s, tam=.12, c='#2B1450'): return lambda g: texto(s, (0, -.052, 0), tam, mat('letr'+c, c, .6), g, .004, 0)
 def sol_(g, e=1., p=(0, -.06, 0)): m = mat('solm', '#FFB62E', .5, emis=.5); h = vacio(p, g); h.scale = (e,)*3; bola((0, 0, 0), (.075, .03, .075), m, h, n=20); [caja((.115*np.cos(a), 0, .115*np.sin(a)), (.045, .02, .018), m, h, .006, (0, -np.degrees(a), 0)) for a in np.arange(8)*np.pi/4]; return h
 def copo(g, e=1., p=(0, -.06, 0)): m = mat('copom', '#4FA8FF', .4, emis=.4); h = vacio(p, g); h.scale = (e,)*3; [caja((0, 0, 0), (.26, .025, .026), m, h, .008, (0, a, 0)) for a in (0, 60, 120)]; [caja((.09*np.cos(np.radians(a)), 0, .09*np.sin(np.radians(a))), (.07, .024, .020), m, h, .006, (0, -a+90, 0)) for a in range(0, 360, 60)]; return h
-def gota(c='#8FD8FF'): g = vacio(); torno((0, 0, 0), [(0, -.030), (.020, -.022), (.026, -.006), (.018, .014), (.006, .036), (0, .046)], mat('gota', c, .08, emis=.25), g, 16); return g
+def gota(c='#8FD8FF'): g = vacio(); o = torno((0, 0, 0), [(0, -.030), (.020, -.022), (.026, -.006), (.018, .014), (.006, .036), (0, .046)], mat('gota', c, .08, emis=.25), g, 16); o.visible_shadow = False; return g
 class Sudor:
     """gotas que resbalan por la frente"""
     def __init__(s, n=4): s.g = [gota() for _ in range(n)]; s.p = [(-.25, -.235, 1.40), (.24, -.24, 1.42), (-.31, -.13, 1.30), (.31, -.14, 1.26)][:n]
