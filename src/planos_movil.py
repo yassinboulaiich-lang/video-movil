@@ -57,7 +57,7 @@ def pv4(D, w):
     """el movil, solito en la mesa, vibrando"""
     global C; C = Cam(46, 2.8, yc=1010); L, O_ = _ofi(.8, (0, -.4, .9)); F_ = Fono([('3', .16, .52), ('LLAMADAS\nPERDIDAS', -.26, .095)], '#E8364F'); o = ondas(3, '#FF6F7F'); n = Nico(); te, tm = w('estaba', .5), w('mesa', .75); O_.f.location.x = -.72; O_.f.rotation_euler[2] = np.pi; O_.lf.location.x = -.48
     def f(t):
-        b = E(t, .05, .2)*(.55+.45*np.sign(np.sin(9*t))); v = np.sin(60*t)*b; F_.g.location = (-.10+.008*v, -.62, 1.03); F_.g.scale = (.50,)*3; F_.g.rotation_euler = (np.radians(-8), 0, np.radians(-7+1.5*v)); F_.luz(.9+.4*b); zum(o, t, (-.10, -.60, 1.05), b, 1.0, 0, .19); k = E(t, te-.1, te+.25); s = 11*t
+        b = E(t, .05, .2)*(.55+.45*np.sign(np.sin(9*t))); v = np.sin(60*t)*b; F_.g.location = (-.10+.008*v, -.62, 1.03); F_.g.scale = (.50,)*3; F_.g.rotation_euler = (np.radians(-8), 0, np.radians(-7+1.5*v)); F_.luz(.9+.4*b); k = E(t, te-.1, te+.25); zum(o, t, (-.10, -.60, 1.05), b*(1-k), 1.0, 0, .19); s = 11*t
         n.posa(pos=(1.25-.79*k, .50, 0), giro=-12, squash=resp(t), cab=(6*(1-k), 0, -14*k), **PIE, manoI=(.29, -.10+.05*np.sin(s), .50), manoD=(-.29, -.10-.05*np.sin(s), .50), cara=c_(dic(VACILA, dict(CORTE, lid=.15, bz=.7), E(t, tm-.1, tm+.1)), t, 1, gx=-.6*k, gz=-.55)); C.pon((.06+.05*np.sin(t), -2.65+.25*E(t, 0, D), 1.24), (.14, 0, 1.12), t, .002*b+golpe(t, tm, .012), foco=2.05+.4*k)
     return f
 # ---------- aula y votacion ----------
@@ -96,18 +96,18 @@ def pk4(D, w):
     global C; C = Cam(38, 5.0, yc=1010); L = _plato2(); V_ = Voto(); c = Cer(.95); T = [.06, w('b:', .33), w('c:', .66)]
     def f(t):
         for i in range(3): u = pulso(t, T[i], .35); V_.pon(i, (XV[i], -.10, 1.17+.05*u), R(t, T[i]-.05, .28, 1.7)*(1+.06*u), (1, 5, 9)[i], t, 0, 1. if t < T[i]+.9 else .35)
-        i = sum(t > q for q in T)-1; q_ = (-.6, 0, .6)[max(0, i)]; c.posa(pos=(.55*q_, -.75, .03+.10*pulso(t, T[max(0, i)], .3)), giro=0, squash=resp(t), manoI=(.26, -.10, .52), manoD=(-.26, -.10, .52), dedI=(0, 0, 1), dedD=(0, 0, 1), cara=c_(dict(SONRIE, open=.06*abs(np.sin(12*t))), t, 3, gx=.4*np.sign(q_), gz=.7)); C.pon((.12*np.sin(.8*t), -4.15+.30*E(t, 0, D), 1.36), (0, 0, 1.28), t, sum(golpe(t, q, .010) for q in T), foco=3.95)
+        i = sum(t > q for q in T)-1; q_ = (-.6, 0, .6)[max(0, i)]; c.posa(pos=(.55*q_, -.75, .03+.10*pulso(t, T[max(0, i)], .3)), giro=0, squash=resp(t), manoI=(.26, -.10, .52), manoD=(-.26, -.10, .52), dedI=(0, 0, 1), dedD=(0, 0, 1), cara=c_(dict(SONRIE, open=.06*abs(np.sin(12*t))), t, 3, gx=.4*np.sign(q_), gz=.7)); C.pon((.12*np.sin(.8*t), -4.42+.30*E(t, 0, D), 1.36), (0, 0, 1.28), t, sum(golpe(t, q, .010) for q in T), foco=3.95)
     return f
 def pk5(D, w):
     global C; C = Cam(38, 5.0, yc=1010); L = _plato2(); V_ = Voto(); c = Cer(.95); T = [w('tres', .1), w('dos', .4), w('uno', .7)]
     def f(t):
         n = sum(t > q for q in T); q = int(t*(5+2*n)) % 3
         for i in range(3): V_.pon(i, (XV[i], -.10, 1.17), 1.08 if q == i else .95, (1, 5, 9)[i], t, 3*np.sin(9*t+i), float(q == i))
-        c.posa(pos=(0, -.75, .03), squash=1+.05*np.sin(14*t), manoI=(.18, -.28, .34), manoD=(-.18, -.28, .34), cara=c_(dict(SUSTO, open=.02, w=.06, smile=-.3), .3, 3, gx=.8*np.sin(9*t), gz=.5)); L['clave'].data.energy = 60+60*(q == 1); C.pon((0, -3.95+.30*E(t, 0, D), 1.36), (0, 0, 1.28), t, .003*n+sum(golpe(t, x, .012) for x in T), foco=3.75)
+        c.posa(pos=(0, -.75, .03), squash=1+.05*np.sin(14*t), manoI=(.18, -.28, .34), manoD=(-.18, -.28, .34), cara=c_(dict(SUSTO, open=.02, w=.06, smile=-.3), .3, 3, gx=.8*np.sin(9*t), gz=.5)); L['clave'].data.energy = 60+60*(q == 1); C.pon((0, -4.30+.30*E(t, 0, D), 1.36), (0, 0, 1.28), t, .003*n+sum(golpe(t, x, .012) for x in T), foco=3.75)
     return f
 def pk6(D, w):
     """gana la C: nueve moviles vibran y uno ronca"""
-    global C; C = Cam(40, 4.2, yc=1010); L = _plato2(); H = halo((0, .9, 1.3), 1.2, '#FFC24A', '#F0307A', .8, 'hk6'); V_ = Voto(); cf = confeti(44); tc, tn = w('c.', .1), w('nueve', .45); c = Cer(1.0); g = titulo('9 DE 10', (0, 0, 0), .27, '#FFD84A', None, .06, .6)
+    global C; C = Cam(40, 4.2, yc=1010); L = _plato2(); H = halo((0, .9, 1.3), 1.2, '#FFC24A', '#F0307A', .8, 'hk6'); V_ = Voto(); cf = confeti(44); tc, tn = w('c.', .1), w('nueve', .45); c = Cer(1.0); g = titulo('9 DE 10', (0, 0, 0), .27, '#FFFFFF', None, .06, .6)
     def f(t):
         a = E(t, tc-.05, tc+.25); [V_.pon(i, (XV[i]*(1+1.6*a), -.10, 1.17), max(1e-3, 1-a), (1, 5, 9)[i], t) for i in (0, 1)]; V_.pon(2, (.60-.25*a, -.10-.25*a, 1.17-.03*a), 1+.22*a+.08*pulso(t, tc, .3), 9, t, 2*np.sin(8*t)*a, 1.); lanza(cf, t, tc+.05, (.2, -.6, 1.7), 1.15); s = abs(np.sin(8*t)); c.posa(pos=(-.46, -.62, .03+.16*s*a), squash=1+.05*np.sin(16*t), manoI=(.30, -.14, .42+.05*s), dedI=(0, 0, 1), manoD=(-.30, -.14, .42+.05*s), dedD=(0, 0, 1), cara=c_(FELIZ, t, 3, open=.06+.07*s)); suelta(g, (-.33, -.35, 1.42), (90, 0, 6*np.sin(5*t)), max(1e-3, R(t, tn-.06, .28, 1.9)*.66)); em(H, .3+.6*a); C.pon((.05*np.sin(t), -3.85+.25*E(t, 0, D), 1.36), (.02, 0, 1.22), t, golpe(t, tc, .022)+golpe(t, tn, .012), foco=3.35)
     return f
