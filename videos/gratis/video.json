@@ -1,0 +1,252 @@
+{
+ "modulo": "planos_gratis",
+ "salida": "la_trampa_de_gratis.mp4",
+ "una": 1,
+ "estela": 1,
+ "entrada": 0.0,
+ "cola": 0.12,
+ "pausas": [
+  [
+   "que ni querias",
+   0.5
+  ],
+  [
+   "un llavero",
+   0.38
+  ],
+  [
+   "tres boligrafos",
+   0.38
+  ],
+  [
+   "el tuyo",
+   0.42
+  ],
+  [
+   "eran gratis",
+   0.5
+  ],
+  [
+   "la venta",
+   0.38
+  ],
+  [
+   "quince centimos",
+   0.38
+  ],
+  [
+   "a uno",
+   0.42
+  ],
+  [
+   "el bueno",
+   0.3
+  ],
+  [
+   "logico",
+   0.45
+  ],
+  [
+   "un centimo",
+   0.38
+  ],
+  [
+   "a catorce",
+   0.34
+  ],
+  [
+   "normalito gratis",
+   0.5
+  ],
+  [
+   "espera",
+   0.4
+  ],
+  [
+   "vota",
+   0.34
+  ],
+  [
+   "cual gano",
+   0.4
+  ],
+  [
+   "bueno o el gratis",
+   0.5
+  ],
+  [
+   "tres dos",
+   0.62
+  ],
+  [
+   "dos uno",
+   0.62
+  ],
+  [
+   "uno el gratis",
+   0.5
+  ],
+  [
+   "cada diez",
+   0.45
+  ],
+  [
+   "la misma",
+   0.38
+  ],
+  [
+   "tu cerebro",
+   0.36
+  ],
+  [
+   "hacer cuentas",
+   0.5
+  ],
+  [
+   "test rapido",
+   0.38
+  ],
+  [
+   "el envio",
+   0.45
+  ],
+  [
+   "de ketchup",
+   0.45
+  ],
+  [
+   "no necesitabas",
+   0.48
+  ],
+  [
+   "tres de tres",
+   0.38
+  ],
+  [
+   "ya no cierra",
+   0.5
+  ],
+  [
+   "por eso",
+   0.45
+  ],
+  [
+   "es no",
+   0.34
+  ],
+  [
+   "no lo quieres",
+   0.4
+  ],
+  [
+   "quieres el gratis",
+   0.5
+  ],
+  [
+   "tu cabeza",
+   0.36
+  ],
+  [
+   "es gratis",
+   0.45
+  ]
+ ],
+ "anclas": [
+  [
+   "g1",
+   ""
+  ],
+  [
+   "g2",
+   "Un llavero."
+  ],
+  [
+   "g3",
+   "Una gorra"
+  ],
+  [
+   "g4",
+   "Eran gratis."
+  ],
+  [
+   "c1",
+   "Un experimento"
+  ],
+  [
+   "c2",
+   "Uno buenísimo"
+  ],
+  [
+   "c3",
+   "Y uno normalito"
+  ],
+  [
+   "c4",
+   "La mayoría"
+  ],
+  [
+   "c5",
+   "Luego bajaron"
+  ],
+  [
+   "c6",
+   "¡Espera!"
+  ],
+  [
+   "c7",
+   "Tres... dos"
+  ],
+  [
+   "c8",
+   "El gratis. Casi"
+  ],
+  [
+   "d1",
+   "La diferencia"
+  ],
+  [
+   "d2",
+   "Pero \"gratis\""
+  ],
+  [
+   "d3",
+   "Y con la"
+  ],
+  [
+   "t1",
+   "¡Test rápido!"
+  ],
+  [
+   "t2",
+   "Un punto"
+  ],
+  [
+   "t3",
+   "Otro, si guardas"
+  ],
+  [
+   "t4",
+   "Y otro,"
+  ],
+  [
+   "t5",
+   "¿Tres de tres?"
+  ],
+  [
+   "e1",
+   "El truco:"
+  ],
+  [
+   "e2",
+   "Si la respuesta"
+  ],
+  [
+   "e3",
+   "Sígueme"
+  ],
+  [
+   "e4",
+   "Y cuando"
+  ]
+ ]
+}
