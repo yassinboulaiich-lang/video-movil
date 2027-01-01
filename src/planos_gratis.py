@@ -114,9 +114,9 @@ def pc6(D, w):
 def pc7(D, w):
     global C; C = Cam(38, 4.4, yc=1010); L = _plat(); V_ = Duelo(); c = Cer(1.0); T = [w('tres', .1), w('dos', .4), w('uno', .7)]
     def f(t):
-        n = sum(t > q for q in T); q = int(t*(4+2*n)) % 2
-        for i in range(2): V_.pon(i, (XD[i], .10, 1.22), 1.06 if q == i else .92, t, 3*np.sin(9*t+i))
-        c.posa(pos=(0, -.75, .03), squash=1+.05*np.sin(14*t), manoI=(.18, -.28, .34), manoD=(-.18, -.28, .34), cara=c_(dict(SUSTO, open=.02, w=.06, smile=-.3), .3, 3, gx=.9*(2*q-1), gz=.5)); C.pon((0, -3.65+.25*E(t, 0, D), 1.36), (0, 0, 1.16), t, .003*n+sum(golpe(t, x, .012) for x in T), foco=3.0)
+        n = sum(t > q for q in T); v = float(np.tanh(4*np.sin(np.pi*(4*t+2*sum(max(0, t-q) for q in T)))))  # vaiven continuo, sin saltos de fase
+        for i in range(2): V_.pon(i, (XD[i], .10, 1.22), 1.0+.07*v*(1-2*i), t, 3*np.sin(9*t+i))
+        c.posa(pos=(0, -.75, .03), squash=1+.05*np.sin(14*t), manoI=(.18, -.28, .34), manoD=(-.18, -.28, .34), cara=c_(dict(SUSTO, open=.02, w=.06, smile=-.3), .3, 3, gx=-.9*v, gz=.5)); C.pon((0, -3.65+.25*E(t, 0, D), 1.36), (0, 0, 1.16), t, .003*n+sum(golpe(t, x, .012) for x in T), foco=3.0)
     return f
 def pc8(D, w):
     """gana el gratis: siete de cada diez"""
