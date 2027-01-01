@@ -215,7 +215,7 @@ def pe2(D, w):
     global C; C = Cam(40, 3.6, yc=1010); L, H = _casa(c=(0, -.2, 1.15)); n = Nico(); K_ = llavero(); sinsombra(K_); G_ = Gratis(.29); r = np.random.default_rng(3); cs = [coraz(j, .11) for j in range(7)]; no_ = mat('nox', '#FF2F45', .4, emis=.9); X = vacio(); [caja((0, 0, 0), (.42, .05, .075), no_, X, .02, (0, s*45, 0)) for s in (-1, 1)]; tn, tq, tg = w('no,', .3), w('quieres.', .5), w('gratis', .85); h = halo((.0, .9, 1.45), 1.0, '#FFC24A', '#F0305A', .9, 'he2')
     def f(t):
         a = E(t, tn-.08, tn+.06); b = E(t, tq-.05, tq+.35); c = E(t, tg-.35, tg-.02); H.cajon(t, .25, 0.); u = max(0, t-tq); suelta(K_, (-.02-1.6*u, -.80, .80+1.1*u-2.2*u*u), (0, 9*np.sin(4*t)+400*u, 0), max(1e-3, 1.35*(1-E(u, .6, .8)))); suelta(X, (-.02, -.94, .80), (0, 0, 0), max(1e-3, R(t, tn-.06, .22, 2.)*(1-E(t, tq-.05, tq+.1))))
-        s = abs(np.sin(6*t)); G_.act(t, (.02, -.86, .80+.03*s), R(t, tg-.30, .32, 1.6), 3*np.sin(5*t), -.1, .6, .5+.5*np.sin(8*t)); hal(h, c, .8); lluvia(cs, t, tg, (0, -.8, 1.15), .7, .8, 1., 1.6)
+        s = abs(np.sin(6*t)); G_.act(t, (.02, -.86, .80+.03*s), R(t, tg-.30, .32, 1.6), 3*np.sin(5*t), -.1, .6, .5+.5*np.sin(8*t)); hal(h, c, .8); lluvia(cs, t, tg, (0, .55, 1.25), .7, .8, 1., 1.6)
         _pie(n, t, cab=(5*(1-c), 6*np.sin(3*t)+8*np.sin(14*t)*pulso(t, tn-.05, .6), 0), pos=(0, .20, .10+.04*s*c), manoI=tuple(AS((.36, -.30, .80))*(1-c)+AS((.32, -.34, .98))*c), manoD=tuple(AS((-.36, -.30, .80))*(1-c)+AS((-.32, -.34, .98))*c), cara=c_(dic(dic(VACILA, dict(CORTE, bz=.1, lid=.2), a), OJOS, c), t, 1, gz=-.35)); C.pon((.05*np.sin(t), -3.45+.3*E(t, 0, D), 1.52), (0, 0, 1.19), t, golpe(t, tn, .010)+golpe(t, tg, .014), foco=2.9)
     return f
 def pe3(D, w):
