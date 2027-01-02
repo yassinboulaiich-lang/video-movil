@@ -7,14 +7,14 @@ from video import B, PLANOS, D, CFG
 import encima
 if CFG.get('estela'): import estela
 d, out, paso = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]); J = json.load(open(PLANOS)); PL = {p['id']: p for p in J['planos']}; W = J['palabras']; N = J['frames']
-FPS = CFG.get('fps', 30); C = json.load(open(os.path.join(D, 'capa.json'))); nn = lambda s: s.strip('¿?¡!.,;:"«»').lower()
+QUITA = str.maketrans('', '', '"«»'); FPS = CFG.get('fps', 30); C = json.load(open(os.path.join(D, 'capa.json'))); nn = lambda s: s.strip('¿?¡!.,;:"«»').lower()
 def bloques():
     """bloques de 1 a 4 palabras que caben en UNA linea, cortando por el sentido"""
-    b, L = [], []; ancho = lambda q: encima.ancho([x['txt'].replace('"', '') for x in q]); pl = lambda x: next(i for i, p in PL.items() if p['inicio']-.06 <= x['ini'] < p['fin']+.01)
+    b, L = [], []; ancho = lambda q: encima.ancho([x['txt'].translate(QUITA) for x in q]); pl = lambda x: next(i for i, p in PL.items() if p['inicio']-.06 <= x['ini'] < p['fin']+.01)
     for i, w in enumerate(W):
         if b and (len(b) == 4 or ancho(b+[w]) > 760 or pl(b[-1]) != pl(w)): L.append(b); b = []
         b.append(w)
-        if w['txt'].replace('"', '')[-1] in '.,?!:;': L.append(b); b = []
+        if w['txt'].translate(QUITA)[-1] in '.,?!:;': L.append(b); b = []
     if b: L.append(b)
     i = 1
     while i < len(L):      # nada de palabras cortas sueltas al final de un bloque ("de", "y", "que")
@@ -29,7 +29,7 @@ def nivel(t):
     if not z: return a[-1][1]
     (t0, v0), (t1, v1) = a[-1], z[0]; u = (t-t0)/max(t1-t0, 1e-6); u = u*u*(3-2*u); return v0+(v1-v0)*u
 @lru_cache(64)
-def capa(k, i, j): return encima.capa(None if k < 0 else k/60, tuple(x['txt'].replace('"', '') for x in BL[i]) if i >= 0 else (), j, i >= 0 and nn(BL[i][j]['txt']) in C['claves'], C['nombre'], C['bajo'], C['alto'])
+def capa(k, i, j): return encima.capa(None if k < 0 else k/60, tuple(x['txt'].translate(QUITA) for x in BL[i]) if i >= 0 else (), j, i >= 0 and nn(BL[i][j]['txt']) in C['claves'], C['nombre'], C['bajo'], C['alto'])
 def estado(f):
     t = f/FPS; p = next(q for q in J['planos'] if q['f0'] <= f < q['f1']); k = round(nivel(t)*60) if p['id'] in C['con_barra'] else -1; i = max((n for n, b in enumerate(BL) if b[0]['ini']-.06 <= t), default=-1)
     if p['id'] in C.get('sin_texto', []): i = -1
