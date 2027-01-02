@@ -70,7 +70,7 @@ def ojo_dentro(hueco=1.25, tabla=True):
         for x in (-2.0, 2.0): [cil((x, y, .1), .045, 1.9, hi) for y in (3.3, 4.7)]
     G['luz'] = luz((-2.4, -2.6, 6.6), (0, 4.8, 2.3), 330, .5, '#FFF1DC'); G['azul'] = luz((3.6, 1.2, 4.8), (0, 4.6, 2.0), 110, .9, '#5FA0FF'); G['int'] = luz((0, 2.1, 1.3), (0, 5, 2.8), 16, 1.4, '#FFAA66', sombra=False); mundo('#3A1014', .22); return G
 def lunas(n=9, R_=1.25):
-    m = tex('moon_04', .55, None, 1.6); b = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); L = m.node_tree.links; L.new(b.inputs['Base Color'].links[0].from_socket, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .38; r = R_*.30; O = [(0, 0)]+[(R_*.665*np.cos(np.pi/2-i*np.pi/4), R_*.665*np.sin(np.pi/2-i*np.pi/4)) for i in range(8)]; V_ = []
+    m = tex('moon_04', .55, None, 1.6); b = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); L = m.node_tree.links; L.new(b.inputs['Base Color'].links[0].from_socket, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .5; r = R_*.30; O = [(0, 0)]+[(R_*.665*np.cos(np.pi/2-i*np.pi/4), R_*.665*np.sin(np.pi/2-i*np.pi/4)) for i in range(8)]; V_ = []
     for i, (x, z) in enumerate(O): o = bola((0, 0, 0), r*(1.10 if i else 1.32), m, n=40); o.rotation_euler = (i*1.3, i*.7, i*2.1); V_.append((o, (x, 5.28, CH_[2]+z)))
     return V_
 def parla(t, a, b, v=13.): return .09*abs(np.sin(v*t))*(a < t < b)
@@ -160,7 +160,7 @@ def pf1(D, w):
     """mira a un lado, mira al otro y se lo inventa"""
     global C; C = Cam(58, 2.2, yc=930); G = ojo_dentro(); c, go = _obrero(1.15); br = brocha(); V_ = _tiras(G); ti = w('inventa', .6); ta = w('alrededor', .4)
     def f(t):
-        [s.pon(p, 1.) for s, p in V_]; k = E(t, ti-.2, ti+.1); g = np.sin(2*np.pi*t/max(.6, ta*1.15))*(1-k); c.posa(pos=(.05, 3.9, 1.02), giro=30*g, squash=resp(t, 2)+.03*pulso(t, ti, .3), cuerpo=(6*(1-k), -4*k, 0), manoI=(.33, -.16, .34+.16*k), dedI=(.1, -.1, 1), manoD=tuple(AS((-.12, -.38, .34))*(1-k)+AS((-.38, -.10, .40))*k), dedD=(-.3, -.2, 1), cara=c_(dic(dict(open=0, w=.05, smile=-.2, brol=14, low=.25), dict(open=.0, w=.09, smile=.8, bz=.8, brol=-18), k), t, 3, gx=.9*g)); gorro_en(go, c); suelta(br, tuple(c.mano('I')), (-10, 10, 0), 1.25); z = E(t, 0, D); C.pon((.25-.2*z, 1.15+.25*z, 1.62), (.05, 4, 1.43), t, 0, foco=2.55-.25*z)
+        [s.pon(p, 1.) for s, p in V_]; k = E(t, ti-.2, ti+.1); g = np.sin(2*np.pi*t/max(.6, ta*1.15))*(1-k); c.posa(pos=(.05, 3.9, 1.02), giro=30*g, squash=resp(t, 2)+.03*pulso(t, ti, .3), cuerpo=(6*(1-k), -4*k, 0), manoI=(.33, -.16, .34+.16*k), dedI=(.1, -.1, 1), manoD=tuple(AS((-.16, -.40, .17))*(1-k)+AS((-.38, -.10, .40))*k), dedD=(-.3, -.2, 1), cara=c_(dic(dict(open=0, w=.05, smile=-.2, brol=14, low=.25), dict(open=.0, w=.09, smile=.8, bz=.8, brol=-18), k), t, 3, gx=.9*g)); gorro_en(go, c); suelta(br, tuple(c.mano('I')), (-10, 10, 0), 1.25); z = E(t, 0, D); C.pon((.25-.2*z, 1.15+.25*z, 1.62), (.05, 4, 1.43), t, 0, foco=2.55-.25*z)
     return f
 def pf2(D, w):
     """donde estaba el no quedo un agujero negro: quedo papel"""
@@ -193,5 +193,5 @@ def pg1(D, w):
 def pportada(D, w):
     """portada: la cruz, Cerebrito saludando y el agujero a punto de tragarselo"""
     global C; C = Cam(50, 2., yc=1120); G = sala(); G['contra'].data.energy = 20; c = cer(.66); cruz(-.27, ZB+.17, .055); h = roto(.285, pelo=.13); h.location = (.15, 1.19, ZB+.235); h2 = roto(.305, 'papelroto', '#9A7A52', 2, .15); h2.location = (.15, 1.195, ZB+.235); luz((-.3, -.3, ZB+.5), (.15, YB, ZB+.2), 7, .3, '#FFD9B0')
-    def f(t): c.posa(pos=(.15, YB-.04, ZB), manoI=(.34, -.10, .52), dedI=(.1, -.1, 1), manoD=(-.31, -.05, .2), cara=c_(FELIZ, .3, 3)); C.pon((.0, YB-1.72, ZB+.20), (.0, YB, ZB+.20), 0, foco=1.68)
+    def f(t): c.posa(pos=(.15, YB-.04, ZB), manoI=(.34, -.10, .52), dedI=(.1, -.1, 1), manoD=(-.31, -.05, .2), cara=c_(FELIZ, .3, 3)); C.pon((.06, YB-1.98, ZB+.20), (.06, YB, ZB+.20), 0, foco=1.94)
     return f
