@@ -1,0 +1,13 @@
+CRÉDITOS Y LICENCIAS
+
+Personajes, animación, decorados y utilería: originales, generados por código (carpeta src/).
+Música y efectos de sonido: originales, sintetizados por código (src/sonido_escalera.py y src/musica.py).
+Locución: voces sintéticas originales (no imitan a ninguna persona real), creadas con Qwen3-TTS-12Hz-1.7B-VoiceDesign y Qwen3-TTS-12Hz-1.7B-Base (Apache-2.0); aceleradas a 1,15 y sin silencios largos.
+Tipografía: Montserrat, de Julieta Ulanovsky y colaboradores (SIL Open Font License 1.1).
+Programas: Blender 5.3.1 (GPL), motor Cycles; faster-whisper (MIT); ffmpeg; scikit-image, SciPy, NumPy, OpenCV (Apache-2.0), OpenImageDenoise (Apache-2.0) y Pillow.
+
+Recursos externos CC0, de Poly Haven (polyhaven.com):
+- Texturas: blue_metal_plate, dark_paneled_wood, green_metal_rust, long_white_tiles, old_wood_floor, painted_concrete, rough_linen, square_tiles_02, wood_table_001, wool_boucle, rough_linen, wool_boucle.
+- Modelos: desk_lamp_arm_01, drawer_cabinet, ladder_sectioned_01, metal_office_desk, modular_industrial_pipes_01, old_bed_frame, painted_wooden_chair_01, side_table_01, tea_set_01, vintage_radio_transceiver, vintage_telephone_wall_clock, wall_clock.
+
+Datos citados: Reynolds y Bronstein (2003), «The broken escalator phenomenon», Experimental Brain Research 151.

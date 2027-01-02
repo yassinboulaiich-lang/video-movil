@@ -83,13 +83,13 @@ def pa1(D, w):
     return f
 def pa2(D, w):
     """un minuto robado: mira al techo, mira el reloj"""
-    global C; C = Cam(50, 1.9, yc=900); G = cuarto((1.18, .66, .617), 60, .8); n = nic(); te = w('enfadado', .4); tr = w('robado', .7)
+    global C; C = Cam(50, 1.9, yc=995); G = cuarto((1.18, .66, .617), 60, .8); n = nic(); te = w('enfadado', .4); tr = w('robado', .7)
     def f(t):
         G['dig'].pon('6:59'); e = E(t, te-.1, te+.2); q = E(t, tr-.15, tr+.1); acostado(n, t, sube_=30, cab=(20, 0, 30*q), manoI=(.20, -.24, .36+.05*e), manoD=(-.20, -.24, .36+.05*e), cara=c_(dic(dict(open=0, w=.05, smile=-.05, lid=.25), dict(open=0, w=.055, smile=-.7, brol=-22, lid=.22, low=.2), e), t, 1, gx=.9*q, gz=-.1*q+.35*(1-q)*(1-e))); G['manta'].pon(.14); z = E(t, 0, D); C.pon((.50-.1*z, -1.55+.15*z, 1.42), (.08, .38, 1.02), t, 0, foco=2.0-.12*z)
     return f
 def pa3(D, w):
     """en el hueco de la oreja se enciende una luz"""
-    global C; C = Cam(62, 1.6, yc=900); G = cuarto(); n = nic(); tq = w('quién', .6); lz = luz((0, 0, 0), (0, 1, 0), 0, .03, '#FFB04A', 'POINT'); b = bola((0, 0, 0), .030, mat('lucO', '#FFB04A', .5, emis=14.)); b0 = b.scale[0]
+    global C; C = Cam(62, 1.6, yc=1075); G = cuarto(); n = nic(); tq = w('quién', .6); lz = luz((0, 0, 0), (0, 1, 0), 0, .03, '#FFB04A', 'POINT'); b = bola((0, 0, 0), .030, mat('lucO', '#FFB04A', .5, emis=14.)); b0 = b.scale[0]
     def f(t):
         k = R(t, tq-.05, .12, 1.)*(.8+.2*np.sin(40*t)*(t < tq+.3)); m = E(t, tq+.15, tq+.35); acostado(n, t, sube_=30, cab=(18, 0, -14), **BRC, cara=c_(dic(dict(open=0, w=.05, smile=-.3, brol=-10, lid=.2), dict(open=0, w=.045, smile=-.1, bz=.8, pup=.75), m), t, 1, gx=.95*m-.3*(1-m), gz=.2*(1-m))); G['manta'].pon(.14); p = n.M['cab']@Vector((.315, -.02, 1.14)); b.location = p; b.scale = (b0*max(1e-3, k),)*3; lz.location = p+Vector((.07, -.08, .03)); lz.data.energy = .9*k; z = E(t, 0, D); C.pon((.98-.05*z, -1.45+.2*z, 1.40), (.12, .42, 1.06), t, 0, foco=2.1-.2*z)
     return f
@@ -108,7 +108,7 @@ def pb2(D, w):
     def f(t):
         manecillas(G['reloj'], 11, 40, 0, MUR); k = E(t, to-.12, to+.12); b = pulso(t, t6, .3)+pulso(t, t9, .3); acostado(n, t, x=0, y=-.55, z=.60, sube_=34, cab=(16, 0, 24), **BRC, cara=c_(dic(dict(open=0, w=.05, smile=-.4, lid=.3, brol=10), dict(SONRIE), E(t, t9-.05, t9+.2)), t, 1, gx=.9, gz=.4)); G['camas'][1][1].pon(.10)
         h = np.array((.47, .42, 1.12+.03*b)); d.posa(pos=(.86, .58, 0), giro=-30, squash=resp(t, 2), **PIE, pecho=(6, 0, 0), manoI=(.24, -.14, .48), manoD=(-.13, -.40, .90+.03*b), dedD=(.1, -.3, 1), cara=c_(dict(open=parla(t, .1, D-.2), w=.06, smile=.5, bz=.3), t, 4, gx=-.3, gz=-.3)); q = tuple(d.M['manD']@Vector((-.33, -.02, .33))); q = (q[0]-.10, q[1]-.12, q[2]+.04)
-        suelta(A, q, (0, -6, -16+80*k), max(1e-3, 1-k)); suelta(B, q, (0, -6, -16-80*(1-k)), max(1e-3, k)); z = E(t, 0, D); C.pon((.15, -2.35+.2*z, 1.55), (.26, .55, 1.12), t, 0, foco=2.95-.2*z)
+        suelta(A, q, (0, -6, -16+80*k), max(1e-3, 1-k)); suelta(B, q, (0, -6, -16-80*(1-k)), max(1e-3, k)); z = E(t, 0, D); C.pon((.20, -2.40+.2*z, 1.55), (.36, .55, 1.12), t, 0, foco=2.95-.2*z)
     return f
 def pc1(D, w):
     """las cuatro y media: turno de noche"""
@@ -137,7 +137,7 @@ def pd2(D, w):
     global C; C = Cam(34, 2.8, yc=930); G = guardia(); rl = mesa_(); G['key'].data.energy = 60; objeto('modular_industrial_pipes_01', (-.95, 1.32, 1.3), 0, 1.); si = objeto('painted_wooden_chair_01', (0, 0, 0), 0, .72); c = cer(1.15); ts = w('seis', .25); tv = w('avisar', .45); th = w('hormona', .7); al = luz((-1., -.9, 2.4), (-.3, .4, .5), 0, .3, '#FF4A3A'); tz = taza()
     def f(t):
         rl.pon('6:00'); u = t-tv-.12; k = min(1, max(0, u/.34))**2; b = bota(u, .0, .0, .1) if u < 0 else 0; r = -96*k; h = golpe(t, tv+.46, 1, 8) if t > tv+.46 else 0; p0 = AS((-.28, .45, 0)); R_ = rot('X', -r*-1); si.location = tuple(p0+(-.16*k, 0, .15*k)); si.rotation_euler = (0, np.radians(r), 0); j = pulso(t, tv-.02, .2); q = p0+(-.10*k, -.10*k, .24*k)+rot('Y', r)@AS((0, -.02, .35+.10*j)); e = E(t, tv-.03, tv+.06); d = E(t, tv+.55, tv+.75)
-        c.posa(pos=tuple(q), incl=rot('Y', r*.98+10*(1-e)), squash=(1+.03*np.sin(2*t))*(1-e)+e*(1-.14*h), manoI=(.28, -.16, .14+.34*e), manoD=(-.28, -.16, .14+.34*e), pieI=(.10, -.20, .06), pieD=(-.10, -.20, .06), cara=c_(dic(dict(DU, open=.03+.03*np.sin(2.4*t), w=.04), dict(SUSTO), e), .3 if e > .1 else 0., 3, **({} if e > .1 else dict(lid=1.)))); al.data.energy = 45*e*(.5+.5*np.sign(np.sin(16*t))); suelta(tz, (.30, .25, 0), (0, 0, 0), 1.); q_ = E(t, tv, tv+.5); C.pon((.25-.60*q_, -1.95+.25*q_, 1.05+.15*q_), (-.10-.50*q_, .5, .66-.20*q_), t, golpe(t, tv+.45, .03), foco=2.45-.2*q_)
+        c.posa(pos=tuple(q), incl=rot('Y', r*.98+10*(1-e)), squash=(1+.03*np.sin(2*t))*(1-e)+e*(1-.14*h), manoI=(.28, -.16, .14+.34*e), manoD=(-.28, -.16, .14+.34*e), pieI=(.10, -.20, .06), pieD=(-.10, -.20, .06), cara=c_(dic(dict(DU, open=.03+.03*np.sin(2.4*t), w=.04), dict(SUSTO), e), .3 if e > .1 else 0., 3, **({} if e > .1 else dict(lid=1.)))); al.data.energy = 45*e*(.5+.5*np.sign(np.sin(16*t))); suelta(tz, (.30, .25, 0), (0, 0, 0), 1.); q_ = E(t, tv, tv+.5); C.pon((.25-.95*q_, -1.95+.10*q_, 1.05+.15*q_), (-.10-.80*q_, .5, .66-.20*q_), t, golpe(t, tv+.45, .03), foco=2.45-.08*q_)
     return f
 def pe1(D, w):
     """ni sol ni ruido: alguien se queda con la hora"""
@@ -160,9 +160,9 @@ def pe3(D, w):
     return f
 def pf1(D, w):
     """por una vez, no se enfada"""
-    global C; C = Cam(46, 2., yc=900); G = cuarto((1.18, .66, .617), 60, .8); n = nic(); tn = w('enfades', .6); tg = w('gracias', .85); G['key2'] = luz((-1.7, -1.5, 2.3), (.1, .4, 1.), 14, .6, '#FFCFA0')
+    global C; C = Cam(46, 2., yc=995); G = cuarto((1.18, .66, .617), 60, .8); n = nic(); tn = w('enfades', .6); tg = w('gracias', .85); G['key2'] = luz((-1.7, -1.5, 2.3), (.1, .4, 1.), 14, .6, '#FFCFA0')
     def f(t):
-        G['dig'].pon('6:59'); a = R(t, .25, .25, 1.); k = E(t, tn-.1, tn+.25); g = E(t, tg-.2, tg+.05); acostado(n, t, sube_=30, cab=(18+6*pulso(t, tg, .35), 0, 26*a*(1-g)-10*g), manoI=(.20, -.24, .38), manoD=tuple(AS((-.20, -.24, .38))*(1-g)+AS((-.07, -.33, .72))*g), cara=c_(dic(dict(open=0, w=.05, smile=-.35, brol=-14, lid=1-.8*a), dict(SONRIE, lid=.1), k), t if t > .8 else .3, 1, gx=.85*a*(1-g), gz=.6*g)); G['manta'].pon(.14); z = E(t, 0, D); C.pon((.52-.12*z, -1.60+.2*z, 1.42), (.08, .38, 1.02), t, 0, foco=2.05-.16*z)
+        G['dig'].pon('6:59'); a = R(t, .25, .25, 1.); k = E(t, tn-.1, tn+.25); g = E(t, tg-.2, tg+.05); acostado(n, t, sube_=30, cab=(18+6*pulso(t, tg, .35), 0, 26*a*(1-g)-10*g), manoI=(.20, -.24, .38), manoD=tuple(AS((-.20, -.24, .38))*(1-g)+AS((-.13, -.30, .50))*g), cara=c_(dic(dict(open=0, w=.05, smile=-.35, brol=-14, lid=1-.8*a), dict(SONRIE, lid=.1), k), t if t > .8 else .3, 1, gx=.85*a*(1-g), gz=.6*g)); G['manta'].pon(.14); z = E(t, 0, D); C.pon((.52-.12*z, -1.60+.2*z, 1.42), (.08, .38, 1.02), t, 0, foco=2.05-.16*z)
     return f
 def calendario():
     g = vacio((0, 0, 0)); caja((0, 0, 0), (.62, .02, .74), mat('calP', '#FFF7E8', .85), g, .01); caja((0, -.006, .29), (.62, .022, .17), mat('calR', '#C0392B', .6), g, .01); texto('DOMINGO', (0, -.02, .285), .105, mat('calB', '#FFF7E8', .7, emis=.2), g, .002, 0); texto('3', (0, -.014, -.08), .46, mat('calN', '#2A2A35', .7), g, .002, 0); return g

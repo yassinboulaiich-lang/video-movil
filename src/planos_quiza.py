@@ -3,7 +3,7 @@ from planos_patata import *
 from planos_puerta import barba
 from planos_calma import cine, apaga_todo, halo, piel_viva
 AZ, RO = '#4F8CFF', '#FF4FA0'
-def bs(o): return next(q for q in o.active_material.node_tree.nodes if q.type == 'BSDF_PRINCIPLED')
+def bs(o): return next(q for q in getattr(o, 'active_material', o).node_tree.nodes if q.type == 'BSDF_PRINCIPLED')
 def em(o, v): bs(o).inputs['Emission Strength'].default_value = v
 def tinte(l, k): a, b = AS(hexc(AZ)[:3]), AS(hexc(RO)[:3]); l.data.color = tuple(a*(1-k)+b*k)
 def teatro(m='#5A57B8', f=.75, c=(0, 0, 1.1), e=1.):
