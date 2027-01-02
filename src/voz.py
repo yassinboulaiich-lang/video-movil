@@ -2,7 +2,7 @@
 Entrada: build/palabras_crudo.json = [{txt, ini, fin}] sobre voz.mp3 (tiempos del reconocimiento)."""
 import json, os, re, subprocess, unicodedata, difflib, sys, numpy as np, soundfile as sf
 from video import R, B, CFG, PLANOS, GUION
-SR = 48000; VEL = 1.15
+SR = 48000; VEL = CFG.get('vel', 1.15)
 def norm(s): return re.sub(r'[^a-z0-9ñ]', '', ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('ñ', '~')) if not unicodedata.combining(c)).replace('~', 'ñ'))
 def alinea(crudo, guion):
     """pega los tiempos al texto exacto del guion; interpola lo que el reconocimiento no acierta"""
@@ -44,7 +44,7 @@ def procesa(entrada, crudo):
         c = [(max(0, min(b, P[i+1]['ini']+.15)-max(a, P[i]['fin']-.15)), a, b) for a, b in sil if b > P[i]['fin']-.15 and a < P[i+1]['ini']+.15 and b-a >= .04]; m = pausa(i)
         if c:
             _, a, b = max(c)
-            if m or b-a > .35: cortes.append((a, b, m or .15))
+            if m or b-a > CFG.get('sil', .35): cortes.append((a, b, m or CFG.get('deja', .15)))
         elif m: q = P[i]['fin']; cortes.append((q, q, m))
     ini = next((a for a, v in enumerate(voz) if v), 0)*.01; fin = (len(voz)-next((a for a, v in enumerate(voz[::-1]) if v), 0))*.01
     e0 = CFG.get('entrada', 0.); y = [np.zeros(int(e0*SR))]; mapa = []; t = int(e0*SR)/SR; cur = max(0, ini-.04)
@@ -68,7 +68,7 @@ def planos(P, dur, cola=CFG.get('cola', .55)):
         q = [norm(x) for x in a.split()]; k = next((i for i in range(k, len(c)-len(q)+1) if c[i:i+len(q)] == q), None)
         if k is None: raise SystemExit('No encuentro la frase ancla: '+a)
         t.append(max(0, P[k]['ini']-.05))
-    t[0] = 0; F = 30; f = [int(round(x*F)) for x in t]+[int(round((dur+cola)*F))]
+    t[0] = 0; F = CFG.get('fps', 30); f = [int(round(x*F)) for x in t]+[int(round((dur+cola)*F))]
     L = [dict(id=i, ancla=a, f0=f[n], f1=f[n+1], inicio=round(f[n]/F, 4), fin=round(f[n+1]/F, 4)) for n, (i, a) in enumerate(ANCLAS)]
     json.dump(dict(fps=F, frames=f[-1], planos=L, palabras=P), open(PLANOS, 'w'), ensure_ascii=False, indent=1); return L
 if __name__ == '__main__':

@@ -1,0 +1,3 @@
+{"modulo": "planos_agujero", "salida": "tienes_un_agujero", "una": 1, "estela": 1, "fps": 24, "rayos": 1, "vel": 1.15, "sil": 0.24, "deja": 0.11, "entrada": 0.0, "cola": 0.7,
+ "pausas": [["un poco", 0.5], ["Despacio", 2.4], ["no está", 0.45]],
+ "anclas": [["a1", ""], ["b1", "Tápate el"], ["b2", "Acerca el"], ["b3", "Y mira solo"], ["c1", "Pues sigue"], ["d1", "Por ese punto"], ["d2", "Es un hueco"], ["d3", "Y llevas toda"], ["e1", "Aquí, pared."], ["f1", "Mira lo que"], ["f2", "Por eso no"], ["f3", "Así que una"], ["f4", "no la estás"], ["g1", "¿Se nota?"]]}

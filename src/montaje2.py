@@ -7,7 +7,7 @@ from video import B, PLANOS, D, CFG
 import encima
 if CFG.get('estela'): import estela
 d, out, paso = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]); J = json.load(open(PLANOS)); PL = {p['id']: p for p in J['planos']}; W = J['palabras']; N = J['frames']
-C = json.load(open(os.path.join(D, 'capa.json'))); nn = lambda s: s.strip('¿?¡!.,;:"«»').lower()
+FPS = CFG.get('fps', 30); C = json.load(open(os.path.join(D, 'capa.json'))); nn = lambda s: s.strip('¿?¡!.,;:"«»').lower()
 def bloques():
     """bloques de 1 a 4 palabras que caben en UNA linea, cortando por el sentido"""
     b, L = [], []; ancho = lambda q: encima.ancho([x['txt'].replace('"', '') for x in q]); pl = lambda x: next(i for i, p in PL.items() if p['inicio']-.06 <= x['ini'] < p['fin']+.01)
@@ -31,7 +31,7 @@ def nivel(t):
 @lru_cache(64)
 def capa(k, i, j): return encima.capa(None if k < 0 else k/60, tuple(x['txt'].replace('"', '') for x in BL[i]) if i >= 0 else (), j, i >= 0 and nn(BL[i][j]['txt']) in C['claves'], C['nombre'], C['bajo'], C['alto'])
 def estado(f):
-    t = f/30; p = next(q for q in J['planos'] if q['f0'] <= f < q['f1']); k = round(nivel(t)*60) if p['id'] in C['con_barra'] else -1; i = max((n for n, b in enumerate(BL) if b[0]['ini']-.06 <= t), default=-1)
+    t = f/FPS; p = next(q for q in J['planos'] if q['f0'] <= f < q['f1']); k = round(nivel(t)*60) if p['id'] in C['con_barra'] else -1; i = max((n for n, b in enumerate(BL) if b[0]['ini']-.06 <= t), default=-1)
     if p['id'] in C.get('sin_texto', []): i = -1
     if i >= 0 and t > BL[i][-1]['fin']+.45 and (i+1 >= len(BL) or BL[i+1][0]['ini']-t > .1): i = -1
     j = max((n for n, x in enumerate(BL[i]) if x['ini']-.05 <= t), default=0) if i >= 0 else 0; g = f-p['f0']; return os.path.join(d, f"{p['id']}_{g//paso*paso:04d}.png"), (k, i, j)
@@ -45,7 +45,7 @@ G_ = [(g[0], cuando(g[0], g[1], g[2]), g[3], g[4], g[5]) for g in C.get('ganchos
 _c = [i for i, g in enumerate(G_) if g[3] == 'cuenta']
 for i, j in zip(_c, _c[1:]+[None]): g = G_[i]; G_[i] = (g[0], g[1], (G_[j][1] if j is not None else PL[g[0]]['fin'])-g[1], g[3], g[4])
 def ganchos(im, f):
-    t = f/30; p = next(q['id'] for q in J['planos'] if q['f0'] <= f < q['f1'])
+    t = f/FPS; p = next(q['id'] for q in J['planos'] if q['f0'] <= f < q['f1'])
     for q, t0, dur, tipo, o in G_:
         u = t-t0
         if q != p: continue
@@ -73,9 +73,9 @@ if __name__ == '__main__':
     falta = [f for f in range(N) if not os.path.exists(estado(f)[0])]
     if falta: raise SystemExit(f'Faltan {len(falta)} fotogramas: {[os.path.basename(estado(f)[0]) for f in falta[:5]]}')
     srt(os.path.join(B, 'subtitulos.srt')); tmp = os.path.join(B, 'mudo.mp4')
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast' if paso > 1 else 'medium', '-crf', '15' if paso == 1 else '22', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', tmp], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast' if paso > 1 else 'medium', '-crf', '15' if paso == 1 else '22', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', tmp], stdin=subprocess.PIPE)
     with ThreadPoolExecutor(3) as ex:
         for i in range(0, N, 24): [p.stdin.write(b) for b in ex.map(cuadro, range(i, min(N, i+24)))]
     p.stdin.close(); assert p.wait() == 0
     for m, o in ((('mezcla.wav', out),) if CFG.get('una') else (('mezcla.wav', out), ('mezcla_musica.wav', out[:-4]+'_con_musica.mp4'))):
-        r = os.path.join(B, m); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-i', r, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', volumen(r), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{N/30:.4f}', '-movflags', '+faststart', o], check=True); print('listo', o, N, 'fotogramas')
+        r = os.path.join(B, m); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-i', r, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', volumen(r), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{N/FPS:.4f}', '-movflags', '+faststart', o], check=True); print('listo', o, N, 'fotogramas')

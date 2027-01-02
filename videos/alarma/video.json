@@ -1,0 +1,76 @@
+{
+ "modulo": "planos_alarma",
+ "salida": "un_minuto_antes",
+ "una": 1,
+ "estela": 1,
+ "fps": 24,
+ "rayos": 1,
+ "vel": 1.15,
+ "sil": 0.24,
+ "deja": 0.11,
+ "entrada": 0.0,
+ "cola": 1.1,
+ "pausas": [],
+ "anclas": [
+  [
+   "a1",
+   ""
+  ],
+  [
+   "a2",
+   "y tú ya estás"
+  ],
+  [
+   "a3",
+   "Lo raro no es"
+  ],
+  [
+   "b1",
+   "En los noventa"
+  ],
+  [
+   "b2",
+   "Unas noches"
+  ],
+  [
+   "c1",
+   "Las noches de"
+  ],
+  [
+   "c2",
+   "Dormidos, a oscuras"
+  ],
+  [
+   "d1",
+   "Pero hicieron"
+  ],
+  [
+   "d2",
+   "los despertaron"
+  ],
+  [
+   "e1",
+   "O sea, que"
+  ],
+  [
+   "e2",
+   "Quedan cuarenta"
+  ],
+  [
+   "e3",
+   "Toda la noche"
+  ],
+  [
+   "f1",
+   "De modo que"
+  ],
+  [
+   "f2",
+   "De nada"
+  ],
+  [
+   "f3",
+   "es domingo"
+  ]
+ ]
+}

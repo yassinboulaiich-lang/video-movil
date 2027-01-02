@@ -2,7 +2,7 @@
 import json, os, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 from video import R, B, PLANOS
-SR = 48000; J = json.load(open(PLANOS)); D = J['frames']/30; N = int(D*SR); rg = np.random.default_rng(1)
+SR = 48000; J = json.load(open(PLANOS)); D = J['frames']/J.get('fps', 30); N = int(D*SR); rg = np.random.default_rng(1)
 PL = {p['id']: p for p in J['planos']}; dur = lambda i: PL[i]['fin']-PL[i]['inicio']; en = lambda i, k=0: PL[i]['inicio']+k*dur(i)
 def fil(x, t, f): return sosfilt(butter(2, np.array(f)/(SR/2), t, output='sos'), x)
 def tt(d): return np.arange(int(d*SR))/SR
