@@ -1,0 +1,1 @@
+Modelos, texturas y HDRI de la prueba: Poly Haven (polyhaven.com), licencia CC0. Voces: generadas con Qwen3-TTS.
