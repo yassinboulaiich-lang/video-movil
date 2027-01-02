@@ -190,3 +190,8 @@ def pg1(D, w):
     def f(t):
         k = R(t, .02, .40, 1.1); s.pon((.50, 1.10, 1.38), 1., .10+1.0*k); u = E(t, .12, .45); c.posa(pos=(.47-.03*u, 1.50-.10*u, 0.80+.05*u), giro=-6, cuerpo=(5*u, -6*u, 0), cara=c_(dic(dict(open=0, w=.05, smile=-.2), dict(open=0, w=.10, smile=.9, bz=.8, brol=-16, teeth=1.), E(t, .5, .8)), t, 3, open=.05*abs(np.sin(13*t))*(t < .55), gx=-.25)); z = E(t, 0, D); C.pon((.30, -.62+.22*z, 1.18), (.47, 1.1, 1.17), t, 0, foco=1.70-.22*z)
     return f
+def pportada(D, w):
+    """portada: la cruz, Cerebrito saludando y el agujero a punto de tragarselo"""
+    global C; C = Cam(50, 2., yc=1120); G = sala(); G['contra'].data.energy = 20; c = cer(.66); cruz(-.27, ZB+.17, .055); h = roto(.285, pelo=.13); h.location = (.15, 1.19, ZB+.235); h2 = roto(.305, 'papelroto', '#9A7A52', 2, .15); h2.location = (.15, 1.195, ZB+.235); luz((-.3, -.3, ZB+.5), (.15, YB, ZB+.2), 7, .3, '#FFD9B0')
+    def f(t): c.posa(pos=(.15, YB-.04, ZB), manoI=(.34, -.10, .52), dedI=(.1, -.1, 1), manoD=(-.31, -.05, .2), cara=c_(FELIZ, .3, 3)); C.pon((.0, YB-1.72, ZB+.20), (.0, YB, ZB+.20), 0, foco=1.68)
+    return f

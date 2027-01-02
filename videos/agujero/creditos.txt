@@ -1,0 +1,13 @@
+CRÉDITOS Y LICENCIAS
+
+Personajes, animación, papel pintado e interior del ojo: originales, generados por código (carpeta src/).
+Música y efectos de sonido: originales, sintetizados por código (src/sonido_agujero.py y src/musica.py).
+Locución: voces sintéticas originales (no imitan a ninguna persona real), creadas con Qwen3-TTS-12Hz-1.7B-VoiceDesign y Qwen3-TTS-12Hz-1.7B-Base (Apache-2.0); aceleradas a 1,15 y sin silencios largos.
+Tipografía: Montserrat, de Julieta Ulanovsky y colaboradores (SIL Open Font License 1.1).
+Programas: Blender 5.3.1 (GPL), motor Cycles; faster-whisper (MIT); ffmpeg; scikit-image, SciPy, NumPy, OpenCV (Apache-2.0), OpenImageDenoise (Apache-2.0) y Pillow.
+
+Recursos externos CC0, de Poly Haven (polyhaven.com):
+- Texturas: dark_paneled_wood, wood_table_001, old_wood_floor, wooden_planks, moon_04, rough_linen, wool_boucle.
+- Modelos: wooden_bucket_01, ladder_sectioned_01.
+
+Datos citados: el punto ciego mide unos 5 grados y cabrían en él unas nueve lunas llenas (Scientific American, serie sobre el punto ciego). El cerebro rellena las zonas sin información con lo que hay alrededor: Ramachandran y Gregory (1991), Nature 350.
