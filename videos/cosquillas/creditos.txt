@@ -1,0 +1,13 @@
+CRÉDITOS Y LICENCIAS
+
+Personajes, animación, decorados y utilería: originales, generados por código (carpeta src/).
+Música y efectos de sonido: originales, sintetizados por código (src/sonido_cosquillas.py y src/musica.py).
+Locución: voces sintéticas originales (no imitan a ninguna persona real), creadas con Qwen3-TTS-12Hz-1.7B-VoiceDesign y Qwen3-TTS-12Hz-1.7B-Base (Apache-2.0); aceleradas a 1,15 y sin silencios largos.
+Tipografía: Montserrat, de Julieta Ulanovsky y colaboradores (SIL Open Font License 1.1).
+Programas: Blender 5.3.1 (GPL), motor Cycles; faster-whisper (MIT); ffmpeg; scikit-image, SciPy, NumPy, OpenCV (Apache-2.0), OpenImageDenoise (Apache-2.0) y Pillow.
+
+Recursos externos CC0, de Poly Haven (polyhaven.com):
+- Texturas: blue_metal_plate, dark_paneled_wood, green_metal_rust, old_wood_floor, painted_concrete, rough_linen, wood_table_001, wool_boucle.
+- Modelos: drawer_cabinet, hanging_industrial_lamp, hanging_picture_frame_01, ladder_sectioned_01, potted_plant_02, vintage_radio_transceiver, wall_clock.
+
+Datos citados: Blakemore, Frith y Wolpert (1999), «Spatio-temporal prediction modulates the perception of self-produced stimuli», Journal of Cognitive Neuroscience 11. Retrasos de 100, 200 y 300 milésimas.
