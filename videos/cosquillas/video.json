@@ -1,0 +1,72 @@
+{
+ "modulo": "planos_cosquillas",
+ "salida": "no_puedes",
+ "una": 1,
+ "estela": 1,
+ "fps": 24,
+ "rayos": 1,
+ "vel": 1.15,
+ "sil": 0.24,
+ "deja": 0.11,
+ "entrada": 0.0,
+ "cola": 1.3,
+ "pausas": [],
+ "anclas": [
+  [
+   "a1",
+   ""
+  ],
+  [
+   "a2",
+   "Nada."
+  ],
+  [
+   "a3",
+   "Ahora que venga"
+  ],
+  [
+   "a4",
+   "Es la misma"
+  ],
+  [
+   "b1",
+   "Que de tus"
+  ],
+  [
+   "b2",
+   "Atención, barriga"
+  ],
+  [
+   "b3",
+   "Cuando te tocas"
+  ],
+  [
+   "c1",
+   "Hasta que unos"
+  ],
+  [
+   "c2",
+   "Pusieron un robot"
+  ],
+  [
+   "c3",
+   "Pero empezaron"
+  ],
+  [
+   "c4",
+   "Y cuanto más"
+  ],
+  [
+   "d1",
+   "Seguías siendo"
+  ],
+  [
+   "d2",
+   "Por eso lo"
+  ],
+  [
+   "e1",
+   "¿Cuándo?"
+  ]
+ ]
+}

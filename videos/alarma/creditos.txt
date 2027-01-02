@@ -7,7 +7,7 @@ Tipografía: Montserrat, de Julieta Ulanovsky y colaboradores (SIL Open Font Lic
 Programas: Blender 5.3.1 (GPL), motor Cycles; faster-whisper (MIT); ffmpeg; scikit-image, SciPy, NumPy, OpenCV (Apache-2.0), OpenImageDenoise (Apache-2.0) y Pillow.
 
 Recursos externos CC0, de Poly Haven (polyhaven.com):
-- Texturas: dark_paneled_wood, long_white_tiles, old_wood_floor, painted_concrete, rough_linen, square_tiles_02, wood_table_001, wool_boucle, rough_linen, wool_boucle.
-- Modelos: desk_lamp_arm_01, drawer_cabinet, ladder_sectioned_01, metal_office_desk, modular_industrial_pipes_01, old_bed_frame, painted_wooden_chair_01, side_table_01, tea_set_01, vintage_radio_transceiver, vintage_telephone_wall_clock, wall_clock.
+- Texturas: beige_wall_001, ribbed_corduroy, wood_floor, dark_paneled_wood, long_white_tiles, old_wood_floor, painted_concrete, rough_linen, square_tiles_02, wood_table_001, wool_boucle, rough_linen, wool_boucle.
+- Modelos: ClassicNightstand_01, book_encyclopedia_set_01, hanging_picture_frame_01, potted_plant_02, desk_lamp_arm_01, drawer_cabinet, ladder_sectioned_01, metal_office_desk, modular_industrial_pipes_01, old_bed_frame, painted_wooden_chair_01, side_table_01, tea_set_01, vintage_radio_transceiver, vintage_telephone_wall_clock, wall_clock.
 
 Datos citados: Born, Hansen, Marshall, Mölle y Fehm (1999), «Timing the end of nocturnal sleep», Nature 397. Quince personas; la hormona (ACTH) empezaba a subir antes de la hora a la que esperaban despertarse.

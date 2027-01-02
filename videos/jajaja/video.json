@@ -1,0 +1,72 @@
+{
+ "modulo": "planos_jajaja",
+ "salida": "jajajaja",
+ "una": 1,
+ "estela": 1,
+ "fps": 24,
+ "rayos": 1,
+ "vel": 1.15,
+ "sil": 0.24,
+ "deja": 0.11,
+ "entrada": 0.0,
+ "cola": 1.3,
+ "pausas": [],
+ "anclas": [
+  [
+   "a1",
+   ""
+  ],
+  [
+   "a2",
+   "Y encima has"
+  ],
+  [
+   "b1",
+   "Tranquilo"
+  ],
+  [
+   "c1",
+   "Un investigador"
+  ],
+  [
+   "c2",
+   "Y le salió"
+  ],
+  [
+   "d1",
+   "Pero lo bueno"
+  ],
+  [
+   "d2",
+   "Bueno, pues me"
+  ],
+  [
+   "d3",
+   "Nos vemos"
+  ],
+  [
+   "d4",
+   "Repítelo"
+  ],
+  [
+   "e1",
+   "Porque muchas"
+  ],
+  [
+   "f1",
+   "Por eso el mismo"
+  ],
+  [
+   "f2",
+   "Y con tu amigo"
+  ],
+  [
+   "g1",
+   "Así que tu"
+  ],
+  [
+   "g2",
+   "Ponle otro"
+  ]
+ ]
+}
